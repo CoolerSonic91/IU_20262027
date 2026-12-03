@@ -22,6 +22,8 @@ var textos_EN = {
 	'text_menu_funcionalidad': 'Manage functionalities',
 	'text_menu_funcionalidad_accion': 'Manage functionality actions',
 	'text_menu_rolaccionfuncionalidad': 'Manage role permissions',
+	'text_menu_vacio': 'The structures in the app directory cannot be read (open the page from a web server with directory listing)',
+	'text_sin_tests': 'The entity has no test file',
 
 	// titulos de pagina
 	'text_titulo_page_persona': 'Personal Data Management',

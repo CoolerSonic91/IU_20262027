@@ -22,6 +22,8 @@ var textos_ES = {
 	'text_menu_funcionalidad': 'Gestionar funcionalidades',
 	'text_menu_funcionalidad_accion': 'Gestionar acciones de funcionalidad',
 	'text_menu_rolaccionfuncionalidad': 'Gestionar permisos de rol',
+	'text_menu_vacio': 'No se pueden leer las estructuras del directorio app (abra la p\u00e1gina desde un servidor web con listado de directorios)',
+	'text_sin_tests': 'La entidad no tiene fichero de test',
 
 	// titulos de pagina
 	'text_titulo_page_persona': 'Gesti\u00f3n de Datos Personales',

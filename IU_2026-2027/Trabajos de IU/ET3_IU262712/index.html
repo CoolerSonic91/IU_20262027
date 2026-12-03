@@ -15,25 +15,13 @@
 	<script type="text/javascript" src="./Core/Dom_Class.js"></script>
 	<script type="text/javascript" src="./Core/Dom_form_Class.js"></script> 
 	<script type="text/javascript" src="./Base/AbstractEntidad_Class.js"></script>
+	<script type="text/javascript" src="./Base/EntidadGeneral_Class.js"></script>
 	<script type="text/javascript" src="./Core/Validations_Class.js"></script>
 	<script type="text/javascript" src="./Core/Dom_fields_Class.js"></script>
 	<script type="text/javascript" src="./Core/Data_Test_Class.js"></script>
 	
-	<!-- clases desarrollo -->
-	<script type="text/javascript" src="./app/persona/persona_Class.js"></script>
-	<script type="text/javascript" src="./app/persona/persona_tests.js"></script>
-	<script type="text/javascript" src="./app/usuario/usuario_Class.js"></script>
-	<script type="text/javascript" src="./app/usuario/usuario_tests.js"></script>
-	<script type="text/javascript" src="./app/rol/rol_Class.js"></script>
-	<script type="text/javascript" src="./app/rol/rol_tests.js"></script>
-	<script type="text/javascript" src="./app/accion/accion_Class.js"></script>
-	<script type="text/javascript" src="./app/accion/accion_tests.js"></script>
-	<script type="text/javascript" src="./app/funcionalidad/funcionalidad_Class.js"></script>
-	<script type="text/javascript" src="./app/funcionalidad/funcionalidad_tests.js"></script>
-	<script type="text/javascript" src="./app/funcionalidad_accion/funcionalidad_accion_Class.js"></script>
-	<script type="text/javascript" src="./app/funcionalidad_accion/funcionalidad_accion_tests.js"></script>
-	<script type="text/javascript" src="./app/rolaccionfuncionalidad/rolaccionfuncionalidad_Class.js"></script>
-	<script type="text/javascript" src="./app/rolaccionfuncionalidad/rolaccionfuncionalidad_tests.js"></script>
+	<!-- textos y clases generales de app (los ficheros de cada entidad: estructura, clase y test,
+	     no estan en el head, los carga Cargador dinamicamente al elegir la entidad en el menu) -->
 	<script type="text/javascript" src="./app/Textos_ES.js"></script>
 	<script type="text/javascript" src="./app/Textos_EN.js"></script>
 	<script type="text/javascript" src="./app/Entity_Test_Data_Class.js"></script>
@@ -43,6 +31,12 @@
 	<!-- datos del equipo (fichero a nivel de index.html) -->
 	<script type="text/javascript" src="./ET3_Datos_IU262712.js"></script>
 	<script type="text/javascript" src="./Core/Datos_Equipo_Class.js"></script>
+
+	<!-- motor de la ET3: carga dinamica, menu, gestor de entidad y clase general de la aplicacion -->
+	<script type="text/javascript" src="./Core/Cargador_Class.js"></script>
+	<script type="text/javascript" src="./Core/Menu_Class.js"></script>
+	<script type="text/javascript" src="./Core/Gestor_class.js"></script>
+	<script type="text/javascript" src="./Core/Aplicacion_Class.js"></script>
 
 
 	<!-- este es el script que carga las librerias ajax que usamos para acceder al back -->
@@ -58,19 +52,11 @@
 		<img src="./iconos/Spain.png" onclick="setLang('ES');" />
         <img src="./iconos/United-Kingdom.png" onclick="setLang('EN');" />
 	</header>
-	<nav class='bordeado'><span class='text_titulo_menu' onclick="menu_work();"></span>
+	<nav class='bordeado'><span class='text_titulo_menu' onclick="aplicacion.menu_work();"></span>
 	</nav>
 	<aside id='div-menu'>
-		<ol>
-		    <li class="opcionmenu"><span class = 'text_menu_persona' onclick="entidad = new persona();"></span></li>
-			<li class="opcionmenu"><span class = 'text_menu_usuario' onclick="entidad = new usuario();"></span></li>
-			<li class="opcionmenu"><span class = 'text_menu_rol' onclick="entidad = new rol();"></span></li>
-			<li class="opcionmenu"><span class = 'text_menu_accion' onclick="entidad = new accion();"></span></li>
-			<li class="opcionmenu"><span class = 'text_menu_funcionalidad' onclick="entidad = new funcionalidad();"></span></li>
-			<li class="opcionmenu"><span class = 'text_menu_funcionalidad_accion' onclick="entidad = new funcionalidad_accion();"></span></li>
-			<li class="opcionmenu"><span class = 'text_menu_rolaccionfuncionalidad' onclick="entidad = new rolaccionfuncionalidad();"></span></li>
-		    <li class="opcionmenu disabled"><span onclick="entidad = new entidad();">Gestionar otra entidad</span></li>
-	  	</ol>
+		<!-- opciones creadas por Menu a partir de los ficheros app/<entidad>_estructura.js -->
+		<ol id='menu_entidades'></ol>
 	</aside>
 	<section id="IU_manage_entity">
 		<section id="IU_manage_head">
@@ -79,7 +65,7 @@
 			<div id="add_search_columns">
         		<img id="botonADD" src="./iconos/ADD.png" onclick="entidad.createForm_ADD();" />
         		<img id="botonSEARCH" src="./iconos/SEARCH.png" onclick="entidad.createForm_SEARCH();"/>
-				<img id="botonTEST" src="./iconos/TEST.png" onclick="test = new entity_Test_Data(eval(entidad.nombreentidad));"/>
+				<img id="botonTEST" src="./iconos/TEST.png" onclick="gestor.test();"/>
 				<label id="label_seleccioncolumnas" class ="label_seleccioncolumnas"></label>
 				<select id="seleccioncolumnas" multiple>
 				</select>
@@ -131,30 +117,8 @@
 	<footer class='bordeado'><span class='text_titulo_pie'>Pie de página</span></footer>
 	
 	<script type="text/javascript">
-		// el menu se pliega con la clase hidden (animacion del css de clase)
-		document.getElementById('div-menu').classList.add("hidden");
-
-		document.getElementById('Div_IU_form').style.display = 'none';
-		document.getElementById('Div_IU_Test').style.display = 'none';
-		document.getElementById('IU_Test_result').style.display = 'none';
-		document.getElementById('IU_manage_entity').style.display = 'none';
-
-		/**
-		 * despliega o pliega el menu de entidades
-		 */
-		function menu_work(){
-			if (document.getElementById('div-menu').classList.contains("hidden")){
-				document.getElementById('div-menu').classList.remove("hidden");
-			}
-			else{
-				document.getElementById('div-menu').classList.add("hidden");
-			}
-		}
-
-		// datos de los alumnos leidos de ET3_Datos_IU262712.js
-		new Datos_Equipo('IU262712').mostrar('contenedor_datos_equipo');
-
-		setLang();
+		// clase general de la aplicacion: estado inicial, datos del equipo, menu dinamico e idioma
+		window.onload = () => { window.aplicacion = new Aplicacion('IU262712', './app/'); };
 	</script>
 
 </body>
