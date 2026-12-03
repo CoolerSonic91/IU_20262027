@@ -37,7 +37,7 @@ class usuario extends AbstractEntidad{
 			<form id='form_iu' action="" method="POST" enctype="multipart/form-data" onsubmit="" class='formulario'>
 
 				<label id="label_dni" class="label_dni">dni</label>
-				<input type='text' id='dni' name='dni'></input>
+				<select id='dni' name='dni'></select>
 				<span id="span_error_dni"><a id="error_dni"></a></span>
 				<br>
 
@@ -75,6 +75,72 @@ class usuario extends AbstractEntidad{
 	}
 
 	/**
+	 * rellena el select dni segun la accion:
+	 * - ADD: las personas que todavia no tienen usuario (no se usa: en ADD el dni se escribe)
+	 * - SEARCH: los dni que ya existen en usuario (buscar otro dni no daria resultados)
+	 * en el desplegable solo se muestra el dni (no se mezclan datos de la otra tabla)
+	 * @param {string} valorseleccionado dni a dejar seleccionado
+	 * @param {bool} opcionvacia si se incluye la opcion vacia
+	 * @param {string} accion 'ADD' o 'SEARCH'
+	 */
+	async cargarselect_dni(valorseleccionado='', opcionvacia=true, accion='ADD'){
+		let respuestas = await Promise.all([
+			this.access_functions.peticionBackGeneral('', 'persona', 'SEARCH'),
+			this.access_functions.peticionBackGeneral('', 'usuario', 'SEARCH')
+		]);
+		// el formulario puede haberse cerrado mientras se esperaba la respuesta
+		let select = document.getElementById('dni');
+		if (select === null){ return; }
+		let dnisotra = (respuestas[0]['code'] == 'RECORDSET_DATOS') ? respuestas[0]['resource'].map(fila => String(fila.dni)) : [];
+		let dnispropia = (respuestas[1]['code'] == 'RECORDSET_DATOS') ? respuestas[1]['resource'].map(fila => String(fila.dni)) : [];
+		let dnis = (accion == 'SEARCH') ? dnispropia : dnisotra.filter(dni => !dnispropia.includes(dni));
+		dnis = [...new Set(dnis)].sort();
+
+		select.innerHTML = '';
+		if (opcionvacia){
+			let vacia = document.createElement('option');
+			vacia.value = '';
+			vacia.innerHTML = '--';
+			select.append(vacia);
+		}
+		for (let dni of dnis){
+			let opcion = document.createElement('option');
+			opcion.value = dni;
+			opcion.innerHTML = dni;
+			opcion.selected = (dni == String(valorseleccionado));
+			select.append(opcion);
+		}
+	}
+
+	/**
+	 * sustituye el select dni del formulario por un input de texto para escribir un dni nuevo (ADD)
+	 * @returns {void}
+	 */
+	dni_como_input(){
+		let select = document.getElementById('dni');
+		let input = document.createElement('input');
+		input.type = 'text';
+		input.id = 'dni';
+		input.name = 'dni';
+		select.replaceWith(input);
+	}
+
+	/**
+	 * deja en el select dni solo el dni de la tupla: es la clave primaria y no se puede cambiar
+	 * @param {Object} fila tupla recibida del back
+	 * @returns {void}
+	 */
+	preparar_fila_dni(fila){
+		let select = document.getElementById('dni');
+		select.innerHTML = '';
+		let opcion = document.createElement('option');
+		opcion.value = fila.dni;
+		opcion.innerHTML = fila.dni;
+		opcion.selected = true;
+		select.append(opcion);
+	}
+
+	/**
 	 * deja en el select id_rol solo el rol de la tupla (para formularios no editables)
 	 * y devuelve la fila con id_rol como valor simple para poder rellenar el formulario
 	 * @param {Object} fila tupla recibida del back (id_rol puede venir como objeto)
@@ -108,6 +174,9 @@ class usuario extends AbstractEntidad{
 
 		// cargar los roles en el select
 		this.cargarselect_id_rol('', true);
+		// en ADD el dni es nuevo y se escribe: usuario no depende de otra tabla, y la persona se
+		// crea despues eligiendo este dni (persona.dni es clave foranea de usuario)
+		this.dni_como_input();
 
 		// poner las validaciones
 		this.dom.colocarvalidaciones('form_iu','ADD');
@@ -134,6 +203,8 @@ class usuario extends AbstractEntidad{
 
 		// cargar los roles en el select (opcion vacia = sin filtrar por rol)
 		this.cargarselect_id_rol('', true);
+		// el dni se elige entre las personas existentes
+		this.cargarselect_dni('', true, 'SEARCH');
 
 		// en SEARCH la contraseña se escribe como texto
 		this.dom.assign_property_value('contrasena', 'type', 'text');
@@ -164,6 +235,7 @@ class usuario extends AbstractEntidad{
 
 		// rellenar valores (el rol actual queda seleccionado y despues se cargan el resto de roles)
 		let filaform = this.preparar_fila_id_rol(fila);
+		this.preparar_fila_dni(fila);
 		this.dom.rellenarvaloresform(filaform);
 		this.cargarselect_id_rol(filaform.id_rol, false);
 
@@ -195,6 +267,7 @@ class usuario extends AbstractEntidad{
 
 		// rellenar valores
 		let filaform = this.preparar_fila_id_rol(fila);
+		this.preparar_fila_dni(fila);
 		this.dom.rellenarvaloresform(filaform);
 
 		// poner inactivos todos los campos
@@ -219,6 +292,7 @@ class usuario extends AbstractEntidad{
 
 		// rellenar valores
 		let filaform = this.preparar_fila_id_rol(fila);
+		this.preparar_fila_dni(fila);
 		this.dom.rellenarvaloresform(filaform);
 
 		// poner inactivos todos los campos

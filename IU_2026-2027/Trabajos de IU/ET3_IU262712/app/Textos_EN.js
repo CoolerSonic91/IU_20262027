@@ -103,7 +103,7 @@ var textos_EN = {
 	'label_dni': 'ID number',
 	'label_nombre_persona': 'First Name',
 	'label_apellidos_persona': 'Last Name',
-	'label_fechaNacimiento_persona': 'Date of Birth (dd/mm/yyyy)',
+	'label_fechaNacimiento_persona': 'Date of Birth',
 	'label_direccion_persona': 'Address',
 	'label_telefono_persona': 'Phone',
 	'label_email_persona': 'Email',
@@ -135,9 +135,9 @@ var textos_EN = {
 	'apellidos_persona_min_size_KO': 'Last name too short. It must have between 3 and 100 characters',
 	'apellidos_persona_max_size_KO': 'Last name too long. It must have between 3 and 100 characters',
 	'apellidos_persona_format_KO': 'Invalid format. Only letters (with \u00f1 and accents), dots, hyphens and spaces',
-	'fechaNacimiento_persona_min_size_KO': 'Date too short. It must have 10 characters with the format dd/mm/yyyy',
-	'fechaNacimiento_persona_max_size_KO': 'Date too long. It must have 10 characters with the format dd/mm/yyyy',
-	'fechaNacimiento_persona_format_KO': 'Invalid format. It must follow the format dd/mm/yyyy',
+	'fechaNacimiento_persona_min_size_KO': 'Date too short. It must have 10 characters with the format yyyy-mm-dd',
+	'fechaNacimiento_persona_max_size_KO': 'Date too long. It must have 10 characters with the format yyyy-mm-dd',
+	'fechaNacimiento_persona_format_KO': 'Invalid format. It must follow the format yyyy-mm-dd',
 	'fechaNacimiento_persona_fecha_valida_KO': 'The date does not exist. Check the day and the month',
 	'fechaNacimiento_persona_fecha_anterior_actual_KO': 'The date of birth must be earlier than today',
 	'direccion_persona_min_size_KO': 'Address too short. It must have between 10 and 200 characters',
@@ -202,6 +202,20 @@ var textos_EN = {
 
 	// errores acciones (back)
 	// codigos comprobados con el back
+	// tabla de asignacion de las relaciones
+	'text_asignacion_funcionalidad': 'Functionality',
+	'text_asignada': 'Assigned',
+	'text_asignacion_rol': 'Role',
+	'text_permiso': 'Permission',
+
+	// datos del equipo
+	'text_titulo_datos_equipo': 'IU262712 team data',
+	'text_datos_entrega': 'Delivery',
+	'text_datos_nombre': 'Student name',
+	'text_datos_dni': 'ID number',
+	'text_datos_horas': 'Hours spent',
+	'text_datos_vacio': 'There is no team data',
+
 	'RECORDSET_VACIO': 'There are no results for your search',
 	'SQL_KO': 'Database error. The action could not be completed',
 	'dni_EXISTE_en_persona_KO': 'A person with that ID number already exists',

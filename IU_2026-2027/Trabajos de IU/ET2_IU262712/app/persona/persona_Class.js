@@ -40,7 +40,7 @@ class persona extends AbstractEntidad{
 			<form id='form_iu' action="" method="POST" enctype="multipart/form-data" onsubmit="" class='formulario'>
 
 				<label id="label_dni" class="label_dni">dni</label>
-				<input type='text' id='dni' name='dni'></input>
+				<select id='dni' name='dni'></select>
 				<span id="span_error_dni"><a id="error_dni"></a></span>
 				<br>
 
@@ -55,7 +55,7 @@ class persona extends AbstractEntidad{
 				<br>
 
 				<label id="label_fechaNacimiento_persona" class="label_fechaNacimiento_persona">fechaNacimiento_persona</label>
-				<input type='text' id='fechaNacimiento_persona' name='fechaNacimiento_persona' placeholder='dd/mm/aaaa'></input>
+				<input type='date' id='fechaNacimiento_persona' name='fechaNacimiento_persona'></input>
 				<span id="span_error_fechaNacimiento_persona"><a id="error_fechaNacimiento_persona"></a></span>
 				<br>
 
@@ -91,16 +91,72 @@ class persona extends AbstractEntidad{
 	}
 
 	/**
-	 * devuelve una copia de la fila con la fecha en formato dd/mm/aaaa para el formulario
-	 * y coloca en el link_foto_persona la direccion del fichero en el servidor
+	 * devuelve una copia de la fila para rellenar el formulario, deja en el select dni solo el dni
+	 * de la tupla y coloca en el link_foto_persona la direccion del fichero en el servidor
 	 * @param {Object} fila tupla recibida del back
 	 * @returns {Object} copia de la fila para rellenar el formulario
 	 */
 	preparar_fila(fila){
 		let filaform = Object.assign({}, fila);
-		filaform.fechaNacimiento_persona = this.cambiarformatoFecha(fila.fechaNacimiento_persona);
+		// el dni es la clave primaria: el select solo tiene el dni de la tupla
+		let select = document.getElementById('dni');
+		select.innerHTML = '';
+		let opcion = document.createElement('option');
+		opcion.value = fila.dni;
+		opcion.innerHTML = fila.dni;
+		opcion.selected = true;
+		select.append(opcion);
+		// el calendario (input date) trabaja con aaaa-mm-dd, el mismo formato que envia el back
 		this.dom.assign_property_value('link_foto_persona', 'href', this.urlfotos+fila.foto_persona);
 		return filaform;
+	}
+
+	/**
+	 * rellena el select dni segun la accion:
+	 * - ADD: los usuarios que todavia no tienen persona (dni de persona es clave foranea de usuario)
+	 * - SEARCH: los dni que ya existen en persona (buscar otro dni no daria resultados)
+	 * en el desplegable solo se muestra el dni (no se mezclan datos de la otra tabla)
+	 * @param {string} valorseleccionado dni a dejar seleccionado
+	 * @param {bool} opcionvacia si se incluye la opcion vacia
+	 * @param {string} accion 'ADD' o 'SEARCH'
+	 */
+	async cargarusuarios(valorseleccionado='', opcionvacia=true, accion='ADD'){
+		let respuestas = await Promise.all([
+			this.access_functions.peticionBackGeneral('', 'usuario', 'SEARCH'),
+			this.access_functions.peticionBackGeneral('', 'persona', 'SEARCH')
+		]);
+		// el formulario puede haberse cerrado mientras se esperaba la respuesta
+		let select = document.getElementById('dni');
+		if (select === null){ return; }
+		let dnisotra = (respuestas[0]['code'] == 'RECORDSET_DATOS') ? respuestas[0]['resource'].map(fila => String(fila.dni)) : [];
+		let dnispropia = (respuestas[1]['code'] == 'RECORDSET_DATOS') ? respuestas[1]['resource'].map(fila => String(fila.dni)) : [];
+		let dnis = (accion == 'SEARCH') ? dnispropia : dnisotra.filter(dni => !dnispropia.includes(dni));
+		dnis = [...new Set(dnis)].sort();
+
+		select.innerHTML = '';
+		if (opcionvacia){
+			let vacia = document.createElement('option');
+			vacia.value = '';
+			vacia.innerHTML = '--';
+			select.append(vacia);
+		}
+		for (let dni of dnis){
+			let opcion = document.createElement('option');
+			opcion.value = dni;
+			opcion.innerHTML = dni;
+			opcion.selected = (dni == String(valorseleccionado));
+			select.append(opcion);
+		}
+	}
+
+	/**
+	 * en el calendario de fecha de nacimiento no se pueden elegir fechas posteriores a hoy
+	 */
+	limitarfechanacimiento(){
+		let hoy = new Date();
+		let mes = String(hoy.getMonth()+1).padStart(2,'0');
+		let dia = String(hoy.getDate()).padStart(2,'0');
+		this.dom.assign_property_value('fechaNacimiento_persona', 'max', hoy.getFullYear()+'-'+mes+'-'+dia);
 	}
 
 	/**********************************************************************************************
@@ -120,6 +176,10 @@ class persona extends AbstractEntidad{
 		// poner onsubmit y action
 		this.dom.assign_property_value('form_iu','onsubmit','return entidad.dom.validarsubmit(entidad.ADD_submit_'+this.nombreentidad+'())');
 		this.dom.assign_property_value('form_iu', 'action', 'javascript:entidad.ADD();');
+
+		// el dni se elige entre los usuarios existentes y la fecha con el calendario
+		this.cargarusuarios('', true);
+		this.limitarfechanacimiento();
 
 		// foto_persona no se muestra en ADD (solo se puede subir el fichero)
 		this.dom.hide_element_form('foto_persona');
@@ -150,6 +210,9 @@ class persona extends AbstractEntidad{
 		this.dom.assign_property_value('form_iu','onsubmit','return entidad.dom.validarsubmit(entidad.SEARCH_submit_'+this.nombreentidad+'())');
 		this.dom.assign_property_value('form_iu', 'action', 'javascript:entidad.SEARCH();');
 
+		// el dni se elige entre los dni de persona existentes (opcion vacia = sin filtrar)
+		this.cargarusuarios('', true, 'SEARCH');
+
 		// en SEARCH se busca por el nombre del fichero: no se sube fichero ni hay link
 		this.dom.hide_element_form('nuevo_foto_persona');
 		this.dom.hide_element('link_foto_persona');
@@ -177,6 +240,9 @@ class persona extends AbstractEntidad{
 		// poner onsubmit y action
 		this.dom.assign_property_value('form_iu','onsubmit','return entidad.dom.validarsubmit(entidad.EDIT_submit_'+this.nombreentidad+'())');
 		this.dom.assign_property_value('form_iu', 'action', 'javascript:entidad.EDIT();');
+
+		// la fecha se elige con el calendario
+		this.limitarfechanacimiento();
 
 		// se muestra el campo para subir la nueva foto
 		this.dom.show_element('label_nuevo_foto_persona');
@@ -323,8 +389,8 @@ class persona extends AbstractEntidad{
 			this.dom.mostrar_error_campo('fechaNacimiento_persona','fechaNacimiento_persona_max_size_KO');
 			return "fechaNacimiento_persona_max_size_KO";
 		}
-		// formato dd/mm/aaaa
-		if (!(this.validations.format('fechaNacimiento_persona','^[0-9]{2}/[0-9]{2}/[0-9]{4}$'))){
+		// formato aaaa-mm-dd (el del calendario)
+		if (!(this.validations.format('fechaNacimiento_persona','^[0-9]{4}-[0-9]{2}-[0-9]{2}$'))){
 			this.dom.mostrar_error_campo('fechaNacimiento_persona','fechaNacimiento_persona_format_KO');
 			return "fechaNacimiento_persona_format_KO";
 		}
@@ -488,25 +554,25 @@ class persona extends AbstractEntidad{
 	}
 
 	/**
-	 * la fecha dd/mm/aaaa existe en el calendario
+	 * la fecha aaaa-mm-dd existe en el calendario
 	 * @returns {bool} true si la fecha existe, false si no
 	 */
 	personalize_fechaNacimiento_persona_fecha_valida(){
-		let partes = document.getElementById('fechaNacimiento_persona').value.split('/');
-		let dia = parseInt(partes[0], 10);
+		let partes = document.getElementById('fechaNacimiento_persona').value.split('-');
+		let anio = parseInt(partes[0], 10);
 		let mes = parseInt(partes[1], 10);
-		let anio = parseInt(partes[2], 10);
+		let dia = parseInt(partes[2], 10);
 		let fecha = new Date(anio, mes-1, dia);
 		return ((fecha.getFullYear() == anio) && (fecha.getMonth() == mes-1) && (fecha.getDate() == dia));
 	}
 
 	/**
-	 * la fecha dd/mm/aaaa es anterior a la fecha actual
+	 * la fecha aaaa-mm-dd es anterior a la fecha actual
 	 * @returns {bool} true si es anterior a hoy, false si no
 	 */
 	personalize_fechaNacimiento_persona_fecha_anterior_actual(){
-		let partes = document.getElementById('fechaNacimiento_persona').value.split('/');
-		let fecha = new Date(parseInt(partes[2], 10), parseInt(partes[1], 10)-1, parseInt(partes[0], 10));
+		let partes = document.getElementById('fechaNacimiento_persona').value.split('-');
+		let fecha = new Date(parseInt(partes[0], 10), parseInt(partes[1], 10)-1, parseInt(partes[2], 10));
 		let hoy = new Date();
 		hoy.setHours(0,0,0,0);
 		return (fecha < hoy);
@@ -656,13 +722,13 @@ class persona extends AbstractEntidad{
 			this.dom.mostrar_error_campo('fechaNacimiento_persona','fechaNacimiento_persona_max_size_KO');
 			return "fechaNacimiento_persona_max_size_KO";
 		}
-		// solo numeros y el separador /
-		if (!(this.validations.format('fechaNacimiento_persona','^[0-9/]*$'))){
+		// solo numeros y el separador -
+		if (!(this.validations.format('fechaNacimiento_persona','^[0-9-]*$'))){
 			this.dom.mostrar_error_campo('fechaNacimiento_persona','fechaNacimiento_persona_format_KO');
 			return "fechaNacimiento_persona_format_KO";
 		}
 		// si la fecha esta completa tiene que existir
-		if ((this.validations.format('fechaNacimiento_persona','^[0-9]{2}/[0-9]{2}/[0-9]{4}$')) &&
+		if ((this.validations.format('fechaNacimiento_persona','^[0-9]{4}-[0-9]{2}-[0-9]{2}$')) &&
 			(!(this.personalize_fechaNacimiento_persona_fecha_valida()))){
 			this.dom.mostrar_error_campo('fechaNacimiento_persona','fechaNacimiento_persona_fecha_valida_KO');
 			return "fechaNacimiento_persona_fecha_valida_KO";

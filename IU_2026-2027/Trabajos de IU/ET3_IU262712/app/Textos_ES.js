@@ -103,7 +103,7 @@ var textos_ES = {
 	'label_dni': 'DNI',
 	'label_nombre_persona': 'Nombre',
 	'label_apellidos_persona': 'Apellidos',
-	'label_fechaNacimiento_persona': 'Fecha Nacimiento (dd/mm/aaaa)',
+	'label_fechaNacimiento_persona': 'Fecha Nacimiento',
 	'label_direccion_persona': 'Direcci\u00f3n',
 	'label_telefono_persona': 'Tel\u00e9fono',
 	'label_email_persona': 'Correo Electr\u00f3nico',
@@ -135,9 +135,9 @@ var textos_ES = {
 	'apellidos_persona_min_size_KO': 'Apellidos demasiado cortos. Deben tener entre 3 y 100 caracteres',
 	'apellidos_persona_max_size_KO': 'Apellidos demasiado largos. Deben tener entre 3 y 100 caracteres',
 	'apellidos_persona_format_KO': 'Formato inv\u00e1lido. Solo letras (con \u00f1 y acentos), puntos, guiones y espacios',
-	'fechaNacimiento_persona_min_size_KO': 'Fecha demasiado corta. Debe tener 10 caracteres con el formato dd/mm/aaaa',
-	'fechaNacimiento_persona_max_size_KO': 'Fecha demasiado larga. Debe tener 10 caracteres con el formato dd/mm/aaaa',
-	'fechaNacimiento_persona_format_KO': 'Formato inv\u00e1lido. Debe seguir el formato dd/mm/aaaa',
+	'fechaNacimiento_persona_min_size_KO': 'Fecha demasiado corta. Debe tener 10 caracteres con el formato aaaa-mm-dd',
+	'fechaNacimiento_persona_max_size_KO': 'Fecha demasiado larga. Debe tener 10 caracteres con el formato aaaa-mm-dd',
+	'fechaNacimiento_persona_format_KO': 'Formato inv\u00e1lido. Debe seguir el formato aaaa-mm-dd',
 	'fechaNacimiento_persona_fecha_valida_KO': 'La fecha no existe. Revise el d\u00eda y el mes',
 	'fechaNacimiento_persona_fecha_anterior_actual_KO': 'La fecha de nacimiento debe ser anterior a la fecha actual',
 	'direccion_persona_min_size_KO': 'Direcci\u00f3n demasiado corta. Debe tener entre 10 y 200 caracteres',
@@ -202,6 +202,20 @@ var textos_ES = {
 
 	// errores acciones (back)
 	// codigos comprobados con el back
+	// tabla de asignacion de las relaciones
+	'text_asignacion_funcionalidad': 'Funcionalidad',
+	'text_asignada': 'Asignada',
+	'text_asignacion_rol': 'Rol',
+	'text_permiso': 'Permiso',
+
+	// datos del equipo
+	'text_titulo_datos_equipo': 'Datos del equipo IU262712',
+	'text_datos_entrega': 'Entrega',
+	'text_datos_nombre': 'Nombre del alumno',
+	'text_datos_dni': 'DNI',
+	'text_datos_horas': 'Horas dedicadas',
+	'text_datos_vacio': 'No hay datos del equipo',
+
 	'RECORDSET_VACIO': 'No hay coincidencias para la b\u00fasqueda',
 	'SQL_KO': 'Error en la base de datos. No se ha podido realizar la acci\u00f3n',
 	'dni_EXISTE_en_persona_KO': 'Ya existe una persona con ese DNI',

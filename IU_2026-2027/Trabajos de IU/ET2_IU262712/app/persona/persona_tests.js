@@ -10,26 +10,26 @@
 let persona_def_tests = Array(
 
     // -------------------------------------------------------------
-    // ATRIBUTO: dni (input, 8 digitos y 1 letra mayuscula, letra valida)
+    // ATRIBUTO: dni (select con los usuarios: es clave foranea de usuario; 8 digitos y 1 letra mayuscula, letra valida)
     // -------------------------------------------------------------
     // ---------ADD-----------------------------
-    ['persona', 'dni', 'input', 1, 'cumple tama\u00f1o minimo', 'min_size', 'ADD', 'dni_min_size_KO', 'DNI demasiado corto. Debe tener 9 caracteres: 8 n\u00fameros y una letra'],
-    ['persona', 'dni', 'input', 2, 'cumple tama\u00f1o maximo', 'max_size', 'ADD', 'dni_max_size_KO', 'DNI demasiado largo. Debe tener 9 caracteres: 8 n\u00fameros y una letra'],
-    ['persona', 'dni', 'input', 3, 'cumple formato', 'format', 'ADD', 'dni_format_KO', 'Formato inv\u00e1lido. Debe tener 8 n\u00fameros seguidos de una letra may\u00fascula'],
-    ['persona', 'dni', 'input', 4, 'la letra corresponde con el numero', 'personalized', 'ADD', 'dni_letra_KO', 'La letra del DNI no se corresponde con los n\u00fameros'],
-    ['persona', 'dni', 'input', 5, 'es correcto', 'valid', 'ADD', true, 'DNI correcto'],
+    ['persona', 'dni', 'select', 1, 'cumple tama\u00f1o minimo', 'min_size', 'ADD', 'dni_min_size_KO', 'DNI demasiado corto. Debe tener 9 caracteres: 8 n\u00fameros y una letra'],
+    ['persona', 'dni', 'select', 2, 'cumple tama\u00f1o maximo', 'max_size', 'ADD', 'dni_max_size_KO', 'DNI demasiado largo. Debe tener 9 caracteres: 8 n\u00fameros y una letra'],
+    ['persona', 'dni', 'select', 3, 'cumple formato', 'format', 'ADD', 'dni_format_KO', 'Formato inv\u00e1lido. Debe tener 8 n\u00fameros seguidos de una letra may\u00fascula'],
+    ['persona', 'dni', 'select', 4, 'la letra corresponde con el numero', 'personalized', 'ADD', 'dni_letra_KO', 'La letra del DNI no se corresponde con los n\u00fameros'],
+    ['persona', 'dni', 'select', 5, 'es correcto', 'valid', 'ADD', true, 'DNI correcto'],
 
     // ---------EDIT----------------------------
-    ['persona', 'dni', 'input', 6, 'cumple tama\u00f1o minimo', 'min_size', 'EDIT', 'dni_min_size_KO', 'DNI demasiado corto. Debe tener 9 caracteres: 8 n\u00fameros y una letra'],
-    ['persona', 'dni', 'input', 7, 'cumple tama\u00f1o maximo', 'max_size', 'EDIT', 'dni_max_size_KO', 'DNI demasiado largo. Debe tener 9 caracteres: 8 n\u00fameros y una letra'],
-    ['persona', 'dni', 'input', 8, 'cumple formato', 'format', 'EDIT', 'dni_format_KO', 'Formato inv\u00e1lido. Debe tener 8 n\u00fameros seguidos de una letra may\u00fascula'],
-    ['persona', 'dni', 'input', 9, 'la letra corresponde con el numero', 'personalized', 'EDIT', 'dni_letra_KO', 'La letra del DNI no se corresponde con los n\u00fameros'],
-    ['persona', 'dni', 'input', 10, 'es correcto', 'valid', 'EDIT', true, 'DNI correcto'],
+    ['persona', 'dni', 'select', 6, 'cumple tama\u00f1o minimo', 'min_size', 'EDIT', 'dni_min_size_KO', 'DNI demasiado corto. Debe tener 9 caracteres: 8 n\u00fameros y una letra'],
+    ['persona', 'dni', 'select', 7, 'cumple tama\u00f1o maximo', 'max_size', 'EDIT', 'dni_max_size_KO', 'DNI demasiado largo. Debe tener 9 caracteres: 8 n\u00fameros y una letra'],
+    ['persona', 'dni', 'select', 8, 'cumple formato', 'format', 'EDIT', 'dni_format_KO', 'Formato inv\u00e1lido. Debe tener 8 n\u00fameros seguidos de una letra may\u00fascula'],
+    ['persona', 'dni', 'select', 9, 'la letra corresponde con el numero', 'personalized', 'EDIT', 'dni_letra_KO', 'La letra del DNI no se corresponde con los n\u00fameros'],
+    ['persona', 'dni', 'select', 10, 'es correcto', 'valid', 'EDIT', true, 'DNI correcto'],
 
     // ---------SEARCH--------------------------
-    ['persona', 'dni', 'input', 11, 'cumple tama\u00f1o maximo', 'max_size', 'SEARCH', 'dni_max_size_KO', 'DNI demasiado largo. Como m\u00e1ximo 9 caracteres'],
-    ['persona', 'dni', 'input', 12, 'cumple formato', 'format', 'SEARCH', 'dni_format_KO', 'Formato inv\u00e1lido. Solo n\u00fameros y, al final, una letra may\u00fascula'],
-    ['persona', 'dni', 'input', 13, 'es correcto', 'valid', 'SEARCH', true, 'DNI correcto'],
+    ['persona', 'dni', 'select', 11, 'cumple tama\u00f1o maximo', 'max_size', 'SEARCH', 'dni_max_size_KO', 'DNI demasiado largo. Como m\u00e1ximo 9 caracteres'],
+    ['persona', 'dni', 'select', 12, 'cumple formato', 'format', 'SEARCH', 'dni_format_KO', 'Formato inv\u00e1lido. Solo n\u00fameros y, al final, una letra may\u00fascula'],
+    ['persona', 'dni', 'select', 13, 'es correcto', 'valid', 'SEARCH', true, 'DNI correcto'],
 
     // -------------------------------------------------------------
     // ATRIBUTO: nombre_persona (input, min 2 max 45, letras con ñ, acentos, puntos, guiones y espacio)
@@ -72,27 +72,27 @@ let persona_def_tests = Array(
     ['persona', 'apellidos_persona', 'textarea', 35, 'es correcto', 'valid', 'SEARCH', true, 'Apellidos correctos'],
 
     // -------------------------------------------------------------
-    // ATRIBUTO: fechaNacimiento_persona (input, dd/mm/aaaa, fecha existente y anterior a hoy)
+    // ATRIBUTO: fechaNacimiento_persona (input date: calendario, aaaa-mm-dd, fecha existente y anterior a hoy)
     // -------------------------------------------------------------
     // ---------ADD-----------------------------
-    ['persona', 'fechaNacimiento_persona', 'input', 36, 'cumple tama\u00f1o minimo', 'min_size', 'ADD', 'fechaNacimiento_persona_min_size_KO', 'Fecha demasiado corta. Debe tener 10 caracteres con el formato dd/mm/aaaa'],
-    ['persona', 'fechaNacimiento_persona', 'input', 37, 'cumple tama\u00f1o maximo', 'max_size', 'ADD', 'fechaNacimiento_persona_max_size_KO', 'Fecha demasiado larga. Debe tener 10 caracteres con el formato dd/mm/aaaa'],
-    ['persona', 'fechaNacimiento_persona', 'input', 38, 'cumple formato', 'format', 'ADD', 'fechaNacimiento_persona_format_KO', 'Formato inv\u00e1lido. Debe seguir el formato dd/mm/aaaa'],
+    ['persona', 'fechaNacimiento_persona', 'input', 36, 'cumple tama\u00f1o minimo', 'min_size', 'ADD', 'fechaNacimiento_persona_min_size_KO', 'Fecha demasiado corta. Debe tener 10 caracteres con el formato aaaa-mm-dd'],
+    ['persona', 'fechaNacimiento_persona', 'input', 37, 'cumple tama\u00f1o maximo', 'max_size', 'ADD', 'fechaNacimiento_persona_max_size_KO', 'Fecha demasiado larga. Debe tener 10 caracteres con el formato aaaa-mm-dd'],
+    ['persona', 'fechaNacimiento_persona', 'input', 38, 'cumple formato', 'format', 'ADD', 'fechaNacimiento_persona_format_KO', 'Formato inv\u00e1lido. Debe seguir el formato aaaa-mm-dd'],
     ['persona', 'fechaNacimiento_persona', 'input', 39, 'la fecha existe en el calendario', 'personalized', 'ADD', 'fechaNacimiento_persona_fecha_valida_KO', 'La fecha no existe. Revise el d\u00eda y el mes'],
     ['persona', 'fechaNacimiento_persona', 'input', 40, 'la fecha es anterior a la actual', 'personalized', 'ADD', 'fechaNacimiento_persona_fecha_anterior_actual_KO', 'La fecha de nacimiento debe ser anterior a la fecha actual'],
     ['persona', 'fechaNacimiento_persona', 'input', 41, 'es correcto', 'valid', 'ADD', true, 'Fecha de nacimiento correcta'],
 
     // ---------EDIT----------------------------
-    ['persona', 'fechaNacimiento_persona', 'input', 42, 'cumple tama\u00f1o minimo', 'min_size', 'EDIT', 'fechaNacimiento_persona_min_size_KO', 'Fecha demasiado corta. Debe tener 10 caracteres con el formato dd/mm/aaaa'],
-    ['persona', 'fechaNacimiento_persona', 'input', 43, 'cumple tama\u00f1o maximo', 'max_size', 'EDIT', 'fechaNacimiento_persona_max_size_KO', 'Fecha demasiado larga. Debe tener 10 caracteres con el formato dd/mm/aaaa'],
-    ['persona', 'fechaNacimiento_persona', 'input', 44, 'cumple formato', 'format', 'EDIT', 'fechaNacimiento_persona_format_KO', 'Formato inv\u00e1lido. Debe seguir el formato dd/mm/aaaa'],
+    ['persona', 'fechaNacimiento_persona', 'input', 42, 'cumple tama\u00f1o minimo', 'min_size', 'EDIT', 'fechaNacimiento_persona_min_size_KO', 'Fecha demasiado corta. Debe tener 10 caracteres con el formato aaaa-mm-dd'],
+    ['persona', 'fechaNacimiento_persona', 'input', 43, 'cumple tama\u00f1o maximo', 'max_size', 'EDIT', 'fechaNacimiento_persona_max_size_KO', 'Fecha demasiado larga. Debe tener 10 caracteres con el formato aaaa-mm-dd'],
+    ['persona', 'fechaNacimiento_persona', 'input', 44, 'cumple formato', 'format', 'EDIT', 'fechaNacimiento_persona_format_KO', 'Formato inv\u00e1lido. Debe seguir el formato aaaa-mm-dd'],
     ['persona', 'fechaNacimiento_persona', 'input', 45, 'la fecha existe en el calendario', 'personalized', 'EDIT', 'fechaNacimiento_persona_fecha_valida_KO', 'La fecha no existe. Revise el d\u00eda y el mes'],
     ['persona', 'fechaNacimiento_persona', 'input', 46, 'la fecha es anterior a la actual', 'personalized', 'EDIT', 'fechaNacimiento_persona_fecha_anterior_actual_KO', 'La fecha de nacimiento debe ser anterior a la fecha actual'],
     ['persona', 'fechaNacimiento_persona', 'input', 47, 'es correcto', 'valid', 'EDIT', true, 'Fecha de nacimiento correcta'],
 
     // ---------SEARCH--------------------------
     ['persona', 'fechaNacimiento_persona', 'input', 48, 'cumple tama\u00f1o maximo', 'max_size', 'SEARCH', 'fechaNacimiento_persona_max_size_KO', 'Fecha demasiado larga. Como m\u00e1ximo 10 caracteres'],
-    ['persona', 'fechaNacimiento_persona', 'input', 49, 'cumple formato', 'format', 'SEARCH', 'fechaNacimiento_persona_format_KO', 'Formato inv\u00e1lido. Solo n\u00fameros y el separador /'],
+    ['persona', 'fechaNacimiento_persona', 'input', 49, 'cumple formato', 'format', 'SEARCH', 'fechaNacimiento_persona_format_KO', 'Formato inv\u00e1lido. Solo n\u00fameros y el separador -'],
     ['persona', 'fechaNacimiento_persona', 'input', 50, 'si la fecha est\u00e1 completa existe en el calendario', 'personalized', 'SEARCH', 'fechaNacimiento_persona_fecha_valida_KO', 'La fecha no existe. Revise el d\u00eda y el mes'],
     ['persona', 'fechaNacimiento_persona', 'input', 51, 'es correcto', 'valid', 'SEARCH', true, 'Fecha de nacimiento correcta'],
 
@@ -279,32 +279,32 @@ let persona_pruebas = Array(
     // ATRIBUTO: fechaNacimiento_persona
     // -------------------------------------------------------------
     // ---------ADD-----------------------------
-    ['persona', 'fechaNacimiento_persona', 36, 52, 'ADD', { fechaNacimiento_persona: '1/1/2000' }, 'fechaNacimiento_persona_min_size_KO'],
-    ['persona', 'fechaNacimiento_persona', 37, 53, 'ADD', { fechaNacimiento_persona: '01/01/20000' }, 'fechaNacimiento_persona_max_size_KO'],
+    ['persona', 'fechaNacimiento_persona', 36, 52, 'ADD', { fechaNacimiento_persona: '2000-1-1' }, 'fechaNacimiento_persona_min_size_KO'],
+    ['persona', 'fechaNacimiento_persona', 37, 53, 'ADD', { fechaNacimiento_persona: '20000-01-01' }, 'fechaNacimiento_persona_max_size_KO'],
     ['persona', 'fechaNacimiento_persona', 38, 54, 'ADD', { fechaNacimiento_persona: '01-01-2000' }, 'fechaNacimiento_persona_format_KO'],
     ['persona', 'fechaNacimiento_persona', 38, 55, 'ADD', { fechaNacimiento_persona: '2000/01/01' }, 'fechaNacimiento_persona_format_KO'],
-    ['persona', 'fechaNacimiento_persona', 39, 56, 'ADD', { fechaNacimiento_persona: '32/01/2000' }, 'fechaNacimiento_persona_fecha_valida_KO'],
-    ['persona', 'fechaNacimiento_persona', 39, 57, 'ADD', { fechaNacimiento_persona: '15/13/2000' }, 'fechaNacimiento_persona_fecha_valida_KO'],
-    ['persona', 'fechaNacimiento_persona', 39, 58, 'ADD', { fechaNacimiento_persona: '29/02/2021' }, 'fechaNacimiento_persona_fecha_valida_KO'],
-    ['persona', 'fechaNacimiento_persona', 40, 59, 'ADD', { fechaNacimiento_persona: '01/01/2099' }, 'fechaNacimiento_persona_fecha_anterior_actual_KO'],
-    ['persona', 'fechaNacimiento_persona', 41, 60, 'ADD', { fechaNacimiento_persona: '29/02/2000' }, true],
-    ['persona', 'fechaNacimiento_persona', 41, 61, 'ADD', { fechaNacimiento_persona: '07/10/1985' }, true],
+    ['persona', 'fechaNacimiento_persona', 39, 56, 'ADD', { fechaNacimiento_persona: '2000-01-32' }, 'fechaNacimiento_persona_fecha_valida_KO'],
+    ['persona', 'fechaNacimiento_persona', 39, 57, 'ADD', { fechaNacimiento_persona: '2000-13-15' }, 'fechaNacimiento_persona_fecha_valida_KO'],
+    ['persona', 'fechaNacimiento_persona', 39, 58, 'ADD', { fechaNacimiento_persona: '2021-02-29' }, 'fechaNacimiento_persona_fecha_valida_KO'],
+    ['persona', 'fechaNacimiento_persona', 40, 59, 'ADD', { fechaNacimiento_persona: '2099-01-01' }, 'fechaNacimiento_persona_fecha_anterior_actual_KO'],
+    ['persona', 'fechaNacimiento_persona', 41, 60, 'ADD', { fechaNacimiento_persona: '2000-02-29' }, true],
+    ['persona', 'fechaNacimiento_persona', 41, 61, 'ADD', { fechaNacimiento_persona: '1985-10-07' }, true],
 
     // ---------EDIT----------------------------
-    ['persona', 'fechaNacimiento_persona', 42, 62, 'EDIT', { fechaNacimiento_persona: '1/1/2000' }, 'fechaNacimiento_persona_min_size_KO'],
-    ['persona', 'fechaNacimiento_persona', 43, 63, 'EDIT', { fechaNacimiento_persona: '01/01/20000' }, 'fechaNacimiento_persona_max_size_KO'],
-    ['persona', 'fechaNacimiento_persona', 44, 64, 'EDIT', { fechaNacimiento_persona: '03 12 2000' }, 'fechaNacimiento_persona_format_KO'],
-    ['persona', 'fechaNacimiento_persona', 45, 65, 'EDIT', { fechaNacimiento_persona: '31/04/2000' }, 'fechaNacimiento_persona_fecha_valida_KO'],
-    ['persona', 'fechaNacimiento_persona', 46, 66, 'EDIT', { fechaNacimiento_persona: '01/01/2099' }, 'fechaNacimiento_persona_fecha_anterior_actual_KO'],
-    ['persona', 'fechaNacimiento_persona', 47, 67, 'EDIT', { fechaNacimiento_persona: '05/10/2000' }, true],
+    ['persona', 'fechaNacimiento_persona', 42, 62, 'EDIT', { fechaNacimiento_persona: '2000-1-1' }, 'fechaNacimiento_persona_min_size_KO'],
+    ['persona', 'fechaNacimiento_persona', 43, 63, 'EDIT', { fechaNacimiento_persona: '20000-01-01' }, 'fechaNacimiento_persona_max_size_KO'],
+    ['persona', 'fechaNacimiento_persona', 44, 64, 'EDIT', { fechaNacimiento_persona: '2000 12 03' }, 'fechaNacimiento_persona_format_KO'],
+    ['persona', 'fechaNacimiento_persona', 45, 65, 'EDIT', { fechaNacimiento_persona: '2000-04-31' }, 'fechaNacimiento_persona_fecha_valida_KO'],
+    ['persona', 'fechaNacimiento_persona', 46, 66, 'EDIT', { fechaNacimiento_persona: '2099-01-01' }, 'fechaNacimiento_persona_fecha_anterior_actual_KO'],
+    ['persona', 'fechaNacimiento_persona', 47, 67, 'EDIT', { fechaNacimiento_persona: '2000-10-05' }, true],
 
     // ---------SEARCH--------------------------
-    ['persona', 'fechaNacimiento_persona', 48, 68, 'SEARCH', { fechaNacimiento_persona: '01/01/20000' }, 'fechaNacimiento_persona_max_size_KO'],
-    ['persona', 'fechaNacimiento_persona', 49, 69, 'SEARCH', { fechaNacimiento_persona: '07.12.2020' }, 'fechaNacimiento_persona_format_KO'],
-    ['persona', 'fechaNacimiento_persona', 50, 70, 'SEARCH', { fechaNacimiento_persona: '31/02/2000' }, 'fechaNacimiento_persona_fecha_valida_KO'],
+    ['persona', 'fechaNacimiento_persona', 48, 68, 'SEARCH', { fechaNacimiento_persona: '20000-01-01' }, 'fechaNacimiento_persona_max_size_KO'],
+    ['persona', 'fechaNacimiento_persona', 49, 69, 'SEARCH', { fechaNacimiento_persona: '2020.12.07' }, 'fechaNacimiento_persona_format_KO'],
+    ['persona', 'fechaNacimiento_persona', 50, 70, 'SEARCH', { fechaNacimiento_persona: '2000-02-31' }, 'fechaNacimiento_persona_fecha_valida_KO'],
     ['persona', 'fechaNacimiento_persona', 51, 71, 'SEARCH', { fechaNacimiento_persona: '' }, true],
-    ['persona', 'fechaNacimiento_persona', 51, 72, 'SEARCH', { fechaNacimiento_persona: '/2000' }, true],
-    ['persona', 'fechaNacimiento_persona', 51, 73, 'SEARCH', { fechaNacimiento_persona: '17/09/2000' }, true],
+    ['persona', 'fechaNacimiento_persona', 51, 72, 'SEARCH', { fechaNacimiento_persona: '2000-' }, true],
+    ['persona', 'fechaNacimiento_persona', 51, 73, 'SEARCH', { fechaNacimiento_persona: '2000-09-17' }, true],
 
     // -------------------------------------------------------------
     // ATRIBUTO: direccion_persona

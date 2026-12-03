@@ -10,7 +10,7 @@
 let usuario_def_tests = Array(
 
     // -------------------------------------------------------------
-    // ATRIBUTO: dni (input, 8 digitos y 1 letra mayuscula, letra valida)
+    // ATRIBUTO: dni (ADD: input para un dni nuevo; EDIT y SEARCH: select; 8 digitos y 1 letra mayuscula, letra valida)
     // -------------------------------------------------------------
     // ---------ADD-----------------------------
     ['usuario', 'dni', 'input', 1, 'cumple tama\u00f1o minimo', 'min_size', 'ADD', 'dni_min_size_KO', 'DNI demasiado corto. Debe tener 9 caracteres: 8 n\u00fameros y una letra'],
@@ -20,16 +20,16 @@ let usuario_def_tests = Array(
     ['usuario', 'dni', 'input', 5, 'es correcto', 'valid', 'ADD', true, 'DNI correcto'],
 
     // ---------EDIT----------------------------
-    ['usuario', 'dni', 'input', 6, 'cumple tama\u00f1o minimo', 'min_size', 'EDIT', 'dni_min_size_KO', 'DNI demasiado corto. Debe tener 9 caracteres: 8 n\u00fameros y una letra'],
-    ['usuario', 'dni', 'input', 7, 'cumple tama\u00f1o maximo', 'max_size', 'EDIT', 'dni_max_size_KO', 'DNI demasiado largo. Debe tener 9 caracteres: 8 n\u00fameros y una letra'],
-    ['usuario', 'dni', 'input', 8, 'cumple formato', 'format', 'EDIT', 'dni_format_KO', 'Formato inv\u00e1lido. Debe tener 8 n\u00fameros seguidos de una letra may\u00fascula'],
-    ['usuario', 'dni', 'input', 9, 'la letra corresponde con el numero', 'personalized', 'EDIT', 'dni_letra_KO', 'La letra del DNI no se corresponde con los n\u00fameros'],
-    ['usuario', 'dni', 'input', 10, 'es correcto', 'valid', 'EDIT', true, 'DNI correcto'],
+    ['usuario', 'dni', 'select', 6, 'cumple tama\u00f1o minimo', 'min_size', 'EDIT', 'dni_min_size_KO', 'DNI demasiado corto. Debe tener 9 caracteres: 8 n\u00fameros y una letra'],
+    ['usuario', 'dni', 'select', 7, 'cumple tama\u00f1o maximo', 'max_size', 'EDIT', 'dni_max_size_KO', 'DNI demasiado largo. Debe tener 9 caracteres: 8 n\u00fameros y una letra'],
+    ['usuario', 'dni', 'select', 8, 'cumple formato', 'format', 'EDIT', 'dni_format_KO', 'Formato inv\u00e1lido. Debe tener 8 n\u00fameros seguidos de una letra may\u00fascula'],
+    ['usuario', 'dni', 'select', 9, 'la letra corresponde con el numero', 'personalized', 'EDIT', 'dni_letra_KO', 'La letra del DNI no se corresponde con los n\u00fameros'],
+    ['usuario', 'dni', 'select', 10, 'es correcto', 'valid', 'EDIT', true, 'DNI correcto'],
 
     // ---------SEARCH--------------------------
-    ['usuario', 'dni', 'input', 11, 'cumple tama\u00f1o maximo', 'max_size', 'SEARCH', 'dni_max_size_KO', 'DNI demasiado largo. Como m\u00e1ximo 9 caracteres'],
-    ['usuario', 'dni', 'input', 12, 'cumple formato', 'format', 'SEARCH', 'dni_format_KO', 'Formato inv\u00e1lido. Solo n\u00fameros y, al final, una letra may\u00fascula'],
-    ['usuario', 'dni', 'input', 13, 'es correcto', 'valid', 'SEARCH', true, 'DNI correcto'],
+    ['usuario', 'dni', 'select', 11, 'cumple tama\u00f1o maximo', 'max_size', 'SEARCH', 'dni_max_size_KO', 'DNI demasiado largo. Como m\u00e1ximo 9 caracteres'],
+    ['usuario', 'dni', 'select', 12, 'cumple formato', 'format', 'SEARCH', 'dni_format_KO', 'Formato inv\u00e1lido. Solo n\u00fameros y, al final, una letra may\u00fascula'],
+    ['usuario', 'dni', 'select', 13, 'es correcto', 'valid', 'SEARCH', true, 'DNI correcto'],
 
     // -------------------------------------------------------------
     // ATRIBUTO: usuario (input, min 5 max 45, solo letras sin ñ ni acentos)

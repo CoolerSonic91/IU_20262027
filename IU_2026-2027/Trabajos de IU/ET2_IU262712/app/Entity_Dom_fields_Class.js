@@ -7,6 +7,38 @@ class entity_dom_fields extends dom_fields{
 	}
 
 	/**
+	 * Refactorizado: vuelve a mostrar el selector de columnas antes de rellenarlo, porque las
+	 * entidades con tabla de asignacion (relaciones) lo ocultan al no tener columnas seleccionables.
+	 *
+	 * @param {Array} columnasamostrar atributos que se muestran en la tabla
+	 * @param {Array} atributos todos los atributos de la entidad
+	 */
+	crearSeleccionablecolumnas(columnasamostrar, atributos){
+		// se quita el display puesto al ocultarlos para que recuperen el estilo de la hoja css
+		document.getElementById('label_seleccioncolumnas').style.display = '';
+		document.getElementById('seleccioncolumnas').style.display = '';
+		return super.crearSeleccionablecolumnas(columnasamostrar, atributos);
+	}
+
+	/**
+	 * Refactorizado: antes de pintar la tabla se quita la class RECORDSET_VACIO que AbstractEntidad
+	 * deja en el contenedor tras una busqueda sin resultados y que nunca se quita. Si se mantiene,
+	 * setLang sustituye la tabla entera por el texto de 'no hay coincidencias' y ninguna busqueda
+	 * posterior (de esta ni de otra entidad) se ve hasta recargar la pagina.
+	 *
+	 * @param {string} idcomponente id del elemento donde se coloca la tabla
+	 * @param {object} test_result filas a mostrar
+	 * @param {object} marked opcional, columnas cuyo aspecto se cambia segun su valor
+	 */
+	showData(idcomponente, test_result, marked=null){
+		let contenedor = document.getElementById(idcomponente);
+		if ((contenedor !== null) && (contenedor.classList.contains('RECORDSET_VACIO'))){
+			contenedor.classList.remove('RECORDSET_VACIO');
+		}
+		return super.showData(idcomponente, test_result, marked);
+	}
+
+	/**
 	 * refactorizado: ademas de los tags que trata dom_fields se crean los select
 	 * (claves foraneas) con una opcion que tiene el valor de la prueba seleccionada.
 	 *

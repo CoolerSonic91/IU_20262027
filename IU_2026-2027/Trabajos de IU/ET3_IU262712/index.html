@@ -38,6 +38,10 @@
 	<script type="text/javascript" src="./app/Entity_Dom_fields_Class.js"></script>
 	<script type="text/javascript" src="./app/Entity_Validations_Class.js"></script>
 
+	<!-- datos del equipo (fichero a nivel de index.html) -->
+	<script type="text/javascript" src="./ET3_Datos_IU262712.js"></script>
+	<script type="text/javascript" src="./Core/Datos_Equipo_Class.js"></script>
+
 
 	<!-- este es el script que carga las librerias ajax que usamos para acceder al back -->
 	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
@@ -68,6 +72,11 @@
 	  		</ol>
 	  	</ol>
 	</aside>
+	<section id="datos_equipo" class='bordeado'>
+		<span class='text_titulo_datos_equipo'></span>
+		<div id="contenedor_datos_equipo"></div>
+	</section>
+
 	<section id="IU_manage_entity">
 		<section id="IU_manage_head">
 			<div id='title_page' class='bordeado'><span id = "text_title_page">titulo de pagina de entidad  XXXX</span>
@@ -131,6 +140,9 @@
 				document.getElementById('div-menu').style.display = 'none';
 			}
 		}
+
+		// datos de los alumnos leidos de ET3_Datos_IU262712.js
+		new Datos_Equipo('IU262712').mostrar('contenedor_datos_equipo');
 
 		setLang();
 	</script>
