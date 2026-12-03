@@ -1,4 +1,22 @@
 /*
+    IU.css - hoja de estilos unica de la ET3 (grupo IU262712)
+
+    Une, en el mismo orden en que se cargaban en las clases de practica de CSS (Semana 8):
+      1. Base del proyecto (IU.css del profesor: formulario modal y modal de error)
+      2. Estructura general de la pagina (estilo-1 de las clases de CSS, con la paleta del grupo)
+      3. Tabla de gestion y formularios (estilo-2 de las clases de CSS)
+      4. Resultados de los test (estilo-tests de las clases de CSS)
+      5. Estilos propios del grupo IU262712
+
+    El orden importa: si una propiedad se repite, gana la ultima definida.
+*/
+
+
+/* ======================================================================
+   1. Base del proyecto (IU.css del profesor: formulario modal y modal de error)
+   ====================================================================== */
+
+/*
 
 index.html
 divs
@@ -96,3 +114,1155 @@ modal error
 		display: none;
 		z-index: 9998;
 	}
+
+
+/* ======================================================================
+   2. Estructura general de la pagina (estilo-1 de las clases de CSS, con la paleta del grupo)
+   ====================================================================== */
+
+/*
+Estructura de selectores CSS y estilos:
+
+[selector] (, [selector] ... ) {
+    propiedad: valor;
+    propiedad: valor;
+    ...
+
+    & [selector_anidado] { 
+        // ¡El espacio (o su ausencia) entre el & y el selector es importante!
+        // Indica si seguimos en el mismo nivel o bajamos uno en la jerarquía
+
+        propiedad: valor;
+        propiedad: valor;
+        ...
+    }
+    ...
+}
+*/
+
+/* 
+    Selector :root - Nos permite definir variables CSS globales.
+    Así podemos cambiar los colores de toda la web fácilmente, por ejemplo.
+    
+    El formato para definir variables es:
+        --nombre-variable: valor;
+    El doble guion al inicio es obligatorio.
+    
+    Para usar una variable, se usa la función var():
+    color: var(--nombre-variable);
+*/
+:root {
+    --light-color: #FFFFFF;
+    --medium-color: #e3deff;
+    --dark-color: #6a82d4;
+    --emphasis-color-1: #babcf7;
+    --emphasis-color-2: #dbcef6;
+}
+
+/* Paleta alternativa */
+/* :root {
+    --light-color: #F0F8F1;
+    --medium-color: #A4C5AB;
+    --dark-color: #183D2B;
+    --emphasis-color-1: #4D9970;
+    --emphasis-color-2: #D5EFDC;
+} */
+
+/* 
+    Selector universal * - Aplica estilos a todos los elementos de la página, 
+    individualmente (En ocasiones, los elementos también heredan estilos de sus padres,
+    pero en este caso forzamos la aplicación de estilos a cada uno individualmente).
+*/
+* {
+    color: var(--dark-color); /* Color de texto por defecto */
+    font-family: sans-serif; /* Fuente por defecto */
+}
+
+/*
+    Selectores de elementos HTML - Aplica estilos a todos los elementos de ese tipo.
+*/
+body {
+    /* Estilos del body */
+    background-color: var(--light-color); /* Color de fondo */
+    margin: 0; /* Elimina el margen por defecto del body */
+}
+
+/*
+    Selectores de ID (#id) - Aplica estilos al elemento con ese ID.
+*/
+#header_page {
+    display: flex; /* Distribución flexible de elementos */
+    flex-direction: row; /* Distribuye elementos en fila */
+    align-items: center; /* Centra verticalmente los elementos */
+    background-color: var(--dark-color); /* Color de fondo del header */
+    padding: 16pt; /* Relleno del header */
+    border: 0; /* Sin bordes */
+    user-select: none; /* Evita selección de texto */
+}
+
+/*
+    Selector de hijo directo (>) - Aplica estilos a los elementos 
+    que son hijos directos del elemento padre.
+*/
+#header_page > span {
+    transition: font-size 300ms; /* Transición suave al cambiar tamaño fuente */
+    flex-grow: 1; /* Crece para ocupar todo el ancho posible */
+    font-size: 40pt; /* Tamaño fuente título web */
+    text-align: left; /* Alinear título a la izquierda */
+    font-weight: bold; /* Negrita */
+    color: var(--light-color); /* Color de texto del header */
+}
+
+/*
+    Media query para pantallas pequeñas
+    Las medias queries permiten aplicar estilos CSS
+    dependiendo de las características del dispositivo,
+    ejemplo: tamaño de pantalla, orientación, resolución, etc.
+*/
+@media (max-width: 600pt) {
+    /* 
+        Si la pantalla es menor o igual a 600pt de ancho aplica este estilo, 
+        reduciendo el tamaño de la fuente del título de la web para que se vea bien.
+    */
+    #header_page > span {
+        font-size: 30pt; /* Tamaño fuente título web */
+
+        /* Formas de indicar tamaños:
+            - pt: puntos (1pt = 1/72 pulgadas)
+            - px: píxeles (1px = 1 píxel de la pantalla)
+            - em: unidades relativas al tamaño de fuente actual (1em = tamaño fuente actual)
+            - %: porcentaje relativo a su contenedor padre
+        */
+    }
+}
+
+/* Estilos para las banderas de idiomas en el header */
+#header_page > img {
+    width: 30pt; /* Ancho de las banderas */
+    height: 30pt; /* Alto de las banderas */
+    padding-left: 5pt; /* Relleno izquierdo de las banderas */
+    padding-right: 5pt; /* Relleno derecho de las banderas */
+    cursor: pointer; /* Usar el icono de cursor "pointer" */
+    transition-property: width, height, padding; /* Propiedades a animar */
+    transition-duration: 300ms; /* Duración de la animación */
+    user-select: none; /* Evita selección de imagen */
+    -webkit-user-drag: none; /* Impide arrastrar la imagen */
+
+    /* 
+        :hover - Estilos al pasar el ratón por encima
+
+        Pseudo-clases CSS: Permiten definir estilos para estados especiales de un elemento.
+        Formato: selector:pseudo-clase { ... }
+        Ejemplos comunes: :hover, :active, :focus, :visited, :first-child, :last-child, etc.
+    */
+    &:hover {
+        width: 40pt; /* Ancho de las banderas */
+        height: 40pt; /* Alto de las banderas */
+        padding: 0; /* Sustituye el padding por ancho y alto, para mantener el tamaño */
+    }
+
+    /* :active - Estilos al hacer clic en la imagen */
+    &:active {
+        width: 28pt; /* Ancho de las banderas */
+        height: 28pt; /* Alto de las banderas */
+        padding-left: 6pt; /* Relleno izquierdo de las banderas */
+        padding-right: 6pt; /* Relleno derecho de las banderas */
+    }
+}
+
+/* Estilos para la barra de navegación (Opciones)*/
+nav {
+    text-align: center; /* Alinear texto opciones al centro */
+    padding: 8pt; /* Añadir relleno */
+    font-size: 16pt; /* Tamaño fuente opciones */
+    background-color: var(--emphasis-color-1); /* Color de fondo */
+    border: 0; /* Sin bordes */
+    user-select: none; /* Evita selección de texto */
+}
+
+/* Estilos para el elemento clickable dentro de la barra de navegación */
+nav > span {
+    display: block; /* Mostrar como bloque para ocupar todo el ancho */
+    cursor: pointer; /* Usar el icono de cursor "pointer" */
+    text-transform: uppercase; /* Convertir texto a mayúsculas */
+    font-weight: bold; /* Negrita */
+
+    /* :hover - Estilos al pasar el ratón por encima */
+    &:hover {
+        text-decoration: underline; /* Subrayar el texto */
+    }
+}
+
+/* Estilos para las opciones del menú */
+#div-menu {
+    overflow: hidden; /* Ocultar contenido que sobresalga, para la animación */
+    padding: 0; /* Elimina padding */
+
+    /* Contenedor del menú */
+    & > ol {
+        margin: 0; /* Elimina margen */
+        padding: 0; /* Elimina padding */
+        border-left: var(--emphasis-color-1) 2pt solid; /* Borde izquierdo */
+        border-right: var(--emphasis-color-1) 2pt solid; /* Borde derecho */
+    }
+
+    /* Estilos para los elementos de la lista */
+    & li {
+        margin: 0; /* Elimina margen */
+        padding: 0; /* Elimina padding */
+        list-style-type: none; /* Elimina viñetas de la lista */
+    }
+
+    /* Estilos para los spans dentro de los elementos de la lista */
+    & li span {
+        display: block; /* Mostrar como bloque para ocupar todo el ancho */
+        height: 20pt; /* Altura del elemento */
+        line-height: 20pt; /* Alinear texto verticalmente haciendo la línea igual de alta */
+        
+        transition-property: height, padding-bottom, padding-top; /* Propiedades a animar */
+        transition-duration: 500ms; /* Duración de la animación */
+        overflow: hidden; /* Ocultar contenido que sobresalga, para la animación */
+        
+        margin: 0; /* Elimina margen */
+        padding-bottom: 8pt; /* Relleno inferior */
+        padding-top: 8pt; /* Relleno superior */
+        padding-left: 20pt; /* Relleno izquierdo */
+        border-bottom: var(--emphasis-color-1) 2pt solid; /* Borde inferior */
+        
+        cursor: pointer; /* Usar el icono de cursor "pointer" */
+        font-size: 14pt; /* Tamaño fuente */
+        user-select: none; /* Evita selección de texto */
+    }
+
+    /* Estilos especiales para el primer elemento de la lista */
+    & li:first-child span {
+        padding-top: 8pt; /* Relleno superior */
+    }
+
+    /* 
+        Estilos de span cuando el menú está oculto.
+        
+        Selector de clase (.hidden) - Aplica estilos a los elementos con esa clase.
+        Formato: .nombre-clase { ... }
+
+        Se puede combinar con otros selectores, como en este caso,
+        para aplicar estilos sólo cuando el elemento padre tiene esa clase.
+        Formato: selector.nombre-clase { ... }
+
+        Los espacios entre selectores son importantes:
+        - Sin espacio: el selector con clase es el mismo elemento
+        - Con espacio: el selector con clase es un hijo (en algún nivel) del elemento padre
+    */
+    &.hidden li span {
+        /* Colapsamos el menú */
+        height: 0; /* Altura del elemento */
+        padding-bottom: 0; /* Relleno inferior */
+        padding-top: 0; /* Relleno superior */
+        border: 0 /* Sin bordes */
+    }
+
+    /* Estilos de span al pasar el ratón por encima */
+    & li span:hover {
+        background-color: var(--emphasis-color-2); /* Color de fondo al pasar el ratón */
+    }
+
+    /* Estilos para elementos deshabilitados */
+    & li.disabled span {
+        cursor: not-allowed; /* Icono de cursor "not-allowed" */
+        background-color: lightgray; /* Color de fondo gris */
+        color: rgb(52, 52, 52); /* Color de texto gris oscuro */
+    }
+}
+
+/* Estilos para la sección de gestión de la IU */
+
+/* Estilos para el título de la página de gestión */
+#title_page {
+    text-align: center; /* Alinear texto al centro */
+    font-size: 20pt; /* Tamaño fuente */
+    text-decoration: underline; /* Subrayar texto */
+
+    padding: 10pt; /* Relleno */
+    border: 0; /* Sin bordes */
+    
+    user-select: none; /* Evita selección de texto */
+}
+
+/* Contenedor de cabecera de gestión (Incluye título y controles) */
+#IU_manage_head {
+    display: flex; /* Distribución flexible de elementos */
+    flex-direction: column; /* Distribuye elementos en columna */
+    
+    background-color: var(--emphasis-color-2); /* Color de fondo */
+    border: 2pt solid var(--emphasis-color-1); /* Borde */
+    border-top: 0; /* Sin borde superior */
+    padding: 10pt; /* Relleno */
+}
+
+/* Contenedor de controles de gestión */
+#add_search_columns {
+    display: grid; /* Distribución en cuadrícula */
+    grid-template-columns: 40pt 40pt 40pt 40pt auto 100pt; /* Definición de columnas */
+    /* Definición de áreas de la cuadrícula */
+    grid-template-areas: 
+        "add search test_unit test select_title select_cols";
+    row-gap: 10pt; /* Espacio entre filas */
+
+    place-items: center; /* Centrar elementos en sus celdas */
+
+    /* Estilos para el label del select */
+    & > label {
+        grid-area: select_title; /* Área de la cuadrícula */
+        text-align: right; /* Alinear texto a la derecha */
+        
+        width: 100%; /* Ocupa todo el ancho de su celda */
+        margin-right: 10pt; /* Margen derecho */
+        
+        font-weight: bold; /* Negrita */
+        user-select: none; /* Evita selección de texto */
+
+        /* 
+            Pseudo-elemento ::after - Permite añadir contenido después del elemento.
+            Formato: [selector]::after { ... }
+
+            Los pseudo-elementos son elementos virtuales que no existen en el HTML,
+            pero que podemos crear y estilizar con CSS.
+            Son diferentes de las pseudo-clases, que definen estados especiales de un elemento.
+
+            Los pseudo-elementos no tienen pseudo-clases, pero pueden combinarse con ellas.
+            Por ejemplo: [selector]:hover::after { ... }
+
+            Ejemplos de pseudo-elementos comunes: ::before, ::after, 
+            ::first-letter, ::first-line, etc.
+        */
+        &::after {
+            content: ":"; /* Añade dos puntos después del texto del label */
+        }
+    }
+
+    /* 
+        Posicionamiento relativo para que el select absoluto se posicione 
+        respecto a este contenedor y pueda crecer sin modificar el flujo del documento 
+    */
+    position: relative; 
+
+    /* Estilos para el select de columnas */
+    & > select {
+        grid-area: select_cols; /* Área de la cuadrícula */
+        
+        position: absolute; /* Posicionamiento absoluto */
+        top: 10pt; /* Separación superior */
+        
+        transition: height 0.3s; /* Transición suave al cambiar altura */
+        height: 16pt; /* Altura del select */
+        padding: 2pt; /* Relleno */
+        min-width: 105pt; /* Ancho mínimo del select */
+        overflow-y: scroll; /* Añade scroll vertical si es necesario */
+        z-index: 10; /* Asegura que el select esté por encima de otros elementos */
+
+        background-color: var(--light-color); /* Color de fondo */
+        border: 2pt solid var(--emphasis-color-1); /* Borde */
+        
+        user-select: none; /* Evita selección de texto */
+
+        /* Estilos al pasar el ratón por encima */
+        &:hover {
+            height: 100pt; /* Aumenta la altura para mostrar más opciones */
+        }
+    }
+
+    /* Estilos para los botones (Añadir, Buscar, y los de Test) */
+    & > img {
+        cursor: pointer; /* Usar el icono de cursor "pointer" */
+        transition: transform 0.3s; /* Transición suave al transformar */
+        user-select: none; /* Evita selección de imagen */
+        -webkit-user-drag: none; /* Impide arrastrar la imagen */
+
+        /* Estilos al pasar el ratón por encima */
+        &:hover {
+            transform: scale(1.2); /* Aumenta el tamaño al 120% */
+        }
+
+        /* Estilos al hacer clic en la imagen */
+        &:active {
+            transform: scale(0.9); /* Reduce el tamaño al 90% */
+        }
+    }
+}
+
+/* Estilos específicos para los botones de Test */
+#botonTEST_UNIT {
+    grid-area: test_unit; /* Área de la cuadrícula */
+    width: 30pt; /* Ancho del botón */
+    height: 30pt; /* Alto del botón */
+}
+
+/* Estilos específicos para el botón de búsqueda */
+#botonTEST {
+    grid-area: test; /* Área de la cuadrícula */
+}
+
+/* Estilos para los elementos artículo */
+article {
+    border: 2pt solid var(--emphasis-color-1); /* Borde */
+    border-top: 0; /* Sin borde superior */
+    text-align: center; /* Alinear texto al centro */
+    padding: 10pt; /* Relleno */
+
+    /* Estilo para el texto seleccionado dentro del artículo */
+    &::selection {
+        background-color: var(--dark-color); /* Color de fondo */
+        color: var(--light-color); /* Color de texto */
+    }
+}
+
+/* Estilos para los elementos footer */
+footer {
+    position: fixed; /* Posicionamiento fijo */
+    bottom: 0; /* Pegado al fondo de la ventana */
+    left: 0; /* Pegado al lado izquierdo de la ventana */
+    width: 100%; /* Ocupa todo el ancho de la ventana */
+    padding: 5pt; /* Relleno */
+    border: 0; /* Sin bordes */
+
+    background-color: var(--dark-color); /* Color de fondo */
+    color: var(--light-color); /* Color de texto */
+
+    text-align: center; /* Alinear texto al centro */
+    font-style: italic; /* Estilo de fuente en cursiva */
+    font-weight: bold; /* Negrita */
+    font-size: 10pt; /* Tamaño de fuente */
+    
+    user-select: none; /* Evita selección de texto */
+}
+
+/* 
+    Añadimos padding-bottom al body para evitar que el contenido
+    quede oculto tras el footer fijo.
+
+    Como podemos ver, es posible definir estilos para un selector
+    aunque ya tenga estilos definidos anteriormente.
+
+    En ese caso, se aplican ambos estilos, y si hay alguna
+    propiedad repetida, se aplica la última definida.
+*/
+body {
+    padding-bottom: 30pt; /* Para tener en cuenta el fixed footer */
+}
+
+
+/* ======================================================================
+   3. Tabla de gestion y formularios (estilo-2 de las clases de CSS)
+   ====================================================================== */
+
+/* Estilos para la tabla de gestión */
+#IU_manage_table {
+    width: 100%; /* Ocupa todo el ancho del contenedor */
+    border: 2pt solid var(--emphasis-color-1); /* Borde */
+    border-top: 0; /* Sin borde superior */
+    box-sizing: border-box; /* Incluye el borde en el tamaño total */
+
+    overflow: auto; /* Añade scroll si el contenido desborda */
+
+    /* Estilos para la tabla dentro del contenedor */
+    & table {
+        width: 100%; /* Ocupa todo el ancho del contenedor */
+        border: 6pt solid var(--light-color); /* Borde exterior de la tabla */
+
+        /* Estilos para las celdas de encabezado */
+        & th {
+            padding: 10pt; /* Relleno */
+            background-color: var(--dark-color); /* Color de fondo */
+            color: var(--light-color); /* Color de texto */
+            user-select: none; /* Evita selección de texto */
+            
+            /* Estilos para el primer th */
+            &:first-child {
+                border-top-left-radius: 10pt; /* Bordes redondeados superiores izquierdos */
+            }
+
+            /* Estilos para el último th */
+            &:last-child {
+                border-top-right-radius: 10pt; /* Bordes redondeados superiores derechos */
+            }
+        }
+
+        /* Estilos para las filas de la tabla */
+        & tr {
+            /* Estilos para las celdas de datos */
+            & td {
+                text-align: center; /* Alinear texto al centro */
+                transition: background-color 0.1s; /* Transición suave al cambiar color fondo */
+
+                /* Estilos para las imágenes dentro de las celdas (Acciones) */
+                & img {
+                    transition: transform 0.3s; /* Transición suave al transformar */
+                    transform: scale(0.8); /* Escalar imagen al 80% */
+
+                    cursor: pointer; /* Usar el icono de cursor "pointer" */
+                    user-select: none; /* Evita selección de imagen */
+                    -webkit-user-drag: none; /* Impide arrastrar la imagen */
+                    
+                    /* Estilos al pasar el ratón por encima */
+                    &:hover {
+                        transform: scale(1.0); /* Escalar imagen al 100% */
+                    }
+
+                    /* Estilos al hacer clic en la imagen */
+                    &:active {
+                        transform: scale(0.72); /* Escalar imagen al 72% */
+                    }
+                }
+
+                position: relative; /* Posición relativa para contener el enlace absoluto */
+
+                /* Estilo para los enlaces a dentro de las celdas td */
+                & a {
+                    position: absolute; /* Posición absoluta */
+                    top: 1pt; /* Separación superior */
+                    right: 0; /* Alineado a la derecha */
+                }
+
+                /* Pseudo-clase :has() - Permite seleccionar un elemento si contiene un elemento 
+                descendiente que cumple una condición.
+                En este caso, se usa para añadir estilos a las celdas td que contienen un enlace a. */
+                &:has(a) {
+                    padding-right: 36pt; /* Relleno derecho extra si tiene un enlace */
+                }
+            }
+
+            /* Pseudo-clase - nth-child() - Permite seleccionar elementos en función de su posición entre sus hermanos.
+            En este caso, se usa para aplicar estilos alternos a las filas pares e impares. */
+            &:nth-child(even) {
+                background-color: var(--emphasis-color-2); /* Color de fondo para filas pares */
+            }
+
+            /* Estilo para las celdas cuando se pasa el ratón por encima DE LA FILA tr */
+            &:hover td {
+                background-color: var(--medium-color); /* Color de fondo */
+            }
+
+            /* Estilo para la última fila de la tabla */
+            &:last-child {
+                /* Estilo para la primera celda td */
+                & td:first-child {
+                    border-bottom-left-radius: 10pt; /* Bordes redondeados inferiores izquierdos */
+                }
+                
+                /* Estilo para la última celda td */
+                & td:last-child {
+                    border-bottom-right-radius: 10pt; /* Bordes redondeados inferiores derechos */
+                }
+            }
+
+            /* Estilo para el texto seleccionado dentro de las celdas */
+            &::selection {
+                background-color: var(--dark-color); /* Color de fondo */
+                color: var(--light-color); /* Color de texto */
+            }
+
+        }
+    }
+}
+
+
+/* Estilos de los formularios */
+
+/* Estilos para el contenedor del formulario */
+#Div_IU_form {
+    border: 0; /* Sin bordes */
+}
+
+/* Estilos para el contenido del formulario */
+.contenidoForm {
+    display: flex; /* Distribución flexible de elementos */
+    flex-direction: column; /* Distribuye elementos en columna */
+    align-items: start; /* Alinea elementos al inicio (izquierda) */
+    justify-content: space-between; /* Espacio entre elementos */
+
+    border-radius: 20pt; /* Bordes redondeados */
+
+    --width: min(600pt, 90%); /* Variable CSS para el ancho máximo de 600pt o 90% del contenedor padre */
+    width: var(--width); /* Ancho máximo de 600pt o 90% del contenedor padre */
+    margin-left: calc(50% - var(--width) / 2); /* Centrado horizontal */
+    
+    overflow: hidden; /* Oculta contenido que sobresalga, para que no se muestren barras de desplazamiento */
+    border-width: 2pt; /* Ancho del borde */
+
+    box-shadow: 0 4pt 8pt 0 rgba(0, 0, 0, 0.2); /* Sombra alrededor del contenedor */
+    /* Formato de las sombras: offset-x offset-y blur-radius spread-radius color */
+
+    background-color: var(--light-color); /* Color de fondo */
+
+
+    /* Estilos para el título del formulario */
+    & .class_titulo_form {
+        background-color: var(--dark-color); /* Color de fondo */
+        height: 15%; /* Altura del título, relativa al contenedor padre */
+        box-shadow: 0 4pt 8pt 0 rgba(0, 0, 0, 0.4); /* Sombra alrededor del título */
+
+        /* Estilos para el span dentro del título */
+        & span {
+            color: var(--light-color); /* Color de texto */
+            font-size: 18pt; /* Tamaño de fuente */
+            text-align: center; /* Alinear texto al centro */
+            font-weight: bold; /* Negrita */
+            user-select: none; /* Evita selección de texto */
+        }
+    }
+
+    /* Estilos para el contenedor del formulario */
+    & #contenedor_IU_form {
+        width: 100%; /* Ocupa todo el ancho del contenedor padre */
+        max-height: 72%; /* Altura máxima del contenedor, relativa al contenedor padre */
+        overflow: auto; /* Añade barras de desplazamiento si el contenido desborda */
+    }
+
+    /* Estilos para el formulario */
+    & form {
+        top: 0; /* Posición superior, ya que se ha modificado previamente en otro CSS */
+        left: 0; /* Posición izquierda, ya que se ha modificado previamente en otro CSS */
+
+        padding: 20pt; /* Relleno del formulario */
+        box-sizing: border-box; /* Incluye el padding en el tamaño total */
+        
+        display: flex; /* Distribución flexible de elementos */
+        flex-direction: column; /* Distribuye elementos en columna */
+        align-items: center; /* Centra horizontalmente los elementos */
+    }
+
+    /* Estilos para los labels dentro del formulario */
+    & label {
+        width: 100%; /* Ocupa todo el ancho del contenedor padre */
+        margin-top: 10pt; /* Margen superior */
+        margin-bottom: 5pt; /* Margen inferior */
+        
+        font-weight: bold; /* Negrita */
+        user-select: none; /* Evita selección de texto */
+
+        /* Pseudo-elemento ::after - Permite añadir contenido después del elemento. */
+        &::after {
+            content: ":"; /* Añade dos puntos después del texto del label */
+        }
+    }
+
+
+    /* Estilos para los inputs dentro del formulario */
+    & input {
+        width: 100%; /* Ocupa todo el ancho del contenedor padre */
+
+        padding: 5pt; /* Relleno */
+        padding-left: 15pt; /* Relleno izquierdo */
+        margin-top: 5pt; /* Margen superior */
+        margin-bottom: 5pt; /* Margen inferior */
+        
+        border: 2pt solid var(--emphasis-color-1); /* Borde */
+        border-radius: 20pt; /* Bordes redondeados */
+        box-sizing: border-box; /* Incluye el borde en el tamaño total */
+        
+        font-size: 14pt; /* Tamaño de fuente */
+
+        /*
+            Estilos específicos para los inputs de tipo file 
+
+            Selectores de atributo [atributo="valor"] - Aplica estilos a los elementos
+            que tienen ese atributo con ese valor. Se puede combinar con otros selectores.
+
+            Formato: [atributo="valor"] { ... }
+
+            Algunos selectores de atributo:
+            - [atributo]: Elementos que tienen el atributo (independientemente de su valor)
+            - [atributo="valor"]: Elementos cuyo atributo tiene exactamente ese valor
+            - [atributo~="valor"]: Elementos cuyo atributo contiene ese valor en una lista
+
+            Más: https://developer.mozilla.org/en-US/docs/Web/CSS/Attribute_selectors
+        */
+        &[type="file"] {
+            padding-left: 10pt; /* Relleno izquierdo */
+            font-size: 12pt; /* Tamaño de fuente */
+            background-color: var(--light-color); /* Color de fondo */
+            
+            cursor: pointer; /* Usar el icono de cursor "pointer" */
+            user-select: none; /* Evita selección de texto */
+        }
+    }
+
+    /* Estilos para los textarea dentro del formulario */
+    & textarea {
+        width: 100%; /* Ocupa todo el ancho del contenedor padre */
+        padding: 5pt; /* Relleno */
+        padding-left: 15pt; /* Relleno izquierdo */
+        margin-top: 5pt; /* Margen superior */
+        margin-bottom: 5pt; /* Margen inferior */
+        
+        border: 2pt solid var(--emphasis-color-1); /* Borde */
+        border-radius: 20pt; /* Bordes redondeados */
+        box-sizing: border-box; /* Incluye el borde en el tamaño total */
+        
+        resize: vertical; /* Permite redimensionar sólo verticalmente */
+        font-size: 14pt; /* Tamaño de fuente */
+
+        min-height: 100pt; /* Altura mínima */       
+    }
+
+    & select {
+        width: 100%; /* Ocupa todo el ancho del contenedor padre */
+        padding: 5pt; /* Relleno */
+        padding-left: 15pt; /* Relleno izquierdo */
+        margin-top: 5pt; /* Margen superior */
+        margin-bottom: 5pt; /* Margen inferior */
+        
+        border: 2pt solid var(--emphasis-color-1); /* Borde */
+        border-radius: 20pt; /* Bordes redondeados */
+        box-sizing: border-box; /* Incluye el borde en el tamaño total */
+        
+        font-size: 14pt; /* Tamaño de fuente */
+    }
+
+    & .checkbox_group, .radio_group {
+        display: flex; /* Distribución flexible de elementos */
+        flex-direction: row; /* Distribuye elementos en columna */
+        align-items: center; /* Alinea elementos al inicio (izquierda) */
+        justify-content: flex-start; /* Alinea elementos al inicio (izquierda) */
+
+        width: 100%; /* Ocupa todo el ancho del contenedor padre */
+
+        margin-left: 30pt; /* Margen izquierdo */
+
+        /* Estilos para los elementos dentro del grupo de checkboxes/radios */
+        & * {
+            width: auto; /* Ancho automático */
+        }
+
+        /* Estilos cuando los grupos continene inputs sin tipo */
+        &:has(input:not([type])) {
+            margin-left: 0; /* Margen izquierdo */
+            margin-top: 0; /* Margen superior */
+        }
+
+        /* Estilos para input sin tipo (selects en vista detalle) */
+        & input:not([type]) {
+            width: 100%; /* Ocupa todo el ancho del contenedor padre */
+            padding: 5pt; /* Relleno */
+            padding-left: 15pt; /* Relleno izquierdo */
+            margin-top: 5pt; /* Margen superior */
+            margin-bottom: 5pt; /* Margen inferior */
+            margin-left: 0pt; /* Relleno izquierdo */
+        }
+
+        & input[type="checkbox"], input[type="radio"] {
+            /* Checkbox personalizado usando pseudo-elementos */
+            --size: 20pt; /* Tamaño del checkbox/radio */
+
+            margin: 0; /* Sin margen */
+            padding: 0; /* Sin relleno */
+            border: 0; /* Sin borde */
+
+            width: var(--size); /* Ancho del checkbox/radio */
+            height: var(--size); /* Alto del checkbox/radio */
+
+            appearance: none; /* Ocultar el checkbox/radio original */
+
+            transition: transform 0.3s; /* Transición suave al transformar */
+
+            position: relative; /* Posición relativa para los pseudo-elementos */
+
+            /* Pseudo-elemento ::before - Permite añadir contenido antes del elemento. 
+            En este caso será el recuadro de la checkbox/radio. */
+            &::before {
+                position: absolute; /* Posición absoluta */
+                content: ""; /* Contenido vacío */
+
+                top: 0; /* Alineación superior */
+                left: 0; /* Alineación izquierda */
+                width: var(--size); /* Ancho del checkmark */
+                height: var(--size); /* Alto del checkmark */
+                
+                box-sizing: border-box; /* Incluye el borde en el tamaño total */
+                border: 2pt solid var(--emphasis-color-1); /* Borde */
+
+            }
+            
+            &[type="checkbox"]::before {
+                border-radius: 4pt; /* Bordes redondeados */
+            }
+            &[type="radio"]::before {
+                border-radius: 50%; /* Bordes circulares */
+            }
+
+            /* Pseudo-elemento ::after - Permite añadir contenido después del elemento. 
+            En este caso será el checkmark que se visualizará cuando la checkbox/radio esté pulsada */
+            &::after {
+                position: absolute; /* Posición absoluta */
+                content: "✓"; /* Contenido del checkmark */
+                text-align: center; /* Alinear texto al centro */
+               
+                top: 0; /* Alineación vertical */
+                left: 0; /* Alineación horizontal */
+                width: var(--size); /* Ancho del checkmark */
+                height: var(--size); /* Alto del checkmark */
+                
+                opacity: 0; /* Oculto por defecto */
+                z-index: -4; /* Mostramos el checkmark por debajo del recuadro */
+            }
+
+            &[type="checkbox"]::after {
+                content: "✓"; /* Contenido del checkmark */
+                font-size: calc(var(--size) - 6pt); /* Tamaño de fuente */
+
+                color: var(--light-color); /* Color de texto */
+                background-color: var(--emphasis-color-1); /* Color de fondo */
+                
+                border-radius: 4pt; /* Bordes redondeados */
+            }
+            &[type="radio"]::after {
+                content: "●"; /* Contenido del radio */
+                font-size: calc(var(--size) - 3.5pt); /* Tamaño de fuente */
+                
+                color: var(--emphasis-color-1);
+                background-color: var(--light-color); /* Color de fondo */
+                
+                border-radius: 50%; /* Bordes circulares */
+            }
+
+            /* Pseudo-clase :checked - Aplica estilos cuando el checkbox está marcado */
+            &:checked {
+                /* Estilos cuando el checkbox está marcado */
+                &::after {
+                    opacity: 1; /* Mostrar checkmark */
+                }
+            }
+
+            /* Pseudo-clase :focus - Aplica estilos cuando el checkbox está enfocado */
+            &:focus {
+                outline: none; /* Sin contorno al enfocar */
+                transform: scale(1.2); /* Escalar checkbox al 120% */
+
+                /* Estilos del recuadro al enfocar */
+                &::before {
+                    border-color: var(--dark-color); /* Cambia el color del borde al enfocar */
+                }
+            }
+
+            /* Pseudo-clase :hover - Aplica estilos cuando el ratón está sobre el checkbox */
+            &:hover {
+                transform: scale(1.2); /* Escalar checkbox al 120% */
+            }
+
+            /* Pseudo-clase :active - Aplica estilos cuando se hace clic en el checkbox */
+            &:active {
+                transform: scale(0.9); /* Escalar checkbox al 90% */
+            }
+        }
+
+        /* Estilos para los span dentro del grupo de checkboxes */
+        & label {
+            margin-left: 10pt; /* Margen izquierdo */
+            user-select: none; /* Evita selección de texto */
+        
+            &::after {
+                content: "";
+            }
+        }
+    }
+
+    /* Estilo para elementos a (En este caso, descripciones de error de validaciones de campo) */
+    & a {
+        font-style: italic; /* Cursiva */
+        color: red; /* Color rojo */
+    }
+
+    /* Estilos para las imágenes dentro del formulario (Botón de cerrar) y el botón de ver imagen */
+    & > img, a:has(img) {
+        align-self: center; /* Centra la imagen horizontalmente */
+
+        background-color: var(--emphasis-color-2); /* Color de fondo */
+        box-shadow: 0 4pt 8pt 0 rgba(0, 0, 0, 0.2); /* Sombra alrededor del botón */
+
+        padding: 30pt; /* Relleno */
+        padding-bottom: 3pt; /* Relleno inferior */
+        padding-top: 0pt; /* Relleno superior */
+        margin-bottom: 10pt; /* Margen inferior */
+        border-radius: 10pt; /* Bordes redondeados */
+        
+        cursor: pointer; /* Usar el icono de cursor "pointer" */
+        user-select: none; /* Evita selección de imagen */
+        -webkit-user-drag: none; /* Impide arrastrar la imagen */
+        
+        transition: transform 0.3s; /* Transición suave al transformar */
+        
+        /* Estilos al pasar el ratón por encima */
+        &:hover {
+            transform: scale(1.1); /* Escalar imagen al 110% */
+        }
+    }
+
+    /* Estilo para el a que tiene una imagen y enlaza a la página de la foto de la persona */
+    & a:has(img) {
+        width: 50%;
+        display: flex; /* Distribución flexible de elementos */
+        justify-content: center; /* Centra horizontalmente los elementos */
+        align-items: center; /* Centra verticalmente los elementos */
+    }
+
+}
+
+/* Estilos para el contenedor del botón de confirmación de formulario */
+#div_boton {
+    width: 100%; /* Ocupa todo el ancho del contenedor padre */
+
+    /* En este caso, usamos grid como un atajo para centrar 
+    el botón con un par de propiedades */
+
+    display: grid; /* Distribución en cuadrícula */
+    place-items: center; /* Centrar elementos en sus celdas */
+
+    /* Estilos para el botón dentro del contenedor */
+    & button {
+        width: 80%; /* Ocupa el 80% del ancho del contenedor padre */
+        border: 0; /* Sin bordes */
+        border-radius: 20pt; /* Bordes redondeados */
+        margin-top: 10pt; /* Margen superior */
+        
+        box-shadow: 0 4pt 8pt 0 rgba(0, 0, 0, 0.2); /* Sombra alrededor del botón */
+        background-color: var(--emphasis-color-2); /* Color de fondo */
+        cursor: pointer; /* Usar el icono de cursor "pointer" */
+        
+        transition: transform 0.3s; /* Transición suave al transformar */
+        
+        /* Estilos al pasar el ratón por encima */
+        &:hover {
+            transform: scale(1.03); /* Escalar botón al 103% */
+        }
+    }
+}
+
+
+/* ======================================================================
+   4. Resultados de los test (estilo-tests de las clases de CSS)
+   ====================================================================== */
+
+/* Estilos para la tabla de gestión */
+#Div_IU_Test, #IU_Test_result {
+    width: 100%; /* Ocupa todo el ancho del contenedor */
+    border: 0; /* Sin borde */
+    box-sizing: border-box; /* Incluye el borde en el tamaño total */
+
+    overflow: auto; /* Añade scroll si el contenido desborda */
+    
+    & * {
+        font-family: monospace;
+        font-size: 12pt;
+    }
+
+    & img {
+        position: fixed;
+        right: 18pt;
+        top: 5pt;
+        background-color: var(--emphasis-color-2); /* Color de fondo */
+        box-shadow: 0 4pt 8pt 0 rgba(0, 0, 0, 0.2); /* Sombra alrededor del botón */
+
+        padding: 30pt; /* Relleno */
+        padding-bottom: 3pt; /* Relleno inferior */
+        padding-top: 0pt; /* Relleno superior */
+        border-radius: 10pt; /* Bordes redondeados */
+        
+        cursor: pointer; /* Usar el icono de cursor "pointer" */
+        user-select: none; /* Evita selección de imagen */
+        -webkit-user-drag: none; /* Impide arrastrar la imagen */
+        
+        transition: transform 0.3s; /* Transición suave al transformar */
+        
+        /* Estilos al pasar el ratón por encima */
+        &:hover {
+            transform: scale(1.1); /* Escalar imagen al 110% */
+        }
+    }
+
+    /* Estilos para la tabla dentro del contenedor */
+    & table {
+        margin-top: 50pt;
+        width: 100%; /* Ocupa todo el ancho del contenedor */
+        border: 6pt solid var(--light-color); /* Borde exterior de la tabla */
+
+        /* Estilos para las celdas de encabezado */
+        & th {
+            padding: 10pt; /* Relleno */
+            background-color: var(--dark-color); /* Color de fondo */
+            color: var(--light-color); /* Color de texto */
+            user-select: none; /* Evita selección de texto */
+            
+            /* Estilos para el primer th */
+            &:first-child {
+                border-top-left-radius: 10pt; /* Bordes redondeados superiores izquierdos */
+            }
+
+            /* Estilos para el último th */
+            &:last-child {
+                border-top-right-radius: 10pt; /* Bordes redondeados superiores derechos */
+            }
+        }
+
+        /* Estilos para las filas de la tabla */
+        & tr {
+            /* Estilos para las celdas de datos */
+            & td {
+                text-align: center; /* Alinear texto al centro */
+                transition: background-color 0.1s; /* Transición suave al cambiar color fondo */
+                padding: 5pt;
+            }
+
+            /* Pseudo-clase - nth-child() - Permite seleccionar elementos en función de su posición entre sus hermanos.
+            En este caso, se usa para aplicar estilos alternos a las filas pares e impares. */
+            &:nth-child(even) {
+                background-color: var(--emphasis-color-2); /* Color de fondo para filas pares */
+            }
+
+            /* Estilo para las celdas cuando se pasa el ratón por encima DE LA FILA tr */
+            &:hover td {
+                background-color: var(--medium-color); /* Color de fondo */
+            }
+
+            /* Estilo para la última fila de la tabla */
+            &:last-child {
+                /* Estilo para la primera celda td */
+                & td:first-child {
+                    border-bottom-left-radius: 10pt; /* Bordes redondeados inferiores izquierdos */
+                }
+                
+                /* Estilo para la última celda td */
+                & td:last-child {
+                    border-bottom-right-radius: 10pt; /* Bordes redondeados inferiores derechos */
+                }
+            }
+
+            /* Estilo para el texto seleccionado dentro de las celdas */
+            &::selection {
+                background-color: var(--dark-color); /* Color de fondo */
+                color: var(--light-color); /* Color de texto */
+            }
+        }
+    }
+}
+
+
+#IU_Test_result {
+    border: 2pt solid var(--emphasis-color-1); /* Borde */
+    border-top: 0;
+    
+    & * {
+        font-size: 10pt;
+    }
+    & table {
+        margin-top: 0;
+
+        & td, th {
+            max-width: 40pt;
+            overflow-wrap: break-word;
+        }
+    }
+}
+
+
+/* ======================================================================
+   5. Estilos propios del grupo IU262712
+   ====================================================================== */
+
+/* El texto del pie va en un span para traducirlo: como estilo-1 pone el color oscuro a todos
+   los elementos (*), hay que devolverle el color claro del footer */
+footer > span {
+    color: var(--light-color); /* Color de texto */
+}
+
+/* Datos del equipo (fichero ET3_Datos_IU262712.js), dentro del article de la pagina */
+#datos_equipo {
+    & > span {
+        display: block; /* Titulo en su propia linea */
+        margin-bottom: 8pt; /* Separacion con la tabla */
+        font-size: 14pt; /* Tamano fuente */
+        font-weight: bold; /* Negrita */
+        user-select: none; /* Evita seleccion de texto */
+    }
+}
+
+/* Tabla de datos del equipo: mismo aspecto que la tabla de gestion */
+#tabla_datos_equipo {
+    margin: 0 auto; /* Centrada */
+    min-width: min(600pt, 90%); /* Ancho minimo */
+    border-spacing: 0; /* Celdas juntas para que se vean los bordes redondeados */
+    text-align: left; /* Texto a la izquierda */
+
+    & th {
+        padding: 6pt 10pt; /* Relleno */
+        background-color: var(--dark-color); /* Color de fondo */
+        color: var(--light-color); /* Color de texto */
+        user-select: none; /* Evita seleccion de texto */
+
+        &:first-child { border-top-left-radius: 10pt; }
+        &:last-child { border-top-right-radius: 10pt; }
+    }
+
+    & td {
+        padding: 5pt 10pt; /* Relleno */
+    }
+
+    & tbody tr {
+        &:nth-child(even) { background-color: var(--emphasis-color-2); }
+        &:hover td { background-color: var(--medium-color); }
+    }
+}
+
+/* Tablas de asignacion de las relaciones (funcionalidad_accion y rolaccionfuncionalidad):
+   el select maestro va encima de la tabla, que ya toma el estilo de #IU_manage_table */
+#IU_manage_table {
+    & > label {
+        display: inline-block; /* En la misma linea que el select */
+        margin: 10pt 5pt 10pt 10pt; /* Margenes */
+        font-weight: bold; /* Negrita */
+        user-select: none; /* Evita seleccion de texto */
+
+        &::after {
+            content: ":"; /* Dos puntos despues del texto, como en los formularios */
+        }
+    }
+
+    & > select {
+        padding: 3pt 10pt; /* Relleno */
+        min-width: 150pt; /* Ancho minimo */
+        border: 2pt solid var(--emphasis-color-1); /* Borde */
+        border-radius: 20pt; /* Bordes redondeados */
+        background-color: var(--light-color); /* Color de fondo */
+        font-size: 12pt; /* Tamano fuente */
+        cursor: pointer; /* Usar el icono de cursor "pointer" */
+    }
+
+    /* casillas de asignar/quitar */
+    & input[type="checkbox"] {
+        width: 16pt; /* Ancho */
+        height: 16pt; /* Alto */
+        accent-color: var(--dark-color); /* Color de la casilla marcada */
+        cursor: pointer; /* Usar el icono de cursor "pointer" */
+    }
+}
+
+/* Modal de error de accion con la paleta del grupo */
+#error_action_modal {
+    border-color: var(--dark-color); /* Color del borde */
+    color: var(--dark-color); /* Color de texto */
+    box-shadow: 0 4pt 8pt 0 rgba(0, 0, 0, 0.2); /* Sombra */
+
+    & button {
+        margin-left: 10pt; /* Separacion con el mensaje */
+        border: 0; /* Sin bordes */
+        border-radius: 10pt; /* Bordes redondeados */
+        padding: 3pt 8pt; /* Relleno */
+        background-color: var(--emphasis-color-2); /* Color de fondo */
+        cursor: pointer; /* Usar el icono de cursor "pointer" */
+    }
+}
+
+/* Ventana de resultados de los test (Entity_Test_Data abre una ventana nueva con este css) */
+.resumen_test {
+    margin: 10pt 0; /* Margenes */
+    font-weight: bold; /* Negrita */
+}

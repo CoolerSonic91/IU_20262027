@@ -9,7 +9,7 @@ class entity_Test_Data extends Data_Test{
 
     /**
      * refactorizado: ejecuta las pruebas definidas para la entidad y muestra el resultado
-     * en una ventana nueva (en Data_Test se mostraba en el div IU_Test_result_nofile).
+     * en una ventana nueva con el estilo de IU.css (en Data_Test se mostraba en el div IU_Test_result_nofile).
      *
      * - usa entity_dom_fields para poder crear los select de las claves foraneas en las pruebas
      * - vacia el contenedor del formulario antes de las pruebas (si no, los campos del formulario
@@ -54,26 +54,24 @@ class entity_Test_Data extends Data_Test{
         let correctas = salidapruebas.filter(prueba => prueba.pruebastatus == 'CORRECTO').length;
         let sintraduccion = salidapruebas.filter(prueba => prueba.traduccionError == 'sintraduccion').length;
         let nombreentidad = this.entidad.nombreentidad;
+        // la ventana nueva usa la misma hoja de estilos unica que la aplicacion
+        let urlcss = new URL('./Base/css/IU.css', document.baseURI).href;
 
         let contenido = `<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8">
     <title>Test ${nombreentidad}</title>
-    <style>
-        body { font-family: sans-serif; margin: 20px; }
-        table { border-collapse: collapse; width: 100%; }
-        th, td { border: 1px solid black; padding: 4px; font-size: 13px; vertical-align: top; word-break: break-all; max-width: 300px; }
-        th { background-color: #ffff99; }
-        .resumen { margin-bottom: 15px; font-weight: bold; }
-    </style>
+    <link rel="stylesheet" type="text/css" href="${urlcss}" media="screen" />
 </head>
 <body>
-    <h2>Test ${nombreentidad}</h2>
-    <div class="resumen">
-        Pruebas: ${total} &nbsp;|&nbsp; CORRECTO: ${correctas} &nbsp;|&nbsp; INCORRECTO: ${total - correctas} &nbsp;|&nbsp; sintraduccion: ${sintraduccion}
-    </div>
-    ${tablaresultados}
+    <header id='header_page'><span>Test ${nombreentidad}</span></header>
+    <section id="IU_Test_result">
+        <div class="resumen_test">
+            Pruebas: ${total} &nbsp;|&nbsp; CORRECTO: ${correctas} &nbsp;|&nbsp; INCORRECTO: ${total - correctas} &nbsp;|&nbsp; sintraduccion: ${sintraduccion}
+        </div>
+        ${tablaresultados}
+    </section>
 </body>
 </html>`;
 

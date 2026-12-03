@@ -1,7 +1,7 @@
 var textos_ES = {
 
 	// textos titulos generales
-	'text_titulo_app': 'Interfaz ET2 IU',
+	'text_titulo_app': 'Interfaz ET3 IU',
 	'text_titulo_menu': 'Opciones Men\u00fa',
 	'text_titulo_pie': 'Pie de p\u00e1gina',
 	'label_seleccioncolumnas': 'Seleccionar columnas',
