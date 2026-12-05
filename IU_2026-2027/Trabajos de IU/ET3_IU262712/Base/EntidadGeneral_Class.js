@@ -11,8 +11,19 @@
  *    personalized, el metodo specialized_test_atributo() de la clase de la entidad
  *  - muestra los datos del back en la tabla (crearTablaDatos de AbstractEntidad)
  *
- * Una clase de entidad puede extender esta clase y anadir solo sus validaciones personalizadas
- * (specialized_test_atributo) o lo que necesite cambiar.
+ * Una clase de entidad (app/<entidad>/<entidad>_Class.js) extiende esta clase y redefine solo lo que
+ * su entidad necesita de forma distinta al comportamiento estandar. Metodos pensados para eso:
+ *  - specialized_test_<atributo>(accion): validacion personalizada de un atributo (personalized en la estructura)
+ *  - personalizarCampo(atributo, accion, tupla): html propio para un campo del formulario
+ *  - personalizarValorTabla(atributo, valor): como se muestra un atributo en la tabla de datos
+ *  - despuesCrearFormulario(accion, tupla): cambios en el formulario ya creado (p.e. rellenar un
+ *    select con datos de otra entidad usando pedirTuplas y rellenarOpcionesSelect)
+ * Los metodos personalizar... devuelven undefined para los atributos que siguen el comportamiento estandar.
+ *
+ * Ademas, de forma estandar para cualquier entidad:
+ *  - si el back devuelve un atributo como objeto (la tupla de otra entidad), se usa su id
+ *  - los atributos de tipo fecha (db.type date o input date) se envian y se muestran como dd/mm/aaaa
+ *  - si todos los atributos son clave primaria no hay nada que modificar: EDIT se muestra como detalle
  */
 class EntidadGeneral extends AbstractEntidad{
 
@@ -36,7 +47,9 @@ class EntidadGeneral extends AbstractEntidad{
 		this.urlficheros = 'http://193.147.87.202/ET2/filesuploaded/';
 
 		this.columnasamostrar = this.calcularColumnasAMostrar();
-		this.mostrarespecial = this.atributosestructura.filter(atributo => this.esNombreFichero(atributo));
+		// todos los atributos pasan por cambiarmostrarespecial al crear la tabla: ahi se tratan los
+		// objetos del back, las fechas, los ficheros y la personalizacion de cada clase de entidad
+		this.mostrarespecial = this.atributosestructura;
 
 		this.dom = new entity_dom_fields();
 		this.validations = new entity_validations();
@@ -211,12 +224,19 @@ class EntidadGeneral extends AbstractEntidad{
 
 	/**
 	 * Prepara y muestra el formulario de una accion. Si se pasa la tupla, rellena los campos
-	 * con sus valores (EDIT, DELETE y SHOWCURRENT).
+	 * con sus valores (EDIT, DELETE y SHOWCURRENT). Al terminar llama a despuesCrearFormulario,
+	 * que las clases de entidad pueden redefinir.
+	 * Si todos los atributos son clave primaria no hay nada que modificar y EDIT se muestra como
+	 * SHOWCURRENT (detalle sin boton de envio).
 	 *
 	 * @param {string} accion ADD, EDIT, SEARCH, DELETE o SHOWCURRENT
 	 * @param {Object|null} tupla datos de la fila sobre la que se hace la accion
 	 */
 	CreateForm(accion, tupla=null){
+
+		if ((accion == 'EDIT') && this.todosClave()){
+			accion = 'SHOWCURRENT';
+		}
 
 		// titulo del formulario: traduccion text_contenido_titulo_form_<entidad>_<accion> o accion y entidad
 		let titulo = document.getElementById('class_contenido_titulo_form');
@@ -235,6 +255,9 @@ class EntidadGeneral extends AbstractEntidad{
 			this.dom.assign_property_value('form_iu', 'action', 'javascript:entidad.'+accion+'();');
 			this.dom.colocarboton(accion);
 		}
+
+		// cambios propios de la clase de la entidad sobre el formulario ya creado
+		this.despuesCrearFormulario(accion, tupla);
 
 		setLang();
 	}
@@ -294,7 +317,8 @@ class EntidadGeneral extends AbstractEntidad{
 
 	/**
 	 * Html de un atributo en el formulario: label, control, enlace al fichero si corresponde
-	 * y span para el error de validacion.
+	 * y span para el error de validacion. Si la clase de la entidad devuelve un html propio en
+	 * personalizarCampo, se usa ese.
 	 *
 	 * @param {string} atributo nombre del atributo
 	 * @param {string} accion accion del formulario
@@ -302,6 +326,11 @@ class EntidadGeneral extends AbstractEntidad{
 	 * @returns {string} html del campo
 	 */
 	crearCampo(atributo, accion, tupla=null){
+
+		let personalizado = this.personalizarCampo(atributo, accion, tupla);
+		if (personalizado !== undefined){
+			return personalizado;
+		}
 
 		let modo = this.modoCampo(atributo, accion);
 		let valor = this.valorInicial(atributo, accion, tupla);
@@ -331,10 +360,22 @@ class EntidadGeneral extends AbstractEntidad{
 			enlace = `<a id='link_${atributo}' href='${this.urlFichero(atributo, valor)}' target='_blank'><img src='./iconos/FILE.png' /></a>`;
 		}
 
+		return this.envolverCampo(atributo, control+enlace);
+	}
+
+	/**
+	 * Coloca un control de formulario con su label (clase label_<atributo> para la traduccion)
+	 * y el span donde se muestra su error de validacion. Lo pueden usar las clases de entidad
+	 * para construir el html de personalizarCampo con la misma estructura que el resto.
+	 *
+	 * @param {string} atributo nombre del atributo
+	 * @param {string} control html del control (input, select, textarea...)
+	 * @returns {string} html del campo completo
+	 */
+	envolverCampo(atributo, control){
 		return `
 			<label id='label_${atributo}' class='label_${atributo}' for='${atributo}'>${atributo}</label>
 			${control}
-			${enlace}
 			<span id='span_error_${atributo}'><a id='error_${atributo}'></a></span>
 		`;
 	}
@@ -350,7 +391,7 @@ class EntidadGeneral extends AbstractEntidad{
 	valorInicial(atributo, accion, tupla){
 		if (this.esFichero(atributo)) return '';
 		if ((tupla !== null) && (tupla !== undefined) && (tupla[atributo] !== undefined) && (tupla[atributo] !== null)){
-			return this.textoValor(tupla[atributo]);
+			return this.textoValor(this.valorSimple(atributo, tupla[atributo]));
 		}
 		if ((accion == 'ADD') && (this.html(atributo).default_value !== undefined)){
 			return this.textoValor(this.html(atributo).default_value);
@@ -404,6 +445,10 @@ class EntidadGeneral extends AbstractEntidad{
 		if (html.tag == 'textarea'){
 			return `<textarea id='${atributo}' name='${atributo}' rows='${html.rows || 4}' cols='${html.columns || 50}' readonly>${this.escapar(valor)}</textarea>`;
 		}
+		// una fecha de solo lectura se muestra y se envia como dd/mm/aaaa
+		if (this.esFecha(atributo)){
+			valor = this.fechaEnvio(valor);
+		}
 		return `<input type='text' id='${atributo}' name='${atributo}' value='${this.escapar(valor)}' readonly>`;
 	}
 
@@ -449,6 +494,12 @@ class EntidadGeneral extends AbstractEntidad{
 		if (tipo == 'file'){
 			if (html.multiple === true) extra += ' multiple';
 			return `<input type='file' id='${atributo}' name='${atributo}'${extra}${this.eventoValidacion(atributo, accion, 'onchange')}>`;
+		}
+		if (tipo == 'date'){
+			// el calendario trabaja con aaaa-mm-dd y es el que se valida, pero no se envia (no tiene name):
+			// al back se envia un campo oculto con la fecha en dd/mm/aaaa (copiarFecha)
+			return `<input type='date' id='${atributo}' value='${this.escapar(valor)}'${extra} onchange="entidad.copiarFecha('${atributo}');"${this.eventoValidacion(atributo, accion, 'onblur')}>
+				<input type='text' id='envio_${atributo}' name='${atributo}' value='${this.escapar(this.fechaEnvio(valor))}' style='display:none'>`;
 		}
 		return `<input type='${tipo}' id='${atributo}' name='${atributo}' value='${this.escapar(valor)}'${extra}${this.eventoValidacion(atributo, accion, 'onblur')}>`;
 	}
@@ -782,6 +833,12 @@ class EntidadGeneral extends AbstractEntidad{
 	validarSubmit(accion){
 		let set_result = {};
 		let correcto = true;
+		// antes de enviar se asegura que las fechas que se envian estan al dia con su calendario
+		for (let atributo of this.atributosestructura){
+			if (document.getElementById('envio_'+atributo) !== null){
+				this.copiarFecha(atributo);
+			}
+		}
 		for (let atributo of this.atributosestructura){
 			if (this.modoCampo(atributo, accion) == 'oculto') continue;
 			set_result[atributo] = this[accion+'_'+atributo+'_validation']();
@@ -798,17 +855,187 @@ class EntidadGeneral extends AbstractEntidad{
 	***********************************************************************************************/
 
 	/**
-	 * Valor especial en la tabla: el nombre de un fichero subido se muestra con un enlace al fichero.
+	 * Valor con el que se muestra un atributo en la tabla de datos (lo llama crearTablaDatos de
+	 * AbstractEntidad para todos los atributos de la estructura):
+	 *  - si la clase de la entidad lo personaliza en personalizarValorTabla, ese valor
+	 *  - si el back lo devuelve como objeto (tupla de otra entidad), su id
+	 *  - si es una fecha, en formato dd/mm/aaaa
+	 *  - si es el nombre de un fichero subido, el nombre con un enlace al fichero
 	 *
 	 * @param {string} atributo nombre del atributo
-	 * @param {string} valorentrada valor del back
-	 * @returns {string} valor a mostrar
+	 * @param {*} valorentrada valor del back
+	 * @returns {*} valor a mostrar
 	 */
 	cambiarmostrarespecial(atributo, valorentrada){
-		if (this.esNombreFichero(atributo) && (valorentrada !== '') && (valorentrada !== null)){
-			return `${this.escapar(valorentrada)} <a href='${this.urlFichero(atributo, valorentrada)}' target='_blank'><img src='./iconos/FILE.png' /></a>`;
+		let personalizado = this.personalizarValorTabla(atributo, valorentrada);
+		if (personalizado !== undefined){
+			return personalizado;
 		}
-		return valorentrada;
+		let valor = this.valorSimple(atributo, valorentrada);
+		if (this.esFecha(atributo)){
+			return this.fechaEnvio(valor);
+		}
+		if (this.esNombreFichero(atributo) && (valor !== '') && (valor !== null)){
+			return `${this.escapar(valor)} <a href='${this.urlFichero(atributo, valor)}' target='_blank'><img src='./iconos/FILE.png' /></a>`;
+		}
+		return valor;
+	}
+
+	/**********************************************************************************************
+		metodos para personalizar una entidad desde su clase (app/<entidad>/<entidad>_Class.js)
+	***********************************************************************************************/
+
+	/**
+	 * Html propio para un campo del formulario. En la clase general no se personaliza ningun campo.
+	 * Una clase de entidad lo redefine para los atributos que quiera construir de otra forma y
+	 * devuelve undefined para el resto. Puede usar envolverCampo para mantener label y span de error.
+	 *
+	 * @param {string} atributo nombre del atributo
+	 * @param {string} accion ADD, EDIT, SEARCH, DELETE o SHOWCURRENT
+	 * @param {Object|null} tupla valores de la fila (EDIT, DELETE y SHOWCURRENT)
+	 * @returns {string|undefined} html del campo o undefined para construirlo de forma estandar
+	 */
+	personalizarCampo(atributo, accion, tupla){
+		return undefined;
+	}
+
+	/**
+	 * Valor propio para mostrar un atributo en la tabla de datos. En la clase general no se
+	 * personaliza ninguno. Una clase de entidad lo redefine para los atributos que quiera mostrar
+	 * de otra forma y devuelve undefined para el resto.
+	 *
+	 * @param {string} atributo nombre del atributo
+	 * @param {*} valor valor del back
+	 * @returns {*} valor a mostrar o undefined para mostrarlo de forma estandar
+	 */
+	personalizarValorTabla(atributo, valor){
+		return undefined;
+	}
+
+	/**
+	 * Se llama al terminar de crear el formulario de cualquier accion. En la clase general no hace
+	 * nada. Una clase de entidad lo redefine para cambiar el formulario ya creado, por ejemplo para
+	 * rellenar un select con las tuplas de otra entidad (pedirTuplas y rellenarOpcionesSelect).
+	 *
+	 * @param {string} accion ADD, EDIT, SEARCH, DELETE o SHOWCURRENT
+	 * @param {Object|null} tupla valores de la fila (EDIT, DELETE y SHOWCURRENT)
+	 * @returns {void}
+	 */
+	despuesCrearFormulario(accion, tupla){
+	}
+
+	/**
+	 * Pide al back todas las tuplas de una entidad (SEARCH sin filtros). Sirve para rellenar
+	 * campos con datos de otra entidad.
+	 *
+	 * @param {string} nombreentidad entidad del back de la que se quieren las tuplas
+	 * @returns {Promise<Object[]>} tuplas de la entidad (vacio si no hay datos)
+	 */
+	async pedirTuplas(nombreentidad){
+		let respuesta = await this.access_functions.peticionBackGeneral('', nombreentidad, 'SEARCH');
+		if (respuesta['code'] == 'RECORDSET_DATOS'){
+			return respuesta['resource'];
+		}
+		return [];
+	}
+
+	/**
+	 * Rellena el select de un atributo con una opcion por tupla ('valor - texto') y deja
+	 * seleccionado el valor indicado. Si el formulario ya no esta en la pagina no hace nada.
+	 *
+	 * @param {string} atributo nombre del atributo (id del select)
+	 * @param {Object[]} tuplas tuplas con las que crear las opciones
+	 * @param {string} campovalor atributo de la tupla que se usa como valor de la opcion
+	 * @param {string} campotexto atributo de la tupla que se muestra junto al valor
+	 * @param {string} valorseleccionado valor de la opcion a seleccionar
+	 * @param {boolean} opcionvacia si se anade una primera opcion vacia
+	 * @returns {void}
+	 */
+	rellenarOpcionesSelect(atributo, tuplas, campovalor, campotexto, valorseleccionado='', opcionvacia=true){
+		let select = document.getElementById(atributo);
+		if ((select === null) || (select.tagName != 'SELECT')){
+			return;
+		}
+		this.dom.rellenarselect(atributo, tuplas, campovalor, campotexto, valorseleccionado, opcionvacia);
+	}
+
+	/**********************************************************************************************
+		objetos del back, fechas y claves
+	***********************************************************************************************/
+
+	/**
+	 * Si el back devuelve un atributo como objeto (la tupla de otra entidad referenciada), devuelve
+	 * su id: la propiedad con el mismo nombre que el atributo o, si no la tiene, la primera.
+	 * Los valores simples y las listas se devuelven sin cambios.
+	 *
+	 * @param {string} atributo nombre del atributo
+	 * @param {*} valor valor del back
+	 * @returns {*} valor simple del atributo
+	 */
+	valorSimple(atributo, valor){
+		if ((typeof valor === 'object') && (valor !== null) && (typeof valor.length !== 'number')){
+			if (valor[atributo] !== undefined){
+				return valor[atributo];
+			}
+			let claves = Object.keys(valor);
+			if (claves.length > 0){
+				return valor[claves[0]];
+			}
+			return '';
+		}
+		return valor;
+	}
+
+	/**
+	 * @param {string} atributo nombre del atributo
+	 * @returns {boolean} true si el atributo es una fecha (db.type date o input de tipo date)
+	 */
+	esFecha(atributo){
+		let html = this.html(atributo);
+		return (this.db(atributo).type == 'date') || ((html.tag == 'input') && (html.type == 'date'));
+	}
+
+	/**
+	 * Pasa una fecha aaaa-mm-dd (la del back y la del calendario) a dd/mm/aaaa, que es como se
+	 * envia al back y como se muestra. Cualquier otro valor se devuelve sin cambios.
+	 *
+	 * @param {*} fecha fecha a convertir
+	 * @returns {string} fecha en formato dd/mm/aaaa
+	 */
+	fechaEnvio(fecha){
+		let formatoiso = new RegExp('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+		let texto = ''+fecha;
+		if (!formatoiso.test(texto)){
+			return texto;
+		}
+		let partes = texto.split('-');
+		return partes[2]+'/'+partes[1]+'/'+partes[0];
+	}
+
+	/**
+	 * Copia la fecha del calendario de un atributo, convertida a dd/mm/aaaa, en el campo oculto
+	 * que se envia al back.
+	 *
+	 * @param {string} atributo nombre del atributo de fecha
+	 * @returns {string} fecha copiada
+	 */
+	copiarFecha(atributo){
+		let fecha = this.fechaEnvio(document.getElementById(atributo).value);
+		document.getElementById('envio_'+atributo).value = fecha;
+		return fecha;
+	}
+
+	/**
+	 * @returns {boolean} true si todos los atributos de la estructura son clave primaria
+	 * (por ejemplo una tabla de relacion: no hay nada que modificar)
+	 */
+	todosClave(){
+		for (let atributo of this.atributosestructura){
+			if (this.db(atributo).is_pk !== true){
+				return false;
+			}
+		}
+		return true;
 	}
 
 }
