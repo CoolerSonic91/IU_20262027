@@ -80,13 +80,15 @@ class entity_dom_fields extends dom_fields{
 	 * refactorizado: muestra el error del campo sustituyendo el codigo de error anterior
 	 * (si se añaden varias class el texto traducido puede ser el de un error anterior)
 	 * y marca todo el borde del campo en rojo.
+	 * La class codigo_error indica a setLang que es un codigo de error: si no tiene traduccion
+	 * se muestra el codigo seguido del idioma (-ES, -EN).
 	 *
 	 * @param {string} id id del campo del formulario
 	 * @param {string} codigoerror codigo del error a mostrar
 	 */
 	mostrar_error_campo(id, codigoerror){
 		document.getElementById('span_error_'+id).style.display = 'inline';
-		document.getElementById('error_'+id).className = codigoerror;
+		document.getElementById('error_'+id).className = codigoerror+' codigo_error';
 		document.getElementById('error_'+id).innerHTML = codigoerror;
 		document.getElementById(id).style.border = '2px solid red';
 		setLang();
@@ -107,7 +109,8 @@ class entity_dom_fields extends dom_fields{
 	/**
 	 * refactorizado: en dom se usaba classList.add = errorMsg (no añade la class) y el modal
 	 * aparecia vacio. Se coloca el codigo de error como class para que setLang lo traduzca
-	 * (si no hay traduccion se ve el codigo de error devuelto por el back).
+	 * (si no hay traduccion se ve el codigo de error seguido del idioma, -ES o -EN, gracias a la
+	 * class codigo_error).
 	 *
 	 * @param {string} errorMsg codigo de error devuelto por el back
 	 */
@@ -115,7 +118,7 @@ class entity_dom_fields extends dom_fields{
 		document.getElementById('error_action_modal').style.display = 'block';
 		document.getElementById('modal_action_overlay').style.display = 'block';
 		document.getElementById('error_action_msg').innerHTML = errorMsg;
-		document.getElementById('error_action_msg').className = errorMsg;
+		document.getElementById('error_action_msg').className = errorMsg+' codigo_error';
 		setLang();
 	}
 

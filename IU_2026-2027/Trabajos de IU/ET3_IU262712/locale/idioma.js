@@ -5,7 +5,8 @@
  * carga la variable de traducciones correspondiente al idioma seleccionado
  * recorre todos los elementos buscando un class que exista en las traducciones
  * para aplicar el texto de idioma
- * 
+ * los codigos de error sin traduccion (class codigo_error) se muestran como codigo-ES o codigo-EN
+ *
  * @param {String} lang Indicación del idioma mediante dos letras (ES, EN, GA..)
  */
 function setLang(lang=''){
@@ -85,6 +86,17 @@ function setLang(lang=''){
             }
         }
 	}
+
+    //**Codigos de error sin traduccion (por ejemplo los de una entidad nueva): se muestra el
+    // codigo de error seguido del idioma (-ES, -EN). Son los elementos con la class codigo_error,
+    // cuya primera class es el codigo de error*/
+    var errores = document.getElementsByClassName('codigo_error');
+    for (var i = 0; i < errores.length; i++) {
+        var codigo = errores[i].classList[0];
+        if (traduccion[codigo] === undefined) {
+            errores[i].innerHTML = codigo+'-'+lang;
+        }
+    }
 }
 
 /**Función para cambiar el idioma*/
