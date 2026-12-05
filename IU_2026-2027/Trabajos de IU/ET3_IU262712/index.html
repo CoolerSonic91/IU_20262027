@@ -20,8 +20,8 @@
 	<script type="text/javascript" src="./Core/Dom_fields_Class.js"></script>
 	<script type="text/javascript" src="./Core/Data_Test_Class.js"></script>
 	
-	<!-- textos y clases generales de app (los ficheros de cada entidad: estructura, clase y test,
-	     no estan en el head, los carga Cargador dinamicamente al elegir la entidad en el menu) -->
+	<!-- textos y clases generales de app (los ficheros de cada entidad, en app/<entidad>/: estructura,
+	     clase y test, no estan en el head, los carga Cargador dinamicamente al elegir la entidad en el menu) -->
 	<script type="text/javascript" src="./app/Textos_ES.js"></script>
 	<script type="text/javascript" src="./app/Textos_EN.js"></script>
 	<script type="text/javascript" src="./app/Entity_Test_Data_Class.js"></script>
@@ -55,7 +55,7 @@
 	<nav class='bordeado'><span class='text_titulo_menu' onclick="aplicacion.menu_work();"></span>
 	</nav>
 	<aside id='div-menu'>
-		<!-- opciones creadas por Menu a partir de los ficheros app/<entidad>_estructura.js -->
+		<!-- opciones creadas por Menu a partir de los ficheros app/<entidad>/<entidad>_estructura.js -->
 		<ol id='menu_entidades'></ol>
 	</aside>
 	<section id="IU_manage_entity">

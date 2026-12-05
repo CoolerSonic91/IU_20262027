@@ -12,9 +12,11 @@ var ficheroscargados = {};
  * Desde JavaScript en el navegador no se puede leer un directorio del disco, asi que los
  * nombres de los ficheros se obtienen pidiendo al servidor web el listado del directorio
  * (el indice que generan Apache, Live Server, etc. cuando se pide una ruta acabada en /).
- * A partir de ese listado:
- *  - en app/ se buscan los ficheros <entidad>_estructura.js (de ahi sale el menu)
- *  - en app/<entidad>/ se buscan la clase de entidad (<entidad>_Class.js) y sus test (<entidad>_tests.js)
+ * Cada entidad tiene su directorio app/<entidad>/ con su estructura (<entidad>_estructura.js)
+ * y, si los necesita, su clase de entidad (<entidad>_Class.js) y sus test (<entidad>_tests.js).
+ * A partir de los listados:
+ *  - en app/ se buscan los directorios que contienen <directorio>_estructura.js (de ahi sale el menu)
+ *  - en app/<entidad>/ se buscan la estructura, la clase y los test de la entidad
  *
  * Las peticiones se hacen con $.ajax dentro de una promesa, igual que en ExternalAccess.
  * Los ficheros js se piden con dataType 'script': jQuery los ejecuta en el ambito global,
@@ -33,6 +35,11 @@ class Cargador{
 		else{
 			this.directorioapp = directorioapp+'/';
 		}
+		/**
+		 * listados ya pedidos de los directorios de entidad, para no pedirlos dos veces
+		 * @type {Object<string, string[]>}
+		 */
+		this.ficherosentidad = {};
 	}
 
 	/**
@@ -105,25 +112,41 @@ class Cargador{
 	}
 
 	/**
-	 * Devuelve los nombres de entidad que tienen fichero de estructura en el directorio app
-	 * (fichero <entidad>_estructura.js), ordenados alfabeticamente.
+	 * Devuelve los nombres de entidad del directorio app: los directorios app/<entidad>/ que
+	 * contienen el fichero de estructura <entidad>_estructura.js, ordenados alfabeticamente.
+	 * Un directorio sin fichero de estructura no es una entidad y no aparece en el menu.
 	 *
 	 * @returns {Promise<string[]>} nombres de entidad
 	 */
 	async listarEntidades(){
-		let ficheros = await this.listarDirectorio(this.directorioapp);
-		let esestructura = new RegExp('^[A-Za-z_][A-Za-z0-9_]*_estructura\\.js$');
-		let sufijo = '_estructura.js';
+		let entradas = await this.listarDirectorio(this.directorioapp);
+		let esdirectorio = new RegExp('^[A-Za-z_][A-Za-z0-9_]*/$');
 		let entidades = [];
-		for (let fichero of ficheros){
-			if (esestructura.test(fichero)){
-				let nombreentidad = fichero.substring(0, fichero.length-sufijo.length);
-				if (!entidades.includes(nombreentidad)){
-					entidades = this.insertarOrdenado(entidades, nombreentidad);
-				}
+		for (let entrada of entradas){
+			if (!esdirectorio.test(entrada)){
+				continue;
+			}
+			let nombreentidad = entrada.substring(0, entrada.length-1);
+			let ficheros = await this.listarFicherosEntidad(nombreentidad);
+			if (ficheros.includes(nombreentidad+'_estructura.js') && !entidades.includes(nombreentidad)){
+				entidades = this.insertarOrdenado(entidades, nombreentidad);
 			}
 		}
 		return entidades;
+	}
+
+	/**
+	 * Devuelve los ficheros del directorio app/<entidad>/. El listado se pide al servidor una
+	 * sola vez y se guarda para las siguientes consultas.
+	 *
+	 * @param {string} nombreentidad nombre de la entidad (nombre de su directorio en app)
+	 * @returns {Promise<string[]>} nombres de los ficheros del directorio (vacio si no existe)
+	 */
+	async listarFicherosEntidad(nombreentidad){
+		if (this.ficherosentidad[nombreentidad] === undefined){
+			this.ficherosentidad[nombreentidad] = await this.listarDirectorio(this.directorioapp+nombreentidad+'/');
+		}
+		return this.ficherosentidad[nombreentidad];
 	}
 
 	/**
@@ -177,7 +200,7 @@ class Cargador{
 	}
 
 	/**
-	 * Carga los ficheros de una entidad: su estructura y, si existen en app/<entidad>/,
+	 * Carga los ficheros de una entidad que hay en app/<entidad>/: su estructura y, si existen,
 	 * la clase de entidad y la definicion de sus test.
 	 *
 	 * @param {string} nombreentidad nombre de la entidad
@@ -186,17 +209,14 @@ class Cargador{
 	async cargarEntidad(nombreentidad){
 		let resultado = {estructura: false, clase: false, tests: false};
 
-		resultado.estructura = await this.cargarScript(this.directorioapp+nombreentidad+'_estructura.js');
-
-		// solo se piden los ficheros que aparecen en los listados, asi no hay peticiones a ficheros
-		// que no existen (una entidad nueva puede no tener directorio ni clase propia)
+		// solo se piden los ficheros que aparecen en el listado del directorio de la entidad, asi no
+		// hay peticiones a ficheros que no existen (una entidad nueva puede no tener clase ni test)
 		let directorioentidad = this.directorioapp+nombreentidad+'/';
-		let entradasapp = await this.listarDirectorio(this.directorioapp);
-		if (!entradasapp.includes(nombreentidad+'/') && !entradasapp.includes(nombreentidad)){
-			return resultado;
-		}
-		let ficheros = await this.listarDirectorio(directorioentidad);
+		let ficheros = await this.listarFicherosEntidad(nombreentidad);
 
+		if (ficheros.includes(nombreentidad+'_estructura.js')){
+			resultado.estructura = await this.cargarScript(directorioentidad+nombreentidad+'_estructura.js');
+		}
 		if (ficheros.includes(nombreentidad+'_Class.js')){
 			resultado.clase = await this.cargarScript(directorioentidad+nombreentidad+'_Class.js');
 		}

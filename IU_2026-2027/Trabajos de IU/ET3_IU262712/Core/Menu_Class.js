@@ -1,6 +1,6 @@
 /**
- * Menu de entidades creado dinamicamente a partir de los ficheros <entidad>_estructura.js
- * que hay en el directorio app. Cada opcion del menu crea un Gestor para esa entidad.
+ * Menu de entidades creado dinamicamente a partir de los ficheros de estructura del directorio
+ * app (app/<entidad>/<entidad>_estructura.js). Cada opcion del menu crea un Gestor para esa entidad.
  */
 class Menu{
 

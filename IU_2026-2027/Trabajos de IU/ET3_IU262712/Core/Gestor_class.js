@@ -9,7 +9,7 @@
 class Gestor{
 
 	/**
-	 * @param {string} nombreentidad nombre de la entidad (el de su fichero <entidad>_estructura.js)
+	 * @param {string} nombreentidad nombre de la entidad (el de su directorio app/<entidad>/ y su fichero <entidad>_estructura.js)
 	 * @param {Cargador} cargador objeto que carga los ficheros de la entidad
 	 */
 	constructor(nombreentidad, cargador=new Cargador()){
