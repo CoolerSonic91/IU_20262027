@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>API ET3 IU262712</title>
+
+    <script src="API/scripts/prettify/prettify.js"> </script>
+    <script src="API/scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="API/styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="API/styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Home</h1>
+
+    
+
+
+
+    
+
+
+    <h3> </h3>
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+    <section>
+        <article><h1>API de la ET3 · IU262712</h1>
+<p>Documentación de las clases, métodos y funciones de la interfaz, generada con <strong>JSDoc</strong> a partir de los comentarios del código. En el menú de la derecha está cada clase con sus métodos, sus parámetros (nombre, tipo y descripción) y lo que devuelven.</p>
+<h2>Cómo funciona</h2>
+<ol>
+<li>Al cargar <code>index.html</code> se crea <code>Aplicacion</code>, que muestra los datos del equipo (<code>Datos_Equipo</code>, leídos de <code>ET3_Datos_IU262712.js</code>), crea el menú (<code>Menu</code>) y aplica el idioma (<code>Idioma</code>).</li>
+<li><code>Menu</code> pide a <code>Cargador</code> los directorios de <code>app/</code> que contienen <code>&lt;entidad&gt;_estructura.js</code> y crea una opción por cada uno.</li>
+<li>Al elegir una opción se crea un <code>Gestor</code> para esa entidad. El <code>Gestor</code> carga dinámicamente <code>app/&lt;entidad&gt;/&lt;entidad&gt;_estructura.js</code> y, si existen, <code>&lt;entidad&gt;_Class.js</code> y <code>&lt;entidad&gt;_tests.js</code>.</li>
+<li>Si existe la clase de la entidad, el <code>Gestor</code> crea un objeto de esa clase; si no, crea un objeto de <code>EntidadGeneral</code> con la estructura de la entidad.</li>
+<li><code>EntidadGeneral</code> construye todo a partir de la estructura: la tabla de datos, los formularios de cada acción (<code>CreateForm(accion, tupla)</code>), una validación por campo y acción (<code>ACCION_atributo_validation</code>) y una validación de submit por acción (<code>ACCION_submit_entidad</code>).</li>
+</ol>
+<h2>Personalizar una entidad</h2>
+<p>Una entidad sin nada especial no necesita clase: basta con su estructura en <code>app/&lt;entidad&gt;/</code>. Si tiene algo distinto, se crea <code>app/&lt;entidad&gt;/&lt;entidad&gt;_Class.js</code> con una clase que extiende <code>EntidadGeneral</code> y redefine solo lo que cambia:</p>
+<pre class="prettyprint source lang-js"><code>class usuario extends EntidadGeneral{
+	constructor(esTest=null){
+		super('usuario', estructura_usuario, esTest);
+	}
+	// métodos redefinidos...
+}
+</code></pre>
+<h3>Métodos que se pueden redefinir</h3>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>specialized_test_&lt;atributo&gt;(accion)</code></td>
+<td>Validación personalizada de un atributo. Se llama cuando la estructura indica <code>personalized</code>. Devuelve <code>true</code> o el código de error.</td>
+</tr>
+<tr>
+<td><code>personalizarCampo(atributo, accion, tupla)</code></td>
+<td>HTML propio para un campo del formulario. Devuelve <code>undefined</code> para dejar el campo estándar.</td>
+</tr>
+<tr>
+<td><code>personalizarValorTabla(atributo, valor)</code></td>
+<td>Cómo se muestra un atributo en la tabla de datos. Devuelve <code>undefined</code> para dejar el valor estándar.</td>
+</tr>
+<tr>
+<td><code>despuesCrearFormulario(accion, tupla)</code></td>
+<td>Cambios en el formulario ya creado, por ejemplo rellenar un select con datos de otra entidad.</td>
+</tr>
+</tbody>
+</table>
+<h3>Métodos de ayuda para esas personalizaciones</h3>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pedirTuplas(entidad)</code></td>
+<td>Pide al back todas las tuplas de una entidad.</td>
+</tr>
+<tr>
+<td><code>rellenarOpcionesSelect(atributo, tuplas, campovalor, campotexto, valorseleccionado, opcionvacia)</code></td>
+<td>Rellena un select con tuplas, mostrando <code>id - texto</code>.</td>
+</tr>
+<tr>
+<td><code>envolverCampo(atributo, control)</code></td>
+<td>Coloca un control con su label y su span de error, igual que los campos estándar.</td>
+</tr>
+<tr>
+<td><code>crearSelect(atributo, valor, accion)</code></td>
+<td>Crea el select estándar de un atributo, con su validación.</td>
+</tr>
+<tr>
+<td><code>valorSimple(atributo, valor)</code></td>
+<td>Devuelve el id cuando el back envía un atributo como objeto (clave foránea).</td>
+</tr>
+</tbody>
+</table>
+<h3>Ejemplos en el proyecto</h3>
+<ul>
+<li><strong>usuario</strong>: validación de la letra del dni, select de roles (también en la búsqueda) y rol mostrado como <code>id - nombre</code> en la tabla.</li>
+<li><strong>persona</strong>: validaciones de dni, fecha de nacimiento, teléfono y nombre de la foto; en ADD el dni se elige entre los usuarios sin persona.</li>
+<li><strong>funcionalidad_accion</strong> y <strong>rolaccionfuncionalidad</strong>: sus claves foráneas se eligen en selects con los datos del back y se muestran como <code>id - nombre</code>.</li>
+<li><strong>rol</strong>, <strong>accion</strong> y <strong>funcionalidad</strong> no tienen clase: usan el comportamiento estándar.</li>
+</ul>
+<h2>Validaciones generales</h2>
+<p>Las reglas de <code>rules.validations.{ADD,EDIT,SEARCH}</code> de la estructura se comprueban con <code>Validations</code>: <code>min_size</code>, <code>max_size</code>, <code>exp_reg</code> (con <code>format</code>), <code>exist_file</code>, <code>max_size_file</code>, <code>type_file</code>, <code>format_name_file</code>, y <code>personalized</code>, que llama a <code>specialized_test_&lt;atributo&gt;</code>.</p>
+<h2>Idiomas</h2>
+<p><code>Idioma</code> coloca los textos de <code>app/Textos_ES.js</code> y <code>app/Textos_EN.js</code> en los elementos cuya class es su clave. Los códigos de error sin traducción (por ejemplo, los de una entidad nueva) se muestran como <code>codigo-ES</code> o <code>codigo-EN</code>.</p></article>
+    </section>
+
+
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="API/index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="API/AbstractEntidad.html">AbstractEntidad</a></li><li><a href="API/Aplicacion.html">Aplicacion</a></li><li><a href="API/Cargador.html">Cargador</a></li><li><a href="API/Data_Test.html">Data_Test</a></li><li><a href="API/Datos_Equipo.html">Datos_Equipo</a></li><li><a href="API/EntidadGeneral.html">EntidadGeneral</a></li><li><a href="API/ExternalAccess.html">ExternalAccess</a></li><li><a href="API/Gestor.html">Gestor</a></li><li><a href="API/Idioma.html">Idioma</a></li><li><a href="API/Menu.html">Menu</a></li><li><a href="API/Validations.html">Validations</a></li><li><a href="API/dom.html">dom</a></li><li><a href="API/dom_fields.html">dom_fields</a></li><li><a href="API/dom_form.html">dom_form</a></li><li><a href="API/dom_table.html">dom_table</a></li><li><a href="API/entity_Test_Data.html">entity_Test_Data</a></li><li><a href="API/entity_dom_fields.html">entity_dom_fields</a></li><li><a href="API/entity_validations.html">entity_validations</a></li><li><a href="API/funcionalidad_accion.html">funcionalidad_accion</a></li><li><a href="API/persona.html">persona</a></li><li><a href="API/rolaccionfuncionalidad.html">rolaccionfuncionalidad</a></li><li><a href="API/usuario.html">usuario</a></li></ul><h3>Global</h3><ul><li><a href="API/global.html#cambiarLang">cambiarLang</a></li><li><a href="API/global.html#ficheroscargados">ficheroscargados</a></li><li><a href="API/global.html#getCookie">getCookie</a></li><li><a href="API/global.html#idioma">idioma</a></li><li><a href="API/global.html#setCookie">setCookie</a></li><li><a href="API/global.html#setLang">setLang</a></li><li><a href="API/global.html#switch_display_mode">switch_display_mode</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Sat Dec 05 2026 19:38:27 GMT+0100 (hora estándar de Europa central)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="API/scripts/linenumber.js"> </script>
+</body>
+</html>

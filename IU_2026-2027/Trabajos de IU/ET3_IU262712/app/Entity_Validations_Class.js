@@ -7,6 +7,9 @@
  * la longitud del valor del elemento.
  */
 class entity_validations extends Validations{
+    /**
+     * Crea el objeto. No necesita parametros.
+     */
     constructor(){
         super();
     }

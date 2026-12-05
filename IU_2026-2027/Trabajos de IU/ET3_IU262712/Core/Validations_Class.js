@@ -1,13 +1,23 @@
+/**
+ * Validaciones generales de los campos de formulario. Cada metodo comprueba un valor del
+ * elemento con el id indicado y devuelve true si cumple la condicion.
+ */
 class Validations{
 
+	/**
+	 * Crea el objeto. No necesita parametros.
+	 */
 	constructor(){
 		
 	}
 	
-	//min_size()
-	//@param id Id objeto dom
-	//@param minsize tamaño minimo a validar
-	
+	/**
+	 * Comprueba que el valor de un input de texto, numero o email tenga al menos minsize caracteres.
+	 *
+	 * @param {string} id id del elemento del formulario
+	 * @param {number} minsize tamano minimo
+	 * @returns {boolean|undefined} true si cumple, false si no; undefined si el elemento no es de esos tipos
+	 */
 	min_size(id, minsize){
 		let elemento = document.getElementById(id);
 		switch (elemento.tagName){
@@ -39,10 +49,13 @@ class Validations{
 
 	}
 
-	//max_size()
-	//@param id Id objeto dom
-	//@param minsize tamaño maximo a validar
-	
+	/**
+	 * Comprueba que el valor de un input de texto, numero o email no supere maxsize caracteres.
+	 *
+	 * @param {string} id id del elemento del formulario
+	 * @param {number} maxsize tamano maximo
+	 * @returns {boolean|undefined} true si cumple, false si no; undefined si el elemento no es de esos tipos
+	 */
 	max_size(id, maxsize){
 		let elemento = document.getElementById(id);
 		switch (elemento.tagName){
@@ -75,10 +88,12 @@ class Validations{
 	}
 
 	/**
-	@param {string} id of html element
-	@param {string} regular expression to testing id html element value
-	@return {bool} result of regular expression testing  
-	*/
+	 * Comprueba que el valor del elemento cumpla una expresion regular.
+	 *
+	 * @param {string} id id del elemento del formulario
+	 * @param {string} exprreg expresion regular
+	 * @returns {boolean} true si el valor cumple la expresion regular
+	 */
 	format(id, exprreg){
 		let expresionregular = new RegExp(exprreg);
 		let valor = document.getElementById(id).value;
@@ -86,7 +101,10 @@ class Validations{
 	}
 
 	/**
-	 * 
+	 * Comprueba que se haya elegido un fichero en un input file.
+	 *
+	 * @param {string} id id del input file
+	 * @returns {boolean} true si hay un fichero elegido
 	 */
 	exist_file(id){
 		let objfile = document.getElementById(id);
@@ -96,10 +114,12 @@ class Validations{
 		return true;
 	}
 	/**
-	@param {string} id of html file element
-	@param {number} maxsize max size allowed for fiel
-	@return {bool} result of size comparison
-	*/
+	 * Comprueba que el fichero elegido no supere un tamano en bytes.
+	 *
+	 * @param {string} id id del input file
+	 * @param {number} maxsize tamano maximo en bytes
+	 * @returns {boolean} true si el fichero no supera el tamano
+	 */
 	max_size_file(id, maxsize){
 		let objfile = document.getElementById(id);
 		if (objfile.files[0].size>maxsize){
@@ -108,6 +128,13 @@ class Validations{
 		return true;
 	}
 
+	/**
+	 * Comprueba que el tipo MIME del fichero elegido este entre los permitidos.
+	 *
+	 * @param {string} id id del input file
+	 * @param {string[]} array_tipos tipos MIME permitidos (por ejemplo 'image/jpeg')
+	 * @returns {boolean} true si el tipo esta permitido
+	 */
 	type_file(id, array_tipos){
 		let objfile = document.getElementById(id);
 		if (!(array_tipos.includes(objfile.files[0].type))){
@@ -116,6 +143,13 @@ class Validations{
 		return true;
 	}
 
+	/**
+	 * Comprueba que el nombre del fichero elegido cumpla una expresion regular.
+	 *
+	 * @param {string} id id del input file
+	 * @param {string} exprreg expresion regular
+	 * @returns {boolean} true si el nombre cumple la expresion regular
+	 */
 	format_name_file(id, exprreg){
 		let objfile = document.getElementById(id);
 		let expresionregular = new RegExp(exprreg);

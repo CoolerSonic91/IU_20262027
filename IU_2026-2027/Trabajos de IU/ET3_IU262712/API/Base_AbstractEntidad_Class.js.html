@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: Base/AbstractEntidad_Class.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: Base/AbstractEntidad_Class.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>class AbstractEntidad{
+
+    /**
+     * Metodos comunes a todas las entidades a manejar. Debe ser extendida por las clases de cada entidad concreta
+     * 
+     * En el futuro, si todos los metodos comunes se pasan a esta clase, dejaria de considerarse abstracta y se podria instanciar, 
+     * pero de momento no tiene sentido instanciarla. 
+     * Para ello deberiamos recibir un nombre de entidad e inicializar automaticamente los atributos que se definen en las clases de entidad
+     * 
+     */
+    constructor(){
+        
+    }
+
+    /**
+	 * el método realiza una petición de ADD al back enviando un formulario con datos, enviando 
+	 * el nombre de la entidad del back y la acción a realizar sobre la misma.
+	 * los datos respondidos se usan para indicar si se realizo la accion con lo mostramos la
+	 * tabla de datos o bien se muestra el error proporcionado por el back
+	 */
+	async ADD(){
+    
+        await this.access_functions.peticionBackGeneral('form_iu', this.nombreentidad, 'ADD')
+        .then((respuesta) => {
+            
+            if (respuesta['ok']){
+            
+                this.dom.hide_element("Div_IU_form");
+				//limpiar el formulario
+				document.getElementById('contenedor_IU_form').innerHTML = this.manual_form_creation();
+
+	            //poner el div del formulario no visible
+				//limpiar titulo formulario
+
+	            
+
+	            this.SEARCH();
+
+	        }
+	        else{
+
+	        	// mostrar mensaje error accion
+	        	// alert('error : '+respuesta['code']);
+
+				// Usando modal
+				this.dom.abrirModalError(respuesta['code']);
+	        }
+
+			setLang();
+
+        });
+    }
+
+    /**
+	 * el método realiza una petición de search al back pudiendo enviar un formulario con datos, enviando 
+	 * el nombre de la entidad del back y la acción a realizar sobre la misma.
+	 * los datos respondidos se usan para indicar o bien que no hay datos o mostrandolos en una tabla.
+	 */
+	async SEARCH(){
+    
+        await this.access_functions.peticionBackGeneral('form_iu', this.nombreentidad, 'SEARCH')
+        .then((respuesta) => {
+            
+            //ocultar y limpiar el formulario
+			
+            document.getElementById('contenedor_IU_form').innerHTML = this.manual_form_creation();
+            this.dom.hide_element('Div_IU_form');
+			
+
+            if (respuesta['code'] == 'RECORDSET_DATOS'){
+				this.datos = respuesta['resource'];
+				this.atributos = Object.keys(this.datos[0]);
+                this.dom.show_element('IU_manage_entity');
+				//crear la tabla de datos de la entidad del back
+            	this.crearTablaDatos(this.datos, this.mostrarespecial);
+				//rellenar el select de columnas a mostrar
+				//this.crearSeleccionablecolumnas(this.columnasamostrar, this.atributos);
+				//this.mostrarocultarcolumnas();
+            }
+            else{
+				document.getElementById("IU_manage_table").style.display = 'block';
+				document.getElementById('IU_manage_table').innerHTML = 'No se han encontrado elementos que coincidan con la búsqueda';
+                document.getElementById('IU_manage_table').className = 'RECORDSET_VACIO';
+            }
+
+			setLang();
+
+        });
+    
+    }
+
+    /**
+	 * el método realiza una petición de ADD al back enviando un formulario con datos, enviando 
+	 * el nombre de la entidad del back y la acción a realizar sobre la misma.
+	 * los datos respondidos se usan para indicar si se realizo la accion con lo mostramos la
+	 * tabla de datos o bien se muestra el error proporcionado por el back
+	 */
+	async EDIT(){
+    
+        await this.access_functions.peticionBackGeneral('form_iu', this.nombreentidad, 'EDIT')
+        .then((respuesta) => {
+            
+            if (respuesta['ok']){
+            
+				//limpiar el formulario
+				document.getElementById('contenedor_IU_form').innerHTML = this.manual_form_creation();
+
+	            //poner el div del formulario no visible
+				//limpiar titulo formulario
+
+	            this.dom.hide_element("Div_IU_form");
+
+	            this.SEARCH();
+
+	        }
+	        else{
+
+	        	// mostrar mensaje error accion
+	        	// alert('error : '+respuesta['code']);
+
+				// Usando modal
+				this.dom.abrirModalError(respuesta['code']);
+	        }
+
+			setLang();
+
+        });
+    
+    }
+
+    /**
+	 * el método realiza una petición de ADD al back enviando un formulario con datos, enviando 
+	 * el nombre de la entidad del back y la acción a realizar sobre la misma.
+	 * los datos respondidos se usan para indicar si se realizo la accion con lo mostramos la
+	 * tabla de datos o bien se muestra el error proporcionado por el back
+	 */
+	async DELETE(){
+    
+        await this.access_functions.peticionBackGeneral('form_iu', this.nombreentidad, 'DELETE')
+        .then((respuesta) => {
+            
+            if (respuesta['ok']){
+            
+				//limpiar el formulario
+				document.getElementById('contenedor_IU_form').innerHTML = this.manual_form_creation();
+
+	            //poner el div del formulario no visible
+				//limpiar titulo formulario
+
+	            this.dom.hide_element("Div_IU_form");
+
+	            this.SEARCH();
+
+	        }
+	        else{
+
+	        	// mostrar mensaje error accion
+	        	// alert('error : '+respuesta['code']);
+
+				// Usando modal
+				this.dom.abrirModalError(respuesta['code']);
+	        }
+
+			setLang();
+
+        });
+    
+    }
+
+    /**
+	 * Recibe la información a mostrar en columnas y el array de columnas a las cuales se modificara su contenido para mostrarsele al usuario
+	 * Se le incluyen tres columnas mas a cada fila para poder tener un icono con la accion a realizar para esa fila y se le coloca un evento onclick
+	 * para poder llamar a los metodos createForm_accion pasando como parametros de esos metodos la información de la fila de datos
+	 * 
+	 * @param {Objeto} datos 
+	 * @param {Array} mostrarespecial 
+	 */
+	crearTablaDatos(datos, mostrarespecial){
+		
+		var misdatos = datos;
+		
+		// proceso los datos de la tabla para incluir en cada fila los tres botones conectados a createForm_ACCION()
+		for (var i=0;i&lt;misdatos.length;i++){
+			
+			var linedit = `&lt;img id='botonEDIT' src='./iconos/EDIT.png' onclick='entidad.createForm_EDIT(`+JSON.stringify(misdatos[i])+`);'>`;
+			var lindelete = `&lt;img id='botonDELETE' src='./iconos/DELETE.png' onclick='entidad.createForm_DELETE(`+JSON.stringify(misdatos[i])+`);'>`;
+			var linshowcurrent = `&lt;img id='botonSHOWCURRENT' src='./iconos/SHOWCURRENT.png' onclick='entidad.createForm_SHOWCURRENT(`+JSON.stringify(misdatos[i])+`);'>`;
+			misdatos[i]['EDIT'] = linedit;
+			misdatos[i]['DELETE'] = lindelete;
+			misdatos[i]['SHOWCURRENT'] = linshowcurrent;
+
+		}
+
+		/*
+		recorrer todas las filas de datos y cada atributo para si tiene una funcion de transformación de valor modificarlo en el momento
+		*/
+		if (mostrarespecial.length > 0){
+			for (var i=0;i&lt;misdatos.length;i++){
+				for (var clave in misdatos[i]){
+						if (mostrarespecial.includes(clave)){
+							misdatos[i][clave] = this.cambiarmostrarespecial(clave, misdatos[i][clave]);
+						}
+				}
+			}
+		}
+		
+		//muestro datos en tabla
+		this.dom.showData('IU_manage_table', misdatos);
+		this.dom.crearSeleccionablecolumnas(this.columnasamostrar, this.atributos);
+		this.dom.mostrarocultarcolumnas(this.columnasamostrar, this.atributos);
+
+		setLang();
+	}
+
+    /**
+	 * Modifica el array de columnas a mostrar al hacer click sobre el atributo en el select poniendolo como oculto o como visible
+	 * @param {string} atributo 
+	 */
+	modificarcolumnasamostrar(atributo){
+
+		if (this.columnasamostrar.includes(atributo)){
+			// borrar ese atributo
+			this.columnasamostrar = this.columnasamostrar.filter(columna => columna != atributo);
+		}
+		else{
+			// añadir
+			this.columnasamostrar.push(atributo);
+		}
+		
+		this.dom.mostrarocultarcolumnas(this.columnasamostrar, this.atributos);
+		this.dom.crearSeleccionablecolumnas(this.columnasamostrar, this.atributos);
+
+	}
+
+
+}</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="AbstractEntidad.html">AbstractEntidad</a></li><li><a href="Aplicacion.html">Aplicacion</a></li><li><a href="Cargador.html">Cargador</a></li><li><a href="Data_Test.html">Data_Test</a></li><li><a href="Datos_Equipo.html">Datos_Equipo</a></li><li><a href="EntidadGeneral.html">EntidadGeneral</a></li><li><a href="ExternalAccess.html">ExternalAccess</a></li><li><a href="Gestor.html">Gestor</a></li><li><a href="Idioma.html">Idioma</a></li><li><a href="Menu.html">Menu</a></li><li><a href="Validations.html">Validations</a></li><li><a href="dom.html">dom</a></li><li><a href="dom_fields.html">dom_fields</a></li><li><a href="dom_form.html">dom_form</a></li><li><a href="dom_table.html">dom_table</a></li><li><a href="entity_Test_Data.html">entity_Test_Data</a></li><li><a href="entity_dom_fields.html">entity_dom_fields</a></li><li><a href="entity_validations.html">entity_validations</a></li><li><a href="funcionalidad_accion.html">funcionalidad_accion</a></li><li><a href="persona.html">persona</a></li><li><a href="rolaccionfuncionalidad.html">rolaccionfuncionalidad</a></li><li><a href="usuario.html">usuario</a></li></ul><h3>Global</h3><ul><li><a href="global.html#cambiarLang">cambiarLang</a></li><li><a href="global.html#ficheroscargados">ficheroscargados</a></li><li><a href="global.html#getCookie">getCookie</a></li><li><a href="global.html#idioma">idioma</a></li><li><a href="global.html#setCookie">setCookie</a></li><li><a href="global.html#setLang">setLang</a></li><li><a href="global.html#switch_display_mode">switch_display_mode</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Sat Dec 05 2026 19:38:27 GMT+0100 (hora estándar de Europa central)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

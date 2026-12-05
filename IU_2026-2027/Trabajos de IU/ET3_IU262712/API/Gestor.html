@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Class: Gestor</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Class: Gestor</h1>
+
+    
+
+
+
+
+<section>
+
+<header>
+    
+        <h2><span class="attribs"><span class="type-signature"></span></span>Gestor<span class="signature">(nombreentidad, cargador)</span><span class="type-signature"></span></h2>
+        
+            <div class="class-description">Gestor de una entidad: se crea desde el menu con el nombre de la entidad.Carga dinamicamente los ficheros de la entidad (estructura, clase y test), lee su estructuray comprueba si existe la clase de la entidad. Si existe crea un objeto de esa clase; si noexiste crea un objeto de la clase general (EntidadGeneral) con la estructura de la entidad.El objeto creado es el que presenta la interfaz de gestion.</div>
+        
+    
+</header>
+
+<article>
+    <div class="container-overview">
+    
+        
+
+    
+    <h2>Constructor</h2>
+    
+
+    
+    <h4 class="name" id="Gestor"><span class="type-signature"></span>new Gestor<span class="signature">(nombreentidad, cargador)</span><span class="type-signature"></span></h4>
+    
+
+    
+
+
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>nombreentidad</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">string</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">nombre de la entidad (el de su directorio app/<entidad>/ y su fichero <entidad>_estructura.js)</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>cargador</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type"><a href="Cargador.html">Cargador</a></span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">objeto que carga los ficheros de la entidad</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="Core_Gestor_class.js.html">Core/Gestor_class.js</a>, <a href="Core_Gestor_class.js.html#line9">line 9</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+        <h3 class="subsection-title">Members</h3>
+
+        
+            
+<h4 class="name" id="constructorentidad"><span class="type-signature"></span>constructorentidad<span class="type-signature"></span></h4>
+
+
+
+
+<div class="description">
+    Constructor de la entidad: su clase o la funcion que crea la clase general. @type {Function|null}
+</div>
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="Core_Gestor_class.js.html">Core/Gestor_class.js</a>, <a href="Core_Gestor_class.js.html#line23">line 23</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+        
+            
+<h4 class="name" id="entidad"><span class="type-signature"></span>entidad<span class="type-signature"></span></h4>
+
+
+
+
+<div class="description">
+    Objeto que gestiona la entidad. @type {AbstractEntidad|null}
+</div>
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="Core_Gestor_class.js.html">Core/Gestor_class.js</a>, <a href="Core_Gestor_class.js.html#line21">line 21</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+        
+            
+<h4 class="name" id="estructura"><span class="type-signature"></span>estructura<span class="type-signature"></span></h4>
+
+
+
+
+<div class="description">
+    Estructura de la entidad (estructura_<entidad>). @type {Object|null}
+</div>
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="Core_Gestor_class.js.html">Core/Gestor_class.js</a>, <a href="Core_Gestor_class.js.html#line19">line 19</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+        
+            
+<h4 class="name" id="listo"><span class="type-signature"></span>listo<span class="type-signature"></span></h4>
+
+
+
+
+<div class="description">
+    Se resuelve cuando la entidad esta preparada. @type {Promise<AbstractEntidad|null>}
+</div>
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="Core_Gestor_class.js.html">Core/Gestor_class.js</a>, <a href="Core_Gestor_class.js.html#line25">line 25</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+        
+    
+
+    
+        <h3 class="subsection-title">Methods</h3>
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="crearConstructorGeneral"><span class="type-signature"></span>crearConstructorGeneral<span class="signature">()</span><span class="type-signature"> &rarr; {function}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Devuelve una funcion que crea un objeto de la clase general (EntidadGeneral) con el nombrey la estructura de la entidad. Se usa como si fuera la clase de la entidad:new constructor() crea la entidad y new constructor('test') la crea para las pruebas(asi la puede usar entity_Test_Data igual que una clase de entidad).
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="Core_Gestor_class.js.html">Core/Gestor_class.js</a>, <a href="Core_Gestor_class.js.html#line67">line 67</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    funcion que construye la entidad general
+</div>
+
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">function</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="existeClaseEntidad"><span class="type-signature"></span>existeClaseEntidad<span class="signature">()</span><span class="type-signature"> &rarr; {boolean}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Comprueba si existe una clase con el nombre de la entidad. Se exige que sea una clase(su codigo empieza por class) para no confundirla con funciones globales del navegadorque pudieran llamarse igual que la entidad.
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="Core_Gestor_class.js.html">Core/Gestor_class.js</a>, <a href="Core_Gestor_class.js.html#line138">line 138</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    true si existe la clase de la entidad
+</div>
+
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">boolean</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="existeVariableArray"><span class="type-signature"></span>existeVariableArray<span class="signature">(nombrevariable)</span><span class="type-signature"> &rarr; {boolean}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Comprueba si existe una variable global con ese nombre y es un array.
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>nombrevariable</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">string</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">nombre de la variable</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="Core_Gestor_class.js.html">Core/Gestor_class.js</a>, <a href="Core_Gestor_class.js.html#line106">line 106</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    true si existe y es un array
+</div>
+
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">boolean</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="iniciar"><span class="type-signature">(async) </span>iniciar<span class="signature">()</span><span class="type-signature"> &rarr; {Promise.&lt;(<a href="AbstractEntidad.html">AbstractEntidad</a>|null)>}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Carga los ficheros de la entidad, lee la estructura y crea el objeto de la entidad.El objeto se deja tambien en la variable global entidad, que es la que usan los botonesde la pagina (ADD, SEARCH, TEST...).
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="Core_Gestor_class.js.html">Core/Gestor_class.js</a>, <a href="Core_Gestor_class.js.html#line35">line 35</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    objeto de la entidad, o null si no se ha podido crear
+</div>
+
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">Promise.&lt;(<a href="AbstractEntidad.html">AbstractEntidad</a>|null)></span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="leerEstructura"><span class="type-signature"></span>leerEstructura<span class="signature">()</span><span class="type-signature"> &rarr; {Object|null}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Devuelve la estructura de la entidad (variable estructura_<entidad> de su fichero de estructura).
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="Core_Gestor_class.js.html">Core/Gestor_class.js</a>, <a href="Core_Gestor_class.js.html#line122">line 122</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    estructura o null si no esta cargada
+</div>
+
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">Object</span>
+|
+
+<span class="param-type">null</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="obtenerClaseEntidad"><span class="type-signature"></span>obtenerClaseEntidad<span class="signature">()</span><span class="type-signature"> &rarr; {function|undefined}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Devuelve la clase con el nombre de la entidad. Las clases declaradas con class en unscript no quedan en window, por eso se buscan por nombre con eval.
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="Core_Gestor_class.js.html">Core/Gestor_class.js</a>, <a href="Core_Gestor_class.js.html#line153">line 153</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    clase de la entidad o undefined si no existe
+</div>
+
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">function</span>
+|
+
+<span class="param-type">undefined</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="test"><span class="type-signature"></span>test<span class="signature">()</span><span class="type-signature"> &rarr; {<a href="entity_Test_Data.html">entity_Test_Data</a>|null}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Lanza los test de datos de la entidad (boton TEST). Necesita el ficheroapp/<entidad>/<entidad>_tests.js; si no se ha cargado se avisa en el modal de error.
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="Core_Gestor_class.js.html">Core/Gestor_class.js</a>, <a href="Core_Gestor_class.js.html#line88">line 88</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    objeto de test o null si la entidad no tiene test
+</div>
+
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type"><a href="entity_Test_Data.html">entity_Test_Data</a></span>
+|
+
+<span class="param-type">null</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+    
+
+    
+
+    
+</article>
+
+</section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="AbstractEntidad.html">AbstractEntidad</a></li><li><a href="Aplicacion.html">Aplicacion</a></li><li><a href="Cargador.html">Cargador</a></li><li><a href="Data_Test.html">Data_Test</a></li><li><a href="Datos_Equipo.html">Datos_Equipo</a></li><li><a href="EntidadGeneral.html">EntidadGeneral</a></li><li><a href="ExternalAccess.html">ExternalAccess</a></li><li><a href="Gestor.html">Gestor</a></li><li><a href="Idioma.html">Idioma</a></li><li><a href="Menu.html">Menu</a></li><li><a href="Validations.html">Validations</a></li><li><a href="dom.html">dom</a></li><li><a href="dom_fields.html">dom_fields</a></li><li><a href="dom_form.html">dom_form</a></li><li><a href="dom_table.html">dom_table</a></li><li><a href="entity_Test_Data.html">entity_Test_Data</a></li><li><a href="entity_dom_fields.html">entity_dom_fields</a></li><li><a href="entity_validations.html">entity_validations</a></li><li><a href="funcionalidad_accion.html">funcionalidad_accion</a></li><li><a href="persona.html">persona</a></li><li><a href="rolaccionfuncionalidad.html">rolaccionfuncionalidad</a></li><li><a href="usuario.html">usuario</a></li></ul><h3>Global</h3><ul><li><a href="global.html#cambiarLang">cambiarLang</a></li><li><a href="global.html#ficheroscargados">ficheroscargados</a></li><li><a href="global.html#getCookie">getCookie</a></li><li><a href="global.html#idioma">idioma</a></li><li><a href="global.html#setCookie">setCookie</a></li><li><a href="global.html#setLang">setLang</a></li><li><a href="global.html#switch_display_mode">switch_display_mode</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Sat Dec 05 2026 19:38:27 GMT+0100 (hora estándar de Europa central)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

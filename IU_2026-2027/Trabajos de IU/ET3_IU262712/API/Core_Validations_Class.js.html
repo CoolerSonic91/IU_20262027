@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: Core/Validations_Class.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: Core/Validations_Class.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/**
+ * Validaciones generales de los campos de formulario. Cada metodo comprueba un valor del
+ * elemento con el id indicado y devuelve true si cumple la condicion.
+ */
+class Validations{
+
+	/**
+	 * Crea el objeto. No necesita parametros.
+	 */
+	constructor(){
+		
+	}
+	
+	/**
+	 * Comprueba que el valor de un input de texto, numero o email tenga al menos minsize caracteres.
+	 *
+	 * @param {string} id id del elemento del formulario
+	 * @param {number} minsize tamano minimo
+	 * @returns {boolean|undefined} true si cumple, false si no; undefined si el elemento no es de esos tipos
+	 */
+	min_size(id, minsize){
+		let elemento = document.getElementById(id);
+		switch (elemento.tagName){
+			case 'INPUT':
+				switch (elemento.type){
+					case 'number':
+					case 'email':
+					case 'text':
+						let valorelemento = elemento.value;
+						if (valorelemento.length&lt;minsize){
+							return false;
+						}
+						else{
+							return true;
+						}
+						break;
+					case 'file':
+						break;
+					default:
+						break;
+				
+				}
+				break;
+			case 'SELECT':
+				break;
+			default:
+				break;
+		}
+
+	}
+
+	/**
+	 * Comprueba que el valor de un input de texto, numero o email no supere maxsize caracteres.
+	 *
+	 * @param {string} id id del elemento del formulario
+	 * @param {number} maxsize tamano maximo
+	 * @returns {boolean|undefined} true si cumple, false si no; undefined si el elemento no es de esos tipos
+	 */
+	max_size(id, maxsize){
+		let elemento = document.getElementById(id);
+		switch (elemento.tagName){
+			case 'INPUT':
+				switch (elemento.type){
+					case 'number':
+					case 'email':
+					case 'text':
+						let valorelemento = elemento.value;
+						if (valorelemento.length>maxsize){
+							return false;
+						}
+						else{
+							return true;
+						}
+						break;
+					case 'file':
+						break;
+					default:
+						break;
+				
+				}
+				break;
+			case 'SELECT':
+				break;
+			default:
+				break;
+		}
+
+	}
+
+	/**
+	 * Comprueba que el valor del elemento cumpla una expresion regular.
+	 *
+	 * @param {string} id id del elemento del formulario
+	 * @param {string} exprreg expresion regular
+	 * @returns {boolean} true si el valor cumple la expresion regular
+	 */
+	format(id, exprreg){
+		let expresionregular = new RegExp(exprreg);
+		let valor = document.getElementById(id).value;
+		return expresionregular.test(valor);
+	}
+
+	/**
+	 * Comprueba que se haya elegido un fichero en un input file.
+	 *
+	 * @param {string} id id del input file
+	 * @returns {boolean} true si hay un fichero elegido
+	 */
+	exist_file(id){
+		let objfile = document.getElementById(id);
+		if (objfile.files.length == 0){
+			return false;
+		}
+		return true;
+	}
+	/**
+	 * Comprueba que el fichero elegido no supere un tamano en bytes.
+	 *
+	 * @param {string} id id del input file
+	 * @param {number} maxsize tamano maximo en bytes
+	 * @returns {boolean} true si el fichero no supera el tamano
+	 */
+	max_size_file(id, maxsize){
+		let objfile = document.getElementById(id);
+		if (objfile.files[0].size>maxsize){
+			return false;
+		}
+		return true;
+	}
+
+	/**
+	 * Comprueba que el tipo MIME del fichero elegido este entre los permitidos.
+	 *
+	 * @param {string} id id del input file
+	 * @param {string[]} array_tipos tipos MIME permitidos (por ejemplo 'image/jpeg')
+	 * @returns {boolean} true si el tipo esta permitido
+	 */
+	type_file(id, array_tipos){
+		let objfile = document.getElementById(id);
+		if (!(array_tipos.includes(objfile.files[0].type))){
+			return false;
+		}
+		return true;
+	}
+
+	/**
+	 * Comprueba que el nombre del fichero elegido cumpla una expresion regular.
+	 *
+	 * @param {string} id id del input file
+	 * @param {string} exprreg expresion regular
+	 * @returns {boolean} true si el nombre cumple la expresion regular
+	 */
+	format_name_file(id, exprreg){
+		let objfile = document.getElementById(id);
+		let expresionregular = new RegExp(exprreg);
+		let valor = objfile.files[0].name;
+		return expresionregular.test(valor);
+	}
+
+}</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="AbstractEntidad.html">AbstractEntidad</a></li><li><a href="Aplicacion.html">Aplicacion</a></li><li><a href="Cargador.html">Cargador</a></li><li><a href="Data_Test.html">Data_Test</a></li><li><a href="Datos_Equipo.html">Datos_Equipo</a></li><li><a href="EntidadGeneral.html">EntidadGeneral</a></li><li><a href="ExternalAccess.html">ExternalAccess</a></li><li><a href="Gestor.html">Gestor</a></li><li><a href="Idioma.html">Idioma</a></li><li><a href="Menu.html">Menu</a></li><li><a href="Validations.html">Validations</a></li><li><a href="dom.html">dom</a></li><li><a href="dom_fields.html">dom_fields</a></li><li><a href="dom_form.html">dom_form</a></li><li><a href="dom_table.html">dom_table</a></li><li><a href="entity_Test_Data.html">entity_Test_Data</a></li><li><a href="entity_dom_fields.html">entity_dom_fields</a></li><li><a href="entity_validations.html">entity_validations</a></li><li><a href="funcionalidad_accion.html">funcionalidad_accion</a></li><li><a href="persona.html">persona</a></li><li><a href="rolaccionfuncionalidad.html">rolaccionfuncionalidad</a></li><li><a href="usuario.html">usuario</a></li></ul><h3>Global</h3><ul><li><a href="global.html#cambiarLang">cambiarLang</a></li><li><a href="global.html#ficheroscargados">ficheroscargados</a></li><li><a href="global.html#getCookie">getCookie</a></li><li><a href="global.html#idioma">idioma</a></li><li><a href="global.html#setCookie">setCookie</a></li><li><a href="global.html#setLang">setLang</a></li><li><a href="global.html#switch_display_mode">switch_display_mode</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Sat Dec 05 2026 19:38:27 GMT+0100 (hora estándar de Europa central)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

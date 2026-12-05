@@ -172,8 +172,9 @@ class AbstractEntidad{
 	 * Se le incluyen tres columnas mas a cada fila para poder tener un icono con la accion a realizar para esa fila y se le coloca un evento onclick
 	 * para poder llamar a los metodos createForm_accion pasando como parametros de esos metodos la información de la fila de datos
 	 * 
-	 * @param {Objeto} datos 
-	 * @param {Array} mostrarespecial 
+	 * @param {Array<Object>} datos tuplas devueltas por el back
+	 * @param {Array<string>} mostrarespecial atributos cuyo valor se transforma antes de mostrarlo (cambiarmostrarespecial)
+	 * @returns {void}
 	 */
 	crearTablaDatos(datos, mostrarespecial){
 		
@@ -214,7 +215,8 @@ class AbstractEntidad{
 
     /**
 	 * Modifica el array de columnas a mostrar al hacer click sobre el atributo en el select poniendolo como oculto o como visible
-	 * @param {string} atributo 
+	 * @param {string} atributo atributo elegido en el select de columnas
+	 * @returns {void}
 	 */
 	modificarcolumnasamostrar(atributo){
 

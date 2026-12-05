@@ -1,5 +1,11 @@
+/**
+ * Ultima clase de la cadena de manipulacion del DOM. Es la que extiende entity_dom_fields.
+ */
 class dom_fields extends dom_form{
 
+    /**
+     * Crea el objeto. No necesita parametros.
+     */
     constructor(){
 		super();
     }
@@ -9,12 +15,11 @@ class dom_fields extends dom_form{
 	 * 
 	 * @param {string} contenedor componente donde esta colocado o debe colocarse el elemento a tratar
 	 * @param {string} tag html a crear
-	 * @param {string} tipo del tag si corresponde 
 	 * @param {string} nombrecampo name e id del tag html a crear
 	 * @param {object} valores objeto con los valores a colocar en el tad
 	 * @param {object} extra objeto opcional con los valores que se consideren necesarios para crear o manipular
 	 *  objetos hmtl
-	 * @returns void
+	 * @returns {void}
 	 */
 	crearElementoHtml(contenedor, tag, nombrecampo, valores, extra=null){
 
@@ -52,7 +57,6 @@ class dom_fields extends dom_form{
 	/**
 	 * 
 	 * crea un elemento input proporcionandole su nombre y su tipo
-	 * @name createInput
 	 * @param {string} nombre nombre el elemento input, se usa tambien como id 
 	 * @param {string} tipo del input
 	 * @returns elemento input creado
@@ -68,7 +72,6 @@ class dom_fields extends dom_form{
 
 	/**
 	 * rellena el valor de un objeto simple del DOM
-	 * @name fillElementValue
 	 * @param {object} elemento se le pasa el objeto del DOM 
 	 * @param {string} valor valor a colocar en el objeto DOM
 	 */
@@ -79,7 +82,6 @@ class dom_fields extends dom_form{
 
 	/**
 	 * Rellena el valor de un objeto file para ponerselo a un elemento DOM input file
-	 * @name fillElementFile
 	 * @param {*} elemento elemento input file DOM
 	 * @param {*} valores del fichero que se incluye en el elemento.
 	 */

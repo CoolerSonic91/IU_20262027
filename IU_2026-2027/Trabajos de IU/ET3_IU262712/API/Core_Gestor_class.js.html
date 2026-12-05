@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: Core/Gestor_class.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: Core/Gestor_class.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/**
+ * Gestor de una entidad: se crea desde el menu con el nombre de la entidad.
+ *
+ * Carga dinamicamente los ficheros de la entidad (estructura, clase y test), lee su estructura
+ * y comprueba si existe la clase de la entidad. Si existe crea un objeto de esa clase; si no
+ * existe crea un objeto de la clase general (EntidadGeneral) con la estructura de la entidad.
+ * El objeto creado es el que presenta la interfaz de gestion.
+ */
+class Gestor{
+
+	/**
+	 * @param {string} nombreentidad nombre de la entidad (el de su directorio app/&lt;entidad>/ y su fichero &lt;entidad>_estructura.js)
+	 * @param {Cargador} cargador objeto que carga los ficheros de la entidad
+	 */
+	constructor(nombreentidad, cargador=new Cargador()){
+		this.nombreentidad = nombreentidad;
+		this.cargador = cargador;
+		/** Estructura de la entidad (estructura_&lt;entidad>). @type {Object|null} */
+		this.estructura = null;
+		/** Objeto que gestiona la entidad. @type {AbstractEntidad|null} */
+		this.entidad = null;
+		/** Constructor de la entidad: su clase o la funcion que crea la clase general. @type {Function|null} */
+		this.constructorentidad = null;
+		/** Se resuelve cuando la entidad esta preparada. @type {Promise&lt;AbstractEntidad|null>} */
+		this.listo = this.iniciar();
+	}
+
+	/**
+	 * Carga los ficheros de la entidad, lee la estructura y crea el objeto de la entidad.
+	 * El objeto se deja tambien en la variable global entidad, que es la que usan los botones
+	 * de la pagina (ADD, SEARCH, TEST...).
+	 *
+	 * @returns {Promise&lt;AbstractEntidad|null>} objeto de la entidad, o null si no se ha podido crear
+	 */
+	async iniciar(){
+		this.ficheros = await this.cargador.cargarEntidad(this.nombreentidad);
+		this.estructura = this.leerEstructura();
+
+		if (this.existeClaseEntidad()){
+			this.constructorentidad = this.obtenerClaseEntidad();
+			this.entidad = new this.constructorentidad();
+		}
+		else if (this.estructura !== null){
+			this.constructorentidad = this.crearConstructorGeneral();
+			this.entidad = new this.constructorentidad();
+		}
+		else{
+			// sin estructura no se puede gestionar la entidad
+			console.error('Gestor: no se ha podido cargar la estructura de la entidad '+this.nombreentidad);
+			this.entidad = null;
+			document.getElementById('IU_manage_entity').style.display = 'none';
+		}
+
+		window.entidad = this.entidad;
+		setLang();
+		return this.entidad;
+	}
+
+	/**
+	 * Devuelve una funcion que crea un objeto de la clase general (EntidadGeneral) con el nombre
+	 * y la estructura de la entidad. Se usa como si fuera la clase de la entidad:
+	 * new constructor() crea la entidad y new constructor('test') la crea para las pruebas
+	 * (asi la puede usar entity_Test_Data igual que una clase de entidad).
+	 *
+	 * @returns {Function} funcion que construye la entidad general
+	 */
+	crearConstructorGeneral(){
+		let nombreentidad = this.nombreentidad;
+		let estructura = this.estructura;
+
+		/**
+		 * @param {string|null} esTest 'test' para crear la entidad sin pintar la interfaz
+		 * @returns {EntidadGeneral} entidad general con la estructura de la entidad
+		 */
+		function constructorgeneral(esTest=null){
+			return new EntidadGeneral(nombreentidad, estructura, esTest);
+		}
+
+		return constructorgeneral;
+	}
+
+	/**
+	 * Lanza los test de datos de la entidad (boton TEST). Necesita el fichero
+	 * app/&lt;entidad>/&lt;entidad>_tests.js; si no se ha cargado se avisa en el modal de error.
+	 *
+	 * @returns {entity_Test_Data|null} objeto de test o null si la entidad no tiene test
+	 */
+	test(){
+		if (this.entidad === null){
+			return null;
+		}
+		if (!(this.existeVariableArray(this.nombreentidad+'_def_tests') &amp;&amp; this.existeVariableArray(this.nombreentidad+'_pruebas'))){
+			this.entidad.dom.abrirModalError('text_sin_tests');
+			return null;
+		}
+		window.test = new entity_Test_Data(this.constructorentidad);
+		return window.test;
+	}
+
+	/**
+	 * Comprueba si existe una variable global con ese nombre y es un array.
+	 *
+	 * @param {string} nombrevariable nombre de la variable
+	 * @returns {boolean} true si existe y es un array
+	 */
+	existeVariableArray(nombrevariable){
+		let valor;
+		try{
+			valor = eval(nombrevariable);
+		}
+		catch(error){
+			return false;
+		}
+		return (typeof valor === 'object') &amp;&amp; (valor !== null) &amp;&amp; (typeof valor.length === 'number');
+	}
+
+	/**
+	 * Devuelve la estructura de la entidad (variable estructura_&lt;entidad> de su fichero de estructura).
+	 *
+	 * @returns {Object|null} estructura o null si no esta cargada
+	 */
+	leerEstructura(){
+		try{
+			return eval('estructura_'+this.nombreentidad);
+		}
+		catch(error){
+			return null;
+		}
+	}
+
+	/**
+	 * Comprueba si existe una clase con el nombre de la entidad. Se exige que sea una clase
+	 * (su codigo empieza por class) para no confundirla con funciones globales del navegador
+	 * que pudieran llamarse igual que la entidad.
+	 *
+	 * @returns {boolean} true si existe la clase de la entidad
+	 */
+	existeClaseEntidad(){
+		let clase = this.obtenerClaseEntidad();
+		if (typeof clase !== 'function'){
+			return false;
+		}
+		let esclase = new RegExp('^class[ {]');
+		return esclase.test(''+clase);
+	}
+
+	/**
+	 * Devuelve la clase con el nombre de la entidad. Las clases declaradas con class en un
+	 * script no quedan en window, por eso se buscan por nombre con eval.
+	 *
+	 * @returns {Function|undefined} clase de la entidad o undefined si no existe
+	 */
+	obtenerClaseEntidad(){
+		try{
+			return eval(this.nombreentidad);
+		}
+		catch(error){
+			return undefined;
+		}
+	}
+
+}
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="AbstractEntidad.html">AbstractEntidad</a></li><li><a href="Aplicacion.html">Aplicacion</a></li><li><a href="Cargador.html">Cargador</a></li><li><a href="Data_Test.html">Data_Test</a></li><li><a href="Datos_Equipo.html">Datos_Equipo</a></li><li><a href="EntidadGeneral.html">EntidadGeneral</a></li><li><a href="ExternalAccess.html">ExternalAccess</a></li><li><a href="Gestor.html">Gestor</a></li><li><a href="Idioma.html">Idioma</a></li><li><a href="Menu.html">Menu</a></li><li><a href="Validations.html">Validations</a></li><li><a href="dom.html">dom</a></li><li><a href="dom_fields.html">dom_fields</a></li><li><a href="dom_form.html">dom_form</a></li><li><a href="dom_table.html">dom_table</a></li><li><a href="entity_Test_Data.html">entity_Test_Data</a></li><li><a href="entity_dom_fields.html">entity_dom_fields</a></li><li><a href="entity_validations.html">entity_validations</a></li><li><a href="funcionalidad_accion.html">funcionalidad_accion</a></li><li><a href="persona.html">persona</a></li><li><a href="rolaccionfuncionalidad.html">rolaccionfuncionalidad</a></li><li><a href="usuario.html">usuario</a></li></ul><h3>Global</h3><ul><li><a href="global.html#cambiarLang">cambiarLang</a></li><li><a href="global.html#ficheroscargados">ficheroscargados</a></li><li><a href="global.html#getCookie">getCookie</a></li><li><a href="global.html#idioma">idioma</a></li><li><a href="global.html#setCookie">setCookie</a></li><li><a href="global.html#setLang">setLang</a></li><li><a href="global.html#switch_display_mode">switch_display_mode</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Sat Dec 05 2026 19:38:27 GMT+0100 (hora estándar de Europa central)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

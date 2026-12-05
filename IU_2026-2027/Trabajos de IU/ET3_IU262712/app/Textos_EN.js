@@ -3,6 +3,7 @@ var textos_EN = {
 	// textos titulos generales
 	'text_titulo_app': 'IU ET3 Interface',
 	'text_titulo_menu': 'Menu Options',
+	'text_api': 'API: classes and methods documentation',
 	'text_titulo_pie': 'Footer',
 	'label_seleccioncolumnas': 'Select columns',
 

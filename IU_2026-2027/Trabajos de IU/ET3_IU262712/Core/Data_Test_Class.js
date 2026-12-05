@@ -1,8 +1,9 @@
 class Data_Test {
     
     /**
-     * 
-     * @param {declaracion de la entidad} entidad
+     * Crea el objeto de test de una entidad.
+     *
+     * @param {Function} entidad declaracion de la entidad (su clase)
      * @return {void}
      */
     constructor(entidad){
@@ -29,9 +30,7 @@ class Data_Test {
     }
 
     /**
-     * @name data_test_data()
      * carga las variables del fichero de test de la entidad y ejecuta las pruebas definidas y presenta el resultado por pantalla
-     * @param 
      * @returns {bool}
      */
 

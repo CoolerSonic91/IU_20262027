@@ -15,13 +15,13 @@ class Gestor{
 	constructor(nombreentidad, cargador=new Cargador()){
 		this.nombreentidad = nombreentidad;
 		this.cargador = cargador;
-		/** @type {Object|null} estructura de la entidad (estructura_<entidad>) */
+		/** Estructura de la entidad (estructura_<entidad>). @type {Object|null} */
 		this.estructura = null;
-		/** @type {AbstractEntidad|null} objeto que gestiona la entidad */
+		/** Objeto que gestiona la entidad. @type {AbstractEntidad|null} */
 		this.entidad = null;
-		/** @type {Function|null} constructor de la entidad: su clase o la funcion que crea la clase general */
+		/** Constructor de la entidad: su clase o la funcion que crea la clase general. @type {Function|null} */
 		this.constructorentidad = null;
-		/** @type {Promise<AbstractEntidad|null>} se resuelve cuando la entidad esta preparada */
+		/** Se resuelve cuando la entidad esta preparada. @type {Promise<AbstractEntidad|null>} */
 		this.listo = this.iniciar();
 	}
 
@@ -69,6 +69,8 @@ class Gestor{
 		let estructura = this.estructura;
 
 		/**
+		 * Crea la entidad general con el nombre y la estructura de la entidad.
+		 *
 		 * @param {string|null} esTest 'test' para crear la entidad sin pintar la interfaz
 		 * @returns {EntidadGeneral} entidad general con la estructura de la entidad
 		 */

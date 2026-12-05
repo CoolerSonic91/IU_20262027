@@ -151,6 +151,8 @@ class persona extends EntidadGeneral{
 	}
 
 	/**
+	 * Fecha de hoy en el formato del calendario.
+	 *
 	 * @returns {string} fecha de hoy en formato aaaa-mm-dd (el del calendario)
 	 */
 	fechaHoy(){

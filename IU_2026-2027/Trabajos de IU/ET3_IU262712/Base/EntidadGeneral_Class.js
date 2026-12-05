@@ -38,12 +38,12 @@ class EntidadGeneral extends AbstractEntidad{
 
 		this.nombreentidad = nombreentidad;
 		this.estructura = estructura;
-		/** @type {string[]} atributos de la entidad en el orden de la estructura */
+		/** Atributos de la entidad en el orden de la estructura. @type {string[]} */
 		this.atributosestructura = Object.keys(estructura.attributes);
 
-		/** @type {string[]} acciones con validaciones de campo y de submit */
+		/** Acciones con validaciones de campo y de submit. @type {string[]} */
 		this.accionesvalidacion = ['ADD', 'EDIT', 'SEARCH'];
-		/** @type {string} direccion donde el back deja los ficheros subidos (files_<atributo>/) */
+		/** Direccion donde el back deja los ficheros subidos (files_<atributo>/). @type {string} */
 		this.urlficheros = 'http://193.147.87.202/ET2/filesuploaded/';
 
 		this.columnasamostrar = this.calcularColumnasAMostrar();
@@ -79,6 +79,8 @@ class EntidadGeneral extends AbstractEntidad{
 	***********************************************************************************************/
 
 	/**
+	 * Descripcion html del atributo en la estructura (tag, type, options...).
+	 *
 	 * @param {string} atributo nombre del atributo
 	 * @returns {Object} descripcion html del atributo en la estructura
 	 */
@@ -87,6 +89,8 @@ class EntidadGeneral extends AbstractEntidad{
 	}
 
 	/**
+	 * Descripcion db del atributo en la estructura (is_pk, is_autoincrement, is_null, type).
+	 *
 	 * @param {string} atributo nombre del atributo
 	 * @returns {Object} descripcion db del atributo en la estructura
 	 */
@@ -95,6 +99,8 @@ class EntidadGeneral extends AbstractEntidad{
 	}
 
 	/**
+	 * Validaciones de un atributo para una accion, segun la estructura.
+	 *
 	 * @param {string} atributo nombre del atributo
 	 * @param {string} accion ADD, EDIT o SEARCH
 	 * @returns {Object} validaciones del atributo para la accion (vacio si no tiene)
@@ -106,6 +112,8 @@ class EntidadGeneral extends AbstractEntidad{
 	}
 
 	/**
+	 * Indica si el atributo es un input de tipo file.
+	 *
 	 * @param {string} atributo nombre del atributo
 	 * @returns {boolean} true si el atributo es un input de tipo file
 	 */
@@ -127,6 +135,8 @@ class EntidadGeneral extends AbstractEntidad{
 	}
 
 	/**
+	 * Indica si el atributo se elige entre opciones (select, radio o checkbox).
+	 *
 	 * @param {string} atributo nombre del atributo
 	 * @returns {boolean} true si el atributo se elige entre opciones (select, radio o checkbox)
 	 */
@@ -151,6 +161,8 @@ class EntidadGeneral extends AbstractEntidad{
 	}
 
 	/**
+	 * Indica si el atributo admite varios valores.
+	 *
 	 * @param {string} atributo nombre del atributo
 	 * @returns {boolean} true si el atributo admite varios valores
 	 */
@@ -613,6 +625,8 @@ class EntidadGeneral extends AbstractEntidad{
 	}
 
 	/**
+	 * Separa un texto con varios valores separados por comas.
+	 *
 	 * @param {string} valor valores separados por comas
 	 * @returns {string[]} lista de valores (vacia si no hay valor)
 	 */
@@ -638,6 +652,8 @@ class EntidadGeneral extends AbstractEntidad{
 	}
 
 	/**
+	 * Texto de la llamada al metodo de validacion de un campo para una accion.
+	 *
 	 * @param {string} atributo nombre del atributo
 	 * @param {string} accion accion del formulario
 	 * @returns {string} llamada al metodo de validacion del campo o vacio si la accion no valida
@@ -648,6 +664,8 @@ class EntidadGeneral extends AbstractEntidad{
 	}
 
 	/**
+	 * Direccion en el servidor de un fichero subido.
+	 *
 	 * @param {string} atributo atributo con el nombre del fichero
 	 * @param {string} nombrefichero nombre del fichero en el servidor
 	 * @returns {string} direccion del fichero subido
@@ -799,6 +817,8 @@ class EntidadGeneral extends AbstractEntidad{
 	}
 
 	/**
+	 * Codigo de error de una regla de validacion de la estructura.
+	 *
 	 * @param {Array} regla regla de la estructura
 	 * @returns {string} codigo de error de la regla (ultimo elemento)
 	 */
@@ -1006,6 +1026,8 @@ class EntidadGeneral extends AbstractEntidad{
 	}
 
 	/**
+	 * Indica si el atributo es una fecha.
+	 *
 	 * @param {string} atributo nombre del atributo
 	 * @returns {boolean} true si el atributo es una fecha (db.type date o input de tipo date)
 	 */
@@ -1045,6 +1067,8 @@ class EntidadGeneral extends AbstractEntidad{
 	}
 
 	/**
+	 * Indica si todos los atributos de la estructura son clave primaria.
+	 *
 	 * @returns {boolean} true si todos los atributos de la estructura son clave primaria
 	 * (por ejemplo una tabla de relacion: no hay nada que modificar)
 	 */

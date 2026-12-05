@@ -1,5 +1,11 @@
+/**
+ * Manipulacion de formularios: colocar validaciones, botones de submit y valores de los campos.
+ */
 class dom_form extends dom{
 
+    /**
+     * Crea el objeto. No necesita parametros.
+     */
     constructor(){
 		super();
     }
@@ -9,7 +15,9 @@ class dom_form extends dom{
 	 * del tipo de elemento) al cual enlaza la validacion de ese campo para la accion
 	 * que se le indica
 	 * 
+	 * @param {String} idform id del formulario
 	 * @param {String} accion  accion a realizar en el formulario
+	 * @returns {void}
 	 */
 	colocarvalidaciones(idform, accion){
 		
@@ -80,8 +88,11 @@ class dom_form extends dom{
 	}
 
 	/**
+	 * Pone todos los elementos de un formulario como solo lectura.
+	 *
 	 * 
 	 * @param {String} idform id del formulario en donde se van a colocar todos sus elementos a readlonly true
+	 * @returns {void}
 	 */
 	colocartodosreadonly(idform){
 		let campos = document.forms[idform].elements;
@@ -92,9 +103,10 @@ class dom_form extends dom{
 	}
 
 	/**
+	 * Indica si el resultado de la validacion de submit es correcto.
+	 *
 	 * 
-	 * @param {bool} return value of action_submit_validation if is correct OR
-	 * @param {object} retun value of action_submit_validation if is not correct
+	 * @param {boolean|Object} value resultado de ACCION_submit_entidad: true si es correcto o el objeto con el resultado de cada campo
 	 * @returns {bool} return true if value is true and return false if value is object
 	 */
 	validarsubmit(value){

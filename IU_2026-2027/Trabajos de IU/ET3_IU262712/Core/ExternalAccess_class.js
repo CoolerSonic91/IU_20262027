@@ -1,9 +1,24 @@
+/**
+ * Acceso al back: envia las peticiones de las entidades y devuelve su respuesta.
+ */
 class ExternalAccess{
 
+	/**
+	 * Crea el objeto. No necesita parametros.
+	 */
 	constructor(){
 
 	}
 
+    /**
+     * Envia una peticion POST al back con los datos de un formulario y los datos extra indicados.
+     *
+     * @param {string} formulario id del formulario cuyos datos se envian, o '' para no enviar ninguno
+     * @param {string} controlador entidad del back (persona, usuario, rol...)
+     * @param {string} action accion del back (ADD, EDIT, DELETE, SEARCH)
+     * @param {Object|null} datosextra pares atributo: valor que se anaden a la peticion
+     * @returns {Promise<Object>} respuesta del back: {ok, code, resource}
+     */
     peticionBackGeneral(formulario, controlador, action, datosextra=null){
 
         var datos;

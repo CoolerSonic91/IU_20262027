@@ -8,9 +8,9 @@ class Datos_Equipo{
 	 * @param {string} nombreequipo nombre del equipo (el que aparece en ET3_Datos_NombreEquipo.js)
 	 */
 	constructor(nombreequipo){
-		/** @type {string} nombre del equipo */
+		/** Nombre del equipo. @type {string} */
 		this.nombreequipo = nombreequipo;
-		/** @type {Array<string>} codigos de texto de las columnas, en el orden de cada array de alumno */
+		/** Codigos de texto de las columnas, en el orden de cada array de alumno. @type {Array<string>} */
 		this.columnas = ['text_datos_entrega', 'text_datos_nombre', 'text_datos_dni', 'text_datos_horas'];
 	}
 

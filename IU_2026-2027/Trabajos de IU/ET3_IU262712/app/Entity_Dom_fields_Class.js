@@ -2,6 +2,9 @@
  * clase para refactorizar los metodos de dom_fields que se consideren necesarios sin modificar su definicion y para inclusion de nuevos metodos
  */
 class entity_dom_fields extends dom_fields{
+	/**
+	 * Crea el objeto. No necesita parametros.
+	 */
 	constructor(){
 		super();
 	}

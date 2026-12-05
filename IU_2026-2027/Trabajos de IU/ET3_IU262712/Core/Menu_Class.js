@@ -9,7 +9,7 @@ class Menu{
 	 */
 	constructor(cargador){
 		this.cargador = cargador;
-		/** @type {string[]} entidades que aparecen en el menu */
+		/** Entidades que aparecen en el menu. @type {string[]} */
 		this.entidades = [];
 	}
 

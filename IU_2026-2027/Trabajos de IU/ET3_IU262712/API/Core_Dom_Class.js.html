@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: Core/Dom_Class.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: Core/Dom_Class.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/**
+ * Manipulacion general del DOM: mostrar y ocultar elementos, errores de campo y modal de error.
+ */
+class dom extends dom_table {
+
+	/**
+	 * Crea el objeto. No necesita parametros.
+	 */
+	constructor(){
+		super()
+	}
+
+		/**
+	 * pone visible block el elemento con el id proporcionado
+	 * @param {string} id id de un elemento html
+	 */
+	show_element(id){
+		document.getElementById(id).style.display = 'block';
+	}
+
+	/**
+	 * pone la propiedad style.display del elemento id a none
+	 * @param {String} id 
+	 */
+	hide_element(id){
+		document.getElementById(id).style.display = 'none';
+	}
+	
+	/**
+	 * 
+	 * Oculta el id y el label_id elementos de un formulario relacionado con un atributo
+	 * 
+	 * 
+	 * @param {String} id 
+	 * 
+	 */
+	hide_element_form(id){
+		this.hide_element('label_'+id);
+		this.hide_element(id);
+	}
+
+	/**
+	 	Modifica el aspecto del campo en función de si tiene un error. Borde rojo y mensaje de error si tiene error
+		@param {string} id es el id del campo del formulario al cual se va mostrar el error 
+		@param {string} codigoerror es el código del error a mostrar para ese campo del formulario
+		
+	*/
+	mostrar_error_campo(id, codigoerror){
+		document.getElementById('span_error_'+id).style.display = 'inline';
+		document.getElementById('error_'+id).innerHTML = codigoerror;
+		document.getElementById(id).style.borderBlockColor = 'red';
+		document.getElementById('error_'+id).classList.add(codigoerror);
+		document.getElementById('submit_button').focus();
+		setLang();
+	}
+	/**
+	 	Modifica el aspecto del campo en función de si no tiene un error. Borde verde si correcto
+		
+		@param {string} id es el id del campo del formulario al cual se va mostrar el error 
+		@param {string} codigoerror es el código del error a mostrar para ese campo del formulario
+		
+	*/
+	mostrar_exito_campo(id){
+		document.getElementById('span_error_'+id).style.display = 'none';
+		document.getElementById('error_'+id).innerHTML = '';
+		document.getElementById(id).style.borderBlockColor = 'green';
+	}
+
+	/**
+		coloca el contenido html en un contenedor visible inline 
+		@param {string} contenido html
+		@param {string} id del contenedor donde colocar el contenido
+	*/
+	fillHtmlContent(contenido, idcontenedor){
+		document.getElementById(idcontenedor).innerHTML = contenido;
+		document.getElementById(idcontenedor).style.display = 'inline';
+	}
+	/**
+		coloca el contenido html en el div 
+		@param {string} contenido html
+		@param {string} id del div donde colocar el contenido
+	*/
+	fillform(formdata, idform){
+		document.getElementById(idform).innerHTML = formdata;
+		document.getElementById(idform).style.display = 'block';
+	}
+
+	/**
+	 * se indica el id de un elemento, se pasa un atributo a modificar y el 
+	 * valor que quiere que tenga
+	 * 
+	 * @param {String} id 
+	 * @param {String} propiedad 
+	 * @param {String} valor 
+	 */
+	assign_property_value(id, propiedad, valor){
+		document.getElementById(id).setAttribute(propiedad, valor);
+	}
+
+	/**
+	 * abrir el modal de error de accion indicando el codigo de error
+	 * @param {*} errorMsg 
+	 */
+	abrirModalError(errorMsg) {
+        document.getElementById('error_action_modal').style.display = 'block';
+        document.getElementById('modal_action_overlay').style.display = 'block';
+		//mientras no tenemos multiidioma, el mensaje de error es el codigo de error, en el futuro se traducira
+		//document.getElementById('error_action_msg').innerHTML = errorMsg;
+		//cuando ya tengamos el multiidioma, se pondra la clase del mensaje de error para que se traduzca
+        document.getElementById('error_action_msg').classList.add = errorMsg;
+        setLang();
+    }
+
+		
+	/**
+	 * cerrar el modal de error de accion
+	 */
+    cerrarModalError(){
+        document.getElementById('error_action_modal').style.display = 'none';
+        document.getElementById('modal_action_overlay').style.display = 'none';
+        document.getElementById('error_action_msg').removeAttribute('class');
+    }
+	/**
+	 * vacia el contenido de un div
+	 * @param {string} iddiv id del un contenedor div
+	 */
+	vaciarDiv(iddiv){
+		document.getElementById(iddiv).innerHTML = '';
+	}
+
+	/**
+	 * coloca el elemento en el contenedor con el div indicado
+	 * @param {object} elemento elemento DOM a colocar 
+	 * @param {string} divdestino id del contenedor donde se va colocar el elemento
+	 */
+	colocarelemento(elemento, divdestino){
+		document.getElementById(divdestino).append(elemento);
+	}
+
+	/**
+	 * Redibuja el select en funcion del contenido de columnasamostrar
+	 * 
+	 * @param {*} columnasamostrar 
+	 * @param {*} atributos 
+	 */
+	crearSeleccionablecolumnas(columnasamostrar,atributos){
+
+		document.getElementById("seleccioncolumnas").innerHTML = '';
+		
+		for (let atributo of atributos){
+
+			var optionselect = document.createElement('option');
+			optionselect.className = atributo;
+			optionselect.innerHTML = atributo;
+			var textofuncion = "entidad.modificarcolumnasamostrar('"+atributo+"');";
+			optionselect.setAttribute("onclick",textofuncion);
+			if (columnasamostrar.includes(atributo)){
+				optionselect.selected = true;
+			}
+			document.getElementById("seleccioncolumnas").append(optionselect);
+		}
+		setLang();
+
+	}
+
+	/**
+	 * muestra o no las columnas de la tabla segun indique columnasamostrar
+	 */
+	mostrarocultarcolumnas(columnasamostrar, atributos){
+
+		var estadodisplay = '';
+		// recorro todos los atributos de la tabla
+		for (let columna of atributos){
+			// si el atributo esta en columnas a mostrar 
+			// lo dejo como esta
+			if (columnasamostrar.includes(columna)){
+				estadodisplay = '';
+			}
+			// si el atributo no esta en columnas a mostrar lo oculto
+			else{
+				estadodisplay = 'none';
+			}
+			document.querySelector("th[class~='tabla-th-"+columna+"']").style.display = estadodisplay;
+			let arraytds = document.querySelectorAll("td[class='tabla-td-"+columna+"']");
+			for (let i=0;i&lt;arraytds.length;i++){
+				arraytds[i].style.display = estadodisplay;
+			}
+		}
+
+
+	}
+}
+
+	/**
+ * if id and mode switch the state of display of html element(id) to 'none' or 'block'/'inline'
+ * if 'on'/'off' force html element (id) to show or hide
+ * 
+ * 
+ * @param {string} id  id of html element to show/hide
+ * @param {string} mode 'block'/'inline'
+ * @param {string} ponerestado 'on'/'off'
+ */
+
+	function switch_display_mode(id,mode, ponerestado=null){
+
+	if (ponerestado == 'on'){
+		document.getElementById(id).style.display = mode;
+	}
+	else{
+		if (ponerestado == 'off'){
+		document.getElementById(id).style.display = 'none';
+		}
+		else{ 
+			if (document.getElementById(id).style.display == 'none'){
+				document.getElementById(id).style.display = mode;
+			}
+			else{
+				document.getElementById(id).style.display = 'none';
+			}
+		}
+	}
+}
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="AbstractEntidad.html">AbstractEntidad</a></li><li><a href="Aplicacion.html">Aplicacion</a></li><li><a href="Cargador.html">Cargador</a></li><li><a href="Data_Test.html">Data_Test</a></li><li><a href="Datos_Equipo.html">Datos_Equipo</a></li><li><a href="EntidadGeneral.html">EntidadGeneral</a></li><li><a href="ExternalAccess.html">ExternalAccess</a></li><li><a href="Gestor.html">Gestor</a></li><li><a href="Idioma.html">Idioma</a></li><li><a href="Menu.html">Menu</a></li><li><a href="Validations.html">Validations</a></li><li><a href="dom.html">dom</a></li><li><a href="dom_fields.html">dom_fields</a></li><li><a href="dom_form.html">dom_form</a></li><li><a href="dom_table.html">dom_table</a></li><li><a href="entity_Test_Data.html">entity_Test_Data</a></li><li><a href="entity_dom_fields.html">entity_dom_fields</a></li><li><a href="entity_validations.html">entity_validations</a></li><li><a href="funcionalidad_accion.html">funcionalidad_accion</a></li><li><a href="persona.html">persona</a></li><li><a href="rolaccionfuncionalidad.html">rolaccionfuncionalidad</a></li><li><a href="usuario.html">usuario</a></li></ul><h3>Global</h3><ul><li><a href="global.html#cambiarLang">cambiarLang</a></li><li><a href="global.html#ficheroscargados">ficheroscargados</a></li><li><a href="global.html#getCookie">getCookie</a></li><li><a href="global.html#idioma">idioma</a></li><li><a href="global.html#setCookie">setCookie</a></li><li><a href="global.html#setLang">setLang</a></li><li><a href="global.html#switch_display_mode">switch_display_mode</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Sat Dec 05 2026 19:38:27 GMT+0100 (hora estándar de Europa central)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

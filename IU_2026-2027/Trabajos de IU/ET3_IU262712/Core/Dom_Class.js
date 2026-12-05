@@ -1,12 +1,17 @@
+/**
+ * Manipulacion general del DOM: mostrar y ocultar elementos, errores de campo y modal de error.
+ */
 class dom extends dom_table {
 
+	/**
+	 * Crea el objeto. No necesita parametros.
+	 */
 	constructor(){
 		super()
 	}
 
 		/**
 	 * pone visible block el elemento con el id proporcionado
-	 * @name show_element
 	 * @param {string} id id de un elemento html
 	 */
 	show_element(id){
@@ -15,7 +20,8 @@ class dom extends dom_table {
 
 	/**
 	 * pone la propiedad style.display del elemento id a none
-	 * @param {String} id 
+	 * @param {string} id id del elemento a ocultar
+	 * @returns {void}
 	 */
 	hide_element(id){
 		document.getElementById(id).style.display = 'none';
@@ -26,8 +32,9 @@ class dom extends dom_table {
 	 * Oculta el id y el label_id elementos de un formulario relacionado con un atributo
 	 * 
 	 * 
-	 * @param {String} id 
+	 * @param {string} id atributo del formulario (se ocultan los elementos id y label_id)
 	 * 
+	 * @returns {void}
 	 */
 	hide_element_form(id){
 		this.hide_element('label_'+id);
@@ -36,7 +43,6 @@ class dom extends dom_table {
 
 	/**
 	 	Modifica el aspecto del campo en función de si tiene un error. Borde rojo y mensaje de error si tiene error
-		@name mostrar_error_campo
 		@param {string} id es el id del campo del formulario al cual se va mostrar el error 
 		@param {string} codigoerror es el código del error a mostrar para ese campo del formulario
 		
@@ -53,8 +59,8 @@ class dom extends dom_table {
 	 	Modifica el aspecto del campo en función de si no tiene un error. Borde verde si correcto
 		
 		@param {string} id es el id del campo del formulario al cual se va mostrar el error 
-		@param {string} codigoerror es el código del error a mostrar para ese campo del formulario
 		
+	* @returns {void}
 	*/
 	mostrar_exito_campo(id){
 		document.getElementById('span_error_'+id).style.display = 'none';
@@ -64,8 +70,9 @@ class dom extends dom_table {
 
 	/**
 		coloca el contenido html en un contenedor visible inline 
-		@param {string} contenido html
-		@param {string} id del contenedor donde colocar el contenido
+		@param {string} contenido html a colocar
+		@param {string} idcontenedor id del contenedor donde colocar el contenido
+	* @returns {void}
 	*/
 	fillHtmlContent(contenido, idcontenedor){
 		document.getElementById(idcontenedor).innerHTML = contenido;
@@ -73,8 +80,9 @@ class dom extends dom_table {
 	}
 	/**
 		coloca el contenido html en el div 
-		@param {string} contenido html
-		@param {string} id del div donde colocar el contenido
+		@param {string} formdata html del formulario a colocar
+		@param {string} idform id del div donde colocar el contenido
+	* @returns {void}
 	*/
 	fillform(formdata, idform){
 		document.getElementById(idform).innerHTML = formdata;
@@ -85,9 +93,10 @@ class dom extends dom_table {
 	 * se indica el id de un elemento, se pasa un atributo a modificar y el 
 	 * valor que quiere que tenga
 	 * 
-	 * @param {String} id 
-	 * @param {String} propiedad 
-	 * @param {String} valor 
+	 * @param {string} id id del elemento
+	 * @param {string} propiedad propiedad (atributo html) a modificar
+	 * @param {string} valor valor que se le asigna
+	 * @returns {void}
 	 */
 	assign_property_value(id, propiedad, valor){
 		document.getElementById(id).setAttribute(propiedad, valor);
@@ -95,7 +104,8 @@ class dom extends dom_table {
 
 	/**
 	 * abrir el modal de error de accion indicando el codigo de error
-	 * @param {*} errorMsg 
+	 * @param {string} errorMsg codigo del error a mostrar
+	 * @returns {void}
 	 */
 	abrirModalError(errorMsg) {
         document.getElementById('error_action_modal').style.display = 'block';
@@ -118,7 +128,6 @@ class dom extends dom_table {
     }
 	/**
 	 * vacia el contenido de un div
-	 * @name vaciarDiv
 	 * @param {string} iddiv id del un contenedor div
 	 */
 	vaciarDiv(iddiv){
@@ -127,7 +136,6 @@ class dom extends dom_table {
 
 	/**
 	 * coloca el elemento en el contenedor con el div indicado
-	 * @name colocarelemento
 	 * @param {object} elemento elemento DOM a colocar 
 	 * @param {string} divdestino id del contenedor donde se va colocar el elemento
 	 */
@@ -138,8 +146,9 @@ class dom extends dom_table {
 	/**
 	 * Redibuja el select en funcion del contenido de columnasamostrar
 	 * 
-	 * @param {*} columnasamostrar 
-	 * @param {*} atributos 
+	 * @param {Array<string>} columnasamostrar atributos visibles en la tabla
+	 * @param {Array<string>} atributos todos los atributos de la tabla
+	 * @returns {void}
 	 */
 	crearSeleccionablecolumnas(columnasamostrar,atributos){
 
@@ -163,6 +172,10 @@ class dom extends dom_table {
 
 	/**
 	 * muestra o no las columnas de la tabla segun indique columnasamostrar
+	 * 
+	 * @param {Array<string>} columnasamostrar atributos visibles en la tabla
+	 * @param {Array<string>} atributos todos los atributos de la tabla
+	 * @returns {void}
 	 */
 	mostrarocultarcolumnas(columnasamostrar, atributos){
 

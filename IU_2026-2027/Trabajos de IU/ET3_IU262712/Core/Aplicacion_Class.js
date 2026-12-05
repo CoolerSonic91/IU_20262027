@@ -18,7 +18,7 @@ class Aplicacion{
 		new Datos_Equipo(nombreequipo).mostrar('contenedor_datos_equipo');
 		setLang();
 
-		/** @type {Promise<string[]>} se resuelve con las entidades del menu cuando esta creado */
+		/** Se resuelve con las entidades del menu cuando esta creado. @type {Promise<string[]>} */
 		this.listo = this.menu.crear('menu_entidades').then((entidades) => {
 			setLang();
 			return entidades;

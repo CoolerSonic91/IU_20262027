@@ -3,6 +3,11 @@
  */
 
 class entity_Test_Data extends Data_Test{
+    /**
+     * Crea el objeto de test y ejecuta las pruebas de la entidad.
+     *
+     * @param {Function} entidad clase de la entidad (o constructor de la entidad general) a probar
+     */
     constructor(entidad){
         super(entidad);
     }
