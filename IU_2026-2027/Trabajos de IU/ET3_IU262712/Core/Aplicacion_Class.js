@@ -40,7 +40,13 @@ class Aplicacion{
 	 * Despliega o pliega el menu de entidades (la clase hidden anima el plegado).
 	 */
 	menu_work(){
-		document.getElementById('div-menu').classList.toggle('hidden');
+		let menu = document.getElementById('div-menu');
+		if (menu.classList.contains('hidden')){
+			menu.classList.remove('hidden');
+		}
+		else{
+			menu.classList.add('hidden');
+		}
 	}
 
 	/**

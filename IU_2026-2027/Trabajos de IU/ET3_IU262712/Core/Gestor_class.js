@@ -19,6 +19,8 @@ class Gestor{
 		this.estructura = null;
 		/** @type {AbstractEntidad|null} objeto que gestiona la entidad */
 		this.entidad = null;
+		/** @type {Function|null} constructor de la entidad: su clase o la funcion que crea la clase general */
+		this.constructorentidad = null;
 		/** @type {Promise<AbstractEntidad|null>} se resuelve cuando la entidad esta preparada */
 		this.listo = this.iniciar();
 	}
@@ -35,12 +37,12 @@ class Gestor{
 		this.estructura = this.leerEstructura();
 
 		if (this.existeClaseEntidad()){
-			let ClaseEntidad = this.obtenerClaseEntidad();
-			this.entidad = new ClaseEntidad();
+			this.constructorentidad = this.obtenerClaseEntidad();
+			this.entidad = new this.constructorentidad();
 		}
 		else if (this.estructura !== null){
-			let ClaseGeneral = this.crearClaseGeneral();
-			this.entidad = new ClaseGeneral();
+			this.constructorentidad = this.crearConstructorGeneral();
+			this.entidad = new this.constructorentidad();
 		}
 		else{
 			// sin estructura no se puede gestionar la entidad
@@ -55,30 +57,26 @@ class Gestor{
 	}
 
 	/**
-	 * Crea una clase para la entidad que extiende la clase general con su nombre y su estructura.
-	 * Se deja con el nombre de la entidad como variable global (si ese nombre esta libre) para que
-	 * funcione igual que una clase de entidad: eval(entidad.nombreentidad), new clase('test')...
+	 * Devuelve una funcion que crea un objeto de la clase general (EntidadGeneral) con el nombre
+	 * y la estructura de la entidad. Se usa como si fuera la clase de la entidad:
+	 * new constructor() crea la entidad y new constructor('test') la crea para las pruebas
+	 * (asi la puede usar entity_Test_Data igual que una clase de entidad).
 	 *
-	 * @returns {Function} clase de la entidad basada en EntidadGeneral
+	 * @returns {Function} funcion que construye la entidad general
 	 */
-	crearClaseGeneral(){
+	crearConstructorGeneral(){
 		let nombreentidad = this.nombreentidad;
 		let estructura = this.estructura;
 
-		let ClaseGeneral = class extends EntidadGeneral{
-			/**
-			 * @param {string|null} esTest 'test' para crear la entidad sin pintar la interfaz
-			 */
-			constructor(esTest=null){
-				super(nombreentidad, estructura, esTest);
-			}
-		};
-		Object.defineProperty(ClaseGeneral, 'name', {value: nombreentidad});
-
-		if (!(nombreentidad in window)){
-			window[nombreentidad] = ClaseGeneral;
+		/**
+		 * @param {string|null} esTest 'test' para crear la entidad sin pintar la interfaz
+		 * @returns {EntidadGeneral} entidad general con la estructura de la entidad
+		 */
+		function constructorgeneral(esTest=null){
+			return new EntidadGeneral(nombreentidad, estructura, esTest);
 		}
-		return ClaseGeneral;
+
+		return constructorgeneral;
 	}
 
 	/**
@@ -88,20 +86,32 @@ class Gestor{
 	 * @returns {entity_Test_Data|null} objeto de test o null si la entidad no tiene test
 	 */
 	test(){
-		let haytests = false;
-		try{
-			haytests = Array.isArray(eval(this.nombreentidad+'_def_tests')) && Array.isArray(eval(this.nombreentidad+'_pruebas'));
+		if (this.entidad === null){
+			return null;
 		}
-		catch(error){
-			haytests = false;
-		}
-		if (this.entidad === null) return null;
-		if (!haytests){
+		if (!(this.existeVariableArray(this.nombreentidad+'_def_tests') && this.existeVariableArray(this.nombreentidad+'_pruebas'))){
 			this.entidad.dom.abrirModalError('text_sin_tests');
 			return null;
 		}
-		window.test = new entity_Test_Data(this.entidad.constructor);
+		window.test = new entity_Test_Data(this.constructorentidad);
 		return window.test;
+	}
+
+	/**
+	 * Comprueba si existe una variable global con ese nombre y es un array.
+	 *
+	 * @param {string} nombrevariable nombre de la variable
+	 * @returns {boolean} true si existe y es un array
+	 */
+	existeVariableArray(nombrevariable){
+		let valor;
+		try{
+			valor = eval(nombrevariable);
+		}
+		catch(error){
+			return false;
+		}
+		return (typeof valor === 'object') && (valor !== null) && (typeof valor.length === 'number');
 	}
 
 	/**
@@ -119,14 +129,19 @@ class Gestor{
 	}
 
 	/**
-	 * Comprueba si existe una clase con el nombre de la entidad y si es una clase de entidad
-	 * (hereda de AbstractEntidad).
+	 * Comprueba si existe una clase con el nombre de la entidad. Se exige que sea una clase
+	 * (su codigo empieza por class) para no confundirla con funciones globales del navegador
+	 * que pudieran llamarse igual que la entidad.
 	 *
 	 * @returns {boolean} true si existe la clase de la entidad
 	 */
 	existeClaseEntidad(){
 		let clase = this.obtenerClaseEntidad();
-		return (typeof clase === 'function') && (clase.prototype instanceof AbstractEntidad);
+		if (typeof clase !== 'function'){
+			return false;
+		}
+		let esclase = new RegExp('^class[ {]');
+		return esclase.test(''+clase);
 	}
 
 	/**

@@ -19,8 +19,17 @@ class Datos_Equipo{
 	 * @returns {Array<Array<(string|number)>>} un array por alumno [Entrega, Nombre, DNI, Horas]; vacio si no existe la variable
 	 */
 	leerDatos(){
-		let datos = window['def_datos_'+this.nombreequipo];
-		return Array.isArray(datos) ? datos : [];
+		let datos;
+		try{
+			datos = eval('def_datos_'+this.nombreequipo);
+		}
+		catch(error){
+			return [];
+		}
+		if ((typeof datos === 'object') && (datos !== null) && (typeof datos.length === 'number')){
+			return datos;
+		}
+		return [];
 	}
 
 	/**
@@ -38,8 +47,18 @@ class Datos_Equipo{
 			return;
 		}
 
-		let cabecera = this.columnas.map(codigo => `<th class='${codigo}'></th>`).join('');
-		let filas = datos.map(alumno => '<tr>'+alumno.map(valor => `<td>${valor}</td>`).join('')+'</tr>').join('');
+		let cabecera = '';
+		for (let codigo of this.columnas){
+			cabecera += `<th class='${codigo}'></th>`;
+		}
+		let filas = '';
+		for (let alumno of datos){
+			filas += '<tr>';
+			for (let valor of alumno){
+				filas += `<td>${valor}</td>`;
+			}
+			filas += '</tr>';
+		}
 		contenedor.innerHTML = `<table id='tabla_datos_equipo'><thead><tr>${cabecera}</tr></thead><tbody>${filas}</tbody></table>`;
 	}
 

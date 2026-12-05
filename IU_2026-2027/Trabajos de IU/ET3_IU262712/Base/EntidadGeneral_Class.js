@@ -285,7 +285,10 @@ class EntidadGeneral extends AbstractEntidad{
 	 * @returns {string} html del formulario
 	 */
 	crearFormulario(accion, tupla=null){
-		let campos = this.atributosestructura.map(atributo => this.crearCampo(atributo, accion, tupla)).join('');
+		let campos = '';
+		for (let atributo of this.atributosestructura){
+			campos += this.crearCampo(atributo, accion, tupla);
+		}
 		return `<form id='form_iu' action="" method="POST" enctype="multipart/form-data" onsubmit="" class='formulario'>${campos}</form>`;
 	}
 
@@ -308,7 +311,7 @@ class EntidadGeneral extends AbstractEntidad{
 				// un fichero oculto sigue siendo input file (se envia vacio)
 				return `<input type='file' id='${atributo}' name='${atributo}' style='display:none'>`;
 			}
-			return `<input type='hidden' id='${atributo}' name='${atributo}' value='${this.escapar(valor)}'>`;
+			return this.crearCampoOculto(atributo, valor);
 		}
 
 		let control;
@@ -347,14 +350,45 @@ class EntidadGeneral extends AbstractEntidad{
 	valorInicial(atributo, accion, tupla){
 		if (this.esFichero(atributo)) return '';
 		if ((tupla !== null) && (tupla !== undefined) && (tupla[atributo] !== undefined) && (tupla[atributo] !== null)){
-			let valor = tupla[atributo];
-			return Array.isArray(valor) ? valor.join(',') : String(valor);
+			return this.textoValor(tupla[atributo]);
 		}
 		if ((accion == 'ADD') && (this.html(atributo).default_value !== undefined)){
-			let valor = this.html(atributo).default_value;
-			return Array.isArray(valor) ? valor.join(',') : String(valor);
+			return this.textoValor(this.html(atributo).default_value);
 		}
 		return '';
+	}
+
+	/**
+	 * Pasa un valor a texto. Si es una lista de valores los une separados por comas.
+	 *
+	 * @param {*} valor valor simple o lista de valores
+	 * @returns {string} valor como texto
+	 */
+	textoValor(valor){
+		if ((typeof valor === 'object') && (valor !== null) && (typeof valor.length === 'number')){
+			let texto = '';
+			for (let i=0;i<valor.length;i++){
+				if (i > 0){
+					texto += ',';
+				}
+				texto += valor[i];
+			}
+			return texto;
+		}
+		return ''+valor;
+	}
+
+	/**
+	 * Campo de texto no visible con el nombre del atributo. Guarda el valor que se envia al back
+	 * cuando el control visible no se envia (grupos de radio y checkbox, select multiple) o
+	 * cuando el atributo no se muestra en la accion (por ejemplo un autoincremental en ADD).
+	 *
+	 * @param {string} atributo nombre del atributo
+	 * @param {string} valor valor del campo
+	 * @returns {string} html del campo
+	 */
+	crearCampoOculto(atributo, valor){
+		return `<input type='text' id='${atributo}' name='${atributo}' value='${this.escapar(valor)}' style='display:none'>`;
 	}
 
 	/**
@@ -421,8 +455,8 @@ class EntidadGeneral extends AbstractEntidad{
 
 	/**
 	 * select con las opciones de la estructura. El simple lleva una opcion vacia al principio.
-	 * El multiple no se envia: sus valores se copian (separados por comas) en un campo oculto
-	 * con el nombre del atributo, que es el que se valida y se envia al back.
+	 * El multiple no se envia (no tiene name): sus valores se copian (separados por comas) en un
+	 * campo oculto con el nombre del atributo, que es el que se valida y se envia al back.
 	 *
 	 * @param {string} atributo nombre del atributo
 	 * @param {string} valor valor o valores seleccionados (separados por comas)
@@ -432,14 +466,19 @@ class EntidadGeneral extends AbstractEntidad{
 	crearSelect(atributo, valor, accion){
 		let html = this.html(atributo);
 		let seleccionados = this.separarValores(valor);
-		let opciones = (html.options || []).map(opcion =>
-			`<option value='${this.escapar(opcion)}'${seleccionados.includes(String(opcion)) ? ' selected' : ''}>${this.escapar(opcion)}</option>`
-		).join('');
+		let opciones = '';
+		for (let opcion of (html.options || [])){
+			let seleccionado = '';
+			if (seleccionados.includes(''+opcion)){
+				seleccionado = ' selected';
+			}
+			opciones += `<option value='${this.escapar(opcion)}'${seleccionado}>${this.escapar(opcion)}</option>`;
+		}
 
 		if (this.esMultiple(atributo)){
 			return `
-				<select id='opciones_${atributo}' form='sin_envio' multiple onchange="entidad.copiarValoresGrupo('${atributo}');${this.llamadaValidacion(atributo, accion)}">${opciones}</select>
-				<input type='hidden' id='${atributo}' name='${atributo}' value='${this.escapar(valor)}'>
+				<select id='opciones_${atributo}' multiple onchange="entidad.copiarValoresGrupo('${atributo}');${this.llamadaValidacion(atributo, accion)}">${opciones}</select>
+				${this.crearCampoOculto(atributo, valor)}
 			`;
 		}
 		return `<select id='${atributo}' name='${atributo}'${this.eventoValidacion(atributo, accion, 'onchange')}><option value=''></option>${opciones}</select>`;
@@ -447,10 +486,10 @@ class EntidadGeneral extends AbstractEntidad{
 
 	/**
 	 * Grupo de radio o checkbox con la estructura html de las clases de CSS
-	 * (div radio_group / checkbox_group con el input y su texto). Los input no se envian
-	 * (atributo form a un formulario que no existe): el valor elegido se copia en un campo
-	 * oculto con el nombre del atributo, que es el que se valida y se envia al back
-	 * (varios valores separados por comas).
+	 * (div radio_group / checkbox_group con el input y su texto). Los input no tienen name, asi
+	 * que no se envian: el valor elegido se copia en un campo oculto con el nombre del atributo,
+	 * que es el que se valida y se envia al back (varios valores separados por comas).
+	 * Al no compartir name, que los radio sean excluyentes lo hace copiarValoresGrupo.
 	 *
 	 * @param {string} atributo nombre del atributo
 	 * @param {string} tipo 'radio' o 'checkbox'
@@ -465,35 +504,59 @@ class EntidadGeneral extends AbstractEntidad{
 		// checkbox simple sin opciones: una casilla que vale 'true' marcada
 		if ((tipo == 'checkbox') && (opciones.length == 0)) opciones = ['true'];
 
-		let grupos = opciones.map((opcion, posicion) => `
+		let grupos = '';
+		for (let posicion=0;posicion<opciones.length;posicion++){
+			let opcion = opciones[posicion];
+			let marcado = '';
+			if (marcados.includes(''+opcion)){
+				marcado = ' checked';
+			}
+			grupos += `
 				<div class='${tipo}_group'>
-					<input type='${tipo}' id='opcion_${atributo}_${posicion}' name='grupo_${atributo}' form='sin_envio' value='${this.escapar(opcion)}'${marcados.includes(String(opcion)) ? ' checked' : ''} onchange="entidad.copiarValoresGrupo('${atributo}');${this.llamadaValidacion(atributo, accion)}">
+					<input type='${tipo}' id='opcion_${atributo}_${posicion}' value='${this.escapar(opcion)}'${marcado} onchange="entidad.copiarValoresGrupo('${atributo}', ${posicion});${this.llamadaValidacion(atributo, accion)}">
 					<label for='opcion_${atributo}_${posicion}'>${this.escapar(opcion)}</label>
-				</div>`).join('');
+				</div>`;
+		}
 
 		return `${grupos}
-				<input type='hidden' id='${atributo}' name='${atributo}' value='${this.escapar(valor)}'>`;
+				${this.crearCampoOculto(atributo, valor)}`;
 	}
 
 	/**
 	 * Copia en el campo oculto del atributo los valores elegidos en su grupo de radio/checkbox
-	 * o en su select multiple (separados por comas).
+	 * o en su select multiple (separados por comas). En un grupo de radio deja marcado solo
+	 * el que se acaba de elegir.
 	 *
 	 * @param {string} atributo nombre del atributo
+	 * @param {number|null} posicion posicion de la opcion que se acaba de cambiar (grupos de radio y checkbox)
 	 * @returns {string} valor copiado
 	 */
-	copiarValoresGrupo(atributo){
+	copiarValoresGrupo(atributo, posicion=null){
 		let valores = [];
 		let select = document.getElementById('opciones_'+atributo);
 		if (select){
-			valores = Array.from(select.selectedOptions).map(opcion => opcion.value);
+			for (let i=0;i<select.options.length;i++){
+				if (select.options[i].selected){
+					valores.push(select.options[i].value);
+				}
+			}
 		}
 		else{
-			valores = Array.from(document.getElementsByName('grupo_'+atributo))
-				.filter(elemento => elemento.checked)
-				.map(elemento => elemento.value);
+			let i = 0;
+			let opcion = document.getElementById('opcion_'+atributo+'_'+i);
+			while (opcion !== null){
+				// radio: al elegir uno se desmarcan los demas del grupo
+				if ((opcion.type == 'radio') && (posicion !== null) && (i != posicion)){
+					opcion.checked = false;
+				}
+				if (opcion.checked){
+					valores.push(opcion.value);
+				}
+				i++;
+				opcion = document.getElementById('opcion_'+atributo+'_'+i);
+			}
 		}
-		let valor = valores.join(',');
+		let valor = this.textoValor(valores);
 		document.getElementById(atributo).value = valor;
 		return valor;
 	}
@@ -504,7 +567,7 @@ class EntidadGeneral extends AbstractEntidad{
 	 */
 	separarValores(valor){
 		if ((valor === '') || (valor === null) || (valor === undefined)) return [];
-		return String(valor).split(',');
+		return (''+valor).split(',');
 	}
 
 	/**
@@ -517,7 +580,10 @@ class EntidadGeneral extends AbstractEntidad{
 	 */
 	eventoValidacion(atributo, accion, evento){
 		let llamada = this.llamadaValidacion(atributo, accion);
-		return (llamada == '') ? '' : ` ${evento}="${llamada}"`;
+		if (llamada == ''){
+			return '';
+		}
+		return ` ${evento}="${llamada}"`;
 	}
 
 	/**
@@ -536,7 +602,7 @@ class EntidadGeneral extends AbstractEntidad{
 	 * @returns {string} direccion del fichero subido
 	 */
 	urlFichero(atributo, nombrefichero){
-		return this.urlficheros+'files_'+atributo+'/'+encodeURIComponent(nombrefichero);
+		return this.urlficheros+'files_'+atributo+'/'+nombrefichero;
 	}
 
 	/**
@@ -546,7 +612,7 @@ class EntidadGeneral extends AbstractEntidad{
 	 * @returns {string} texto escapado
 	 */
 	escapar(texto){
-		return String(texto)
+		return (''+texto)
 			.replace(/&/g, '&amp;')
 			.replace(/</g, '&lt;')
 			.replace(/>/g, '&gt;')
@@ -598,7 +664,13 @@ class EntidadGeneral extends AbstractEntidad{
 
 		let reglas = this.reglas(atributo, accion);
 		let fichero = this.esFichero(atributo);
-		let vacio = fichero ? (elemento.files.length == 0) : (elemento.value === '');
+		let vacio;
+		if (fichero){
+			vacio = (elemento.files.length == 0);
+		}
+		else{
+			vacio = (elemento.value === '');
+		}
 		let admitenulo = (this.db(atributo).is_null || {})[accion] === true;
 
 		const error = (codigo) => {
@@ -630,7 +702,12 @@ class EntidadGeneral extends AbstractEntidad{
 			if (reglas.max_size_file && !this.validations.max_size_file(atributo, this.propiedadFichero(reglas.max_size_file, 'max_size_file'))){
 				return error(this.codigoRegla(reglas.max_size_file));
 			}
-			if (reglas.type_file && !this.validations.type_file(atributo, [].concat(this.propiedadFichero(reglas.type_file, 'type_file')))){
+			// type_file admite un tipo o una lista de tipos: la validacion necesita una lista
+			let tipos = this.propiedadFichero(reglas.type_file || [], 'type_file');
+			if (typeof tipos === 'string'){
+				tipos = [tipos];
+			}
+			if (reglas.type_file && !this.validations.type_file(atributo, tipos)){
 				return error(this.codigoRegla(reglas.type_file));
 			}
 			if (reglas.format_name_file && !this.validations.format_name_file(atributo, this.propiedadFichero(reglas.format_name_file, 'format_name_file'))){
@@ -641,7 +718,11 @@ class EntidadGeneral extends AbstractEntidad{
 		if (reglas.personalized){
 			let resultado = this.validarPersonalizada(accion, atributo);
 			if (resultado !== true){
-				return error((typeof resultado === 'string') ? resultado : reglas.personalized[1]);
+				// el metodo puede devolver su propio codigo de error o false (se usa el de la estructura)
+				if (typeof resultado === 'string'){
+					return error(resultado);
+				}
+				return error(reglas.personalized[1]);
 			}
 		}
 
@@ -706,7 +787,10 @@ class EntidadGeneral extends AbstractEntidad{
 			set_result[atributo] = this[accion+'_'+atributo+'_validation']();
 			if (set_result[atributo] !== true) correcto = false;
 		}
-		return correcto ? true : set_result;
+		if (correcto){
+			return true;
+		}
+		return set_result;
 	}
 
 	/**********************************************************************************************
