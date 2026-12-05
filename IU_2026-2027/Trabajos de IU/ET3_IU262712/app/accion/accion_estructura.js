@@ -16,8 +16,7 @@ const estructura_accion = {
 				is_pk: true,
 				is_autoincrement: true,
 				is_null: {
-					SEARCH: true,
-					ADD: true
+					SEARCH: true
 				}
 			},
 			rules: {
