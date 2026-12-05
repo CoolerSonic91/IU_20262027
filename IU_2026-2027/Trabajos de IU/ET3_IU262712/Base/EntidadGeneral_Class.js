@@ -940,13 +940,14 @@ class EntidadGeneral extends AbstractEntidad{
 	}
 
 	/**
-	 * Rellena el select de un atributo con una opcion por tupla ('valor - texto') y deja
-	 * seleccionado el valor indicado. Si el formulario ya no esta en la pagina no hace nada.
+	 * Rellena el select de un atributo con una opcion por tupla y deja seleccionado el valor
+	 * indicado. Cada opcion muestra 'valor - texto', o solo el valor si no se indica campotexto.
+	 * Si el formulario ya no esta en la pagina (se cerro mientras se esperaba al back) no hace nada.
 	 *
 	 * @param {string} atributo nombre del atributo (id del select)
 	 * @param {Object[]} tuplas tuplas con las que crear las opciones
 	 * @param {string} campovalor atributo de la tupla que se usa como valor de la opcion
-	 * @param {string} campotexto atributo de la tupla que se muestra junto al valor
+	 * @param {string} campotexto atributo de la tupla que se muestra junto al valor ('' para mostrar solo el valor)
 	 * @param {string} valorseleccionado valor de la opcion a seleccionar
 	 * @param {boolean} opcionvacia si se anade una primera opcion vacia
 	 * @returns {void}
@@ -956,7 +957,25 @@ class EntidadGeneral extends AbstractEntidad{
 		if ((select === null) || (select.tagName != 'SELECT')){
 			return;
 		}
-		this.dom.rellenarselect(atributo, tuplas, campovalor, campotexto, valorseleccionado, opcionvacia);
+		select.innerHTML = '';
+		if (opcionvacia){
+			let vacia = document.createElement('option');
+			vacia.value = '';
+			select.append(vacia);
+		}
+		for (let tupla of tuplas){
+			let opcion = document.createElement('option');
+			opcion.value = tupla[campovalor];
+			let texto = ''+tupla[campovalor];
+			if ((campotexto != '') && (tupla[campotexto] !== undefined)){
+				texto += ' - '+tupla[campotexto];
+			}
+			opcion.textContent = texto;
+			if ((''+tupla[campovalor]) == (''+valorseleccionado)){
+				opcion.selected = true;
+			}
+			select.append(opcion);
+		}
 	}
 
 	/**********************************************************************************************

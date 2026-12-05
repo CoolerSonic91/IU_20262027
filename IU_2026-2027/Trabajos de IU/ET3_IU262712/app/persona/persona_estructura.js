@@ -343,7 +343,7 @@ const estructura_persona = {
 								type_file: 'image/jpeg'
 							},
 							{
-								format_name_file: '^(?=.{3,15}$)[a-zA-Z.]+\\.(jpg|jpeg)$'
+								format_name_file: '^[a-zA-Z.]+$'
 							},
 							'nuevo_foto_persona_type_file_KO'
 						],
@@ -355,7 +355,7 @@ const estructura_persona = {
 								type_file: 'image/jpeg'
 							},
 							{
-								format_name_file: '^(?=.{3,15}$)[a-zA-Z.]+\\.(jpg|jpeg)$'
+								format_name_file: '^[a-zA-Z.]+$'
 							},
 							'nuevo_foto_persona_max_size_file_KO'
 						],
@@ -367,10 +367,53 @@ const estructura_persona = {
 								type_file: 'image/jpeg'
 							},
 							{
-								format_name_file: '^(?=.{3,15}$)[a-zA-Z.]+\\.(jpg|jpeg)$'
+								format_name_file: '^[a-zA-Z.]+$'
 							},
 							'nuevo_foto_persona_format_name_file_KO'
-						]
+						],
+						// longitud del nombre (3 a 15) y extension .jpg/.jpeg: specialized_test_nuevo_foto_persona de la clase
+						personalized: [true, 'nuevo_foto_persona_format_name_file_KO']
+					},
+					// en EDIT la foto es opcional: solo se comprueba si se sube una nueva
+					EDIT: {
+						type_file: [
+							{
+								max_size_file: 2097152
+							},
+							{
+								type_file: 'image/jpeg'
+							},
+							{
+								format_name_file: '^[a-zA-Z.]+$'
+							},
+							'nuevo_foto_persona_type_file_KO'
+						],
+						max_size_file: [
+							{
+								max_size_file: 2097152
+							},
+							{
+								type_file: 'image/jpeg'
+							},
+							{
+								format_name_file: '^[a-zA-Z.]+$'
+							},
+							'nuevo_foto_persona_max_size_file_KO'
+						],
+						format_name_file: [
+							{
+								max_size_file: 2097152
+							},
+							{
+								type_file: 'image/jpeg'
+							},
+							{
+								format_name_file: '^[a-zA-Z.]+$'
+							},
+							'nuevo_foto_persona_format_name_file_KO'
+						],
+						// longitud del nombre (3 a 15) y extension .jpg/.jpeg: specialized_test_nuevo_foto_persona de la clase
+						personalized: [true, 'nuevo_foto_persona_format_name_file_KO']
 					}
 				}
 			}

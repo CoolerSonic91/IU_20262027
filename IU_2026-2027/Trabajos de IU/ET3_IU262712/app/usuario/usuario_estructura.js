@@ -7,9 +7,9 @@ const estructura_usuario = {
 	attributes: {
 		dni: {
 			html: {
-				tag: 'select',
-				options: [],
-				multiple: false
+				tag: 'input',
+				type: 'text',
+				component_visible_size: 9
 			},
 			db: {
 				type: 'string',
@@ -97,9 +97,7 @@ const estructura_usuario = {
 			db: {
 				type: 'string',
 				is_null: {
-					SEARCH: true,
-					ADD: true,
-					EDIT: true
+					SEARCH: true
 				}
 			},
 			rules: {
